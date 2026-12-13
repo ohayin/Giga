@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중2 영어 문법 핵심 최소판 · 7~8과 40문항</title>
+<meta name="claude:search" content="중2 영어 비상(황) 7~8과 핵심 문법 중복 없는 40문항 최소 압축 버전입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3A5F;--bg:#f5f7fa;--line:#dbe2ea;--ok:#1f7a4d;--bad:#b03a2e;--muted:#667085;--hl:#fff3c4;--new:#7a4bd1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:#1d2939;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:18px}
+.modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.modes button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:18px;padding:5px 14px;cursor:pointer}
+.modes button.on{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
+.score{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.muted{color:var(--muted);font-size:13px}
+.bar{height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:var(--ok);transition:width .3s}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;font-weight:600}
+.t-new{background:#efe8fb;color:var(--new)}.t-recog{background:#eef3fa;color:var(--navy)}.t-recall{background:#fff1e0;color:#a15c00}.t-review{background:#e8f5ee;color:var(--ok)}.t-prac{background:#eef3fa;color:var(--navy)}
+.ref{font-size:12px;color:var(--muted)}
+.q{font-size:16px;font-weight:600;margin:10px 0;white-space:pre-line}
+.hz{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:600;font-size:1.5em}
+.q .hz{font-size:64px;line-height:1.15;display:inline-block}
+.q .hz.sm{font-size:1.3em}
+.choice .hz,.ktile .hz{font-size:30px}
+.teach-ans{font-size:22px;font-weight:800;background:var(--hl);display:inline-block;padding:2px 10px;border-radius:6px;margin:6px 0}
+.choice{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#fff;cursor:pointer}
+.choice:hover{border-color:var(--navy)}
+.choice.right{border-color:var(--ok);background:#eaf7ef;font-weight:700}
+.choice.wrong{border-color:var(--bad);background:#fbeeec}
+.choice:disabled{cursor:default}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button.b{font:inherit;font-size:14px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer}
+button.g{background:#fff;color:var(--navy)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px}
+.fb.ok{background:#eaf7ef;color:var(--ok)}.fb.bad{background:#fbeeec;color:var(--bad)}
+.fb .ex{color:#344054;margin-top:6px}
+select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.banner{background:#1f7a4d;color:#fff;border-radius:12px;padding:16px;margin-bottom:12px;font-weight:600}
+.hidden{display:none!important}
+.kscreen{background:#f2f4f7;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.kscreen .kopt{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.kchip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:6px;color:#fff;font-size:15px;flex:0 0 auto}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ktile{border:0;border-radius:10px;color:#fff;font:inherit;font-size:15px;font-weight:600;min-height:70px;padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ktile .ks{font-size:26px;line-height:1}
+.ktile.only{justify-content:center}.ktile.only .ks{font-size:34px}
+.ktile.dim{opacity:.3}.ktile.right{outline:4px solid #111;outline-offset:2px}
+.kpts{font-size:22px;font-weight:800}
+#rangeCard label{display:inline-block;white-space:nowrap;margin:3px 0}#rangeCard select{max-width:230px}
+.timer{display:flex;align-items:center;gap:10px;margin:8px 0}.timer .tb{flex:1;height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden}.timer .tb>div{height:100%;background:#d97706}.timer b{min-width:44px;text-align:right}
+.t-atk{background:#fde8d7;color:#b4530a}
+.res{font-size:15px;line-height:1.8}.res .big{font-size:34px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td{padding:5px 3px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>중2 영어 문법 핵심 최소판 · 7~8과 40문항</h1>
+  <div class="modes"><button id="mLearn" class="on">학습 모드</button><button id="mPrac">실전 모드</button><button id="mAtk">타임어택</button><button id="mKh">카훗 연습</button></div>
+</header>
+<main>
+  <div id="banner" class="banner hidden"></div>
+  <div class="card hidden" id="rangeCard" style="padding:12px 16px">
+    <label>범위 <select id="prange"></select></label>
+    <label style="margin-left:6px" id="lbQform">문제 <select id="qform">
+      <option value="mix">두 방향 섞기</option>
+      <option value="fwd">주관식(단답형)만</option>
+      <option value="rev">객관식(4지선다)만</option>
+    </select></label>
+    <label style="margin-left:6px" class="hidden" id="lbMc">한자 고르기 보기 <select id="mcMode">
+      <option value="orig">기본 보기</option>
+      <option value="tricky">모양 비슷한 한자</option>
+    </select></label>
+    <label style="margin-left:6px" id="lbKhShort">단답형 문제 <select id="khShort">
+      <option value="mc">4지선다로</option>
+      <option value="type">직접 쓰기 (카훗 타입 앤서)</option>
+    </select></label>
+    <label style="margin-left:6px" id="lbKhShow">보기 글자 <select id="khShow">
+      <option value="screen">앞 화면에만 (카훗 기본)</option>
+      <option value="phone">휴대폰 버튼에도</option>
+    </select></label>
+  </div>
+
+  <div class="card score" id="scoreCard">
+    <div>
+      <div class="muted" id="scoreLabel">학습 점수 (완전히 외운 문항)</div>
+      <div><span class="big" id="scoreNum">0</span><span class="muted" id="scoreUnit"></span></div>
+    </div>
+    <div class="muted" id="scoreSide" style="text-align:right"></div>
+    <div class="muted" id="sync" style="flex-basis:100%;font-size:12px"></div>
+    <div style="flex-basis:100%"><div class="bar"><div id="scoreBar" style="width:0"></div></div></div>
+  </div>
+
+  <div class="card" id="qcard">
+    <div><span class="tag" id="tag"></span><span class="ref" id="ref"></span></div>
+    <div id="body"></div>
+    <div id="fb"></div>
+    <div class="row" id="actions"></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>설정 · 진도 보기</summary>
+      <div class="row">
+        <label>범위 <select id="scope"></select></label>
+        <label>실전 넘어가기 (전체 복습 정답 수) <select id="thr"></select></label>
+      </div>
+      <div class="row hidden"><label>학습 모드 한자 고르기 보기 <select id="mcModeL">
+        <option value="orig">기본 보기</option>
+        <option value="tricky">모양 비슷한 한자</option>
+      </select></label></div>
+      <p class="muted" style="margin-top:4px">중2 영어 비상(황) 7~8과 핵심 문법 중복 없는 40문항 최소 압축 버전입니다. 중복 없이 전 범위 핵심 개념만 압축해 담았습니다. 건너뛰기 버튼으로 아는 문제는 바로 넘기세요!</p>
+      <div id="prog"></div>
+      <p class="muted">학습은 세 단계로 진행됩니다. 1단계에서는 앞 절반을, 2단계에서는 앞 절반 복습 없이 뒤 절반을 처음부터 배우고, 모두 외우면 3단계 전체 복습이 시작됩니다. 전체 복습은 모든 문항을 섞어서 한 바퀴씩 계속 돌고, 틀린 문항은 다시 배우는 단계로 내려가 몇 문제 뒤에 나옵니다. 각 문항은 새 개념를 먼저 알려 준 뒤, 보기 고르기 → 직접 떠올리기 순서로 점점 어렵게 묻고, 맞힐수록 간격을 넓혀 다시 확인합니다. 한 문항을 '직접 떠올리기'까지 맞히면 완전히 외운 것으로 1점이 됩니다. 틀리면 그 문항은 단계가 내려가고 몇 문제 뒤에 다시 나옵니다. 전체 복습에서 기준 개수를 맞히면 자동으로 실전 모드로 넘어갑니다.</p>
+      <p class="muted">타임어택은 고른 범위에서 무작위 20문제를 한 라운드로 풉니다. 문제마다 20초가 주어지고, 시간이 지나면 틀린 것으로 칩니다. 점수는 '분당 정답 수'에 정답률을 곱한 값이라서, 빨리 풀수록 올라가지만 찍어서 빨리 넘기면 오히려 낮아집니다. 정답을 맞히면 자동으로 다음 문제로 넘어갑니다.</p>
+      <div class="row"><label>학습 위치 <select id="startPos" style="max-width:260px"></select></label><button class="b g" id="markFrom">부터 계속</button></div>
+      <p class="muted" style="margin-top:4px">고른 문항 앞의 문항은 모두 외운 것으로 표시하고, 고른 문항부터 새로 배웁니다. (번호는 학습에 나오는 순서)</p>
+      <div class="row"><button class="b g" id="resetAtk">타임어택 기록 초기화</button><button class="b g" id="resetLearn">학습 기록 초기화</button><button class="b g" id="resetPrac">실전 기록 초기화</button></div>
+    </details>
+  </div>
+</main>
+<script>
+{
+const DATA={"items": [{"no": 1, "set": 0, "type": "객관식", "q": "[Check Up] 빈칸에 알맞은 것은?\nThe room was _______ cold that Sarah put on her jacket.", "opts": ["so", "such", "too", "enough"], "a": "①", "e": "so + 형용사/부사 + that + 주어 + 동사", "answerIndex": 0, "answer": "① so", "short": "so", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 0, "v": 1}, {"no": 2, "set": 0, "type": "객관식", "q": "다음 문장과 같은 뜻이 되도록 바르게 전환한 것은?\nShe is so tall that she can reach the shelf.", "opts": ["She is tall enough to reach the shelf.", "She is too tall to reach the shelf.", "She is enough tall to reach the shelf.", "She is such tall to reach the shelf."], "a": "①", "e": "so ~ that can = 형용사/부사 + enough + to부정사", "answerIndex": 0, "answer": "① She is tall enough to reach the shelf.", "short": "She is tall enough to reach the shelf.", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 1, "v": 1}, {"no": 3, "set": 0, "type": "객관식", "q": "다음 문장과 같은 뜻이 되도록 바르게 전환한 것은?\nHe is so young that he can't drive.", "opts": ["He is too young to drive.", "He is young enough to drive.", "He is very young to drive.", "He is such young to drive."], "a": "①", "e": "so ~ that can't = too + 형용사/부사 + to부정사", "answerIndex": 0, "answer": "① He is too young to drive.", "short": "He is too young to drive.", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 2, "v": 1}, {"no": 4, "set": 0, "type": "객관식", "q": "명사가 뒤따를 때 'such'를 바르게 쓴 문장은?", "opts": ["She is such a kind person that everyone likes her.", "She is so a kind person that everyone likes her.", "She is a such kind person that everyone likes her.", "She is such kind that everyone likes her."], "a": "①", "e": "such (+ a/an) + 형용사 + 명사 + that", "answerIndex": 0, "answer": "① She is such a kind person that everyone likes her.", "short": "She is such a kind person that everyone likes her.", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 3, "v": 1}, {"no": 5, "set": 0, "type": "주관식", "q": "목적('~하기 위해서')을 나타내도록 빈칸에 들어갈 한 단어는?\nI will leave early (   ) that I can catch the train.", "opts": null, "a": "so", "e": "so that + 주어 + can (~하기 위해서)", "answer": "so", "short": "so", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 4, "v": 0, "nm": ["such", "too", "in"], "exact": ["so"]}, {"no": 6, "set": 0, "type": "주관식", "q": "시제 일치 주의: 어법상 틀린 단어를 찾아 바르게 고치시오.\n'I was so tired that I can not open my eyes.'", "opts": null, "a": "could not", "e": "주절이 과거(was)이므로 could not", "answer": "could not", "short": "could not", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 5, "v": 0, "nm": ["can't", "cannot", "was"], "exact": ["could not", "couldn't", "could"]}, {"no": 7, "set": 0, "type": "주관식", "q": "괄호 안에서 어법상 알맞은 품사를 고르시오.\nHe spoke so (quiet / quietly) that nobody could hear him.", "opts": null, "a": "quietly", "e": "동사 spoke를 수식하는 부사 quietly", "answer": "quietly", "short": "quietly", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 6, "v": 0, "nm": ["quiet"], "exact": ["quietly"]}, {"no": 8, "set": 0, "type": "객관식", "q": "다음 문장 전환 중 뜻이 반대로 잘못된 것은?", "opts": ["The box is so heavy that I can lift it. = The box is too heavy for me to lift.", "He is so smart that he can solve it. = He is smart enough to solve it.", "She was so busy that she couldn't call. = She was too busy to call.", "The tea is so hot that I can't drink it. = The tea is too hot for me to drink."], "a": "①", "e": "can lift(들 수 있다) vs too heavy(들 수 없다)", "answerIndex": 0, "answer": "① The box is so heavy that I can lift it. = The box is too heavy for me to lift.", "short": "The box is so heavy that I can lift it. = The box is too heavy for me to lift.", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 7, "v": 1}, {"no": 9, "set": 0, "type": "객관식", "q": "'그 시험은 너무 어려워서 아무도 통과하지 못했다.' 영작이 바른 것은?", "opts": ["The test was so difficult that no one passed it.", "The test was difficult so that no one passed it.", "The test was too difficult that no one passed it.", "The test was such difficult that no one passed it."], "a": "①", "e": "so + 형용사 + that + 주어 + 동사", "answerIndex": 0, "answer": "① The test was so difficult that no one passed it.", "short": "The test was so difficult that no one passed it.", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 8, "v": 1}, {"no": 10, "set": 0, "type": "주관식", "q": "빈칸에 들어갈 말을 순서대로 쓰시오. (예: too, so)\n• The water is ( A ) cold to swim in.\n• The water is ( B ) cold that we cannot swim.", "opts": null, "a": "too, so", "e": "to부정사 앞엔 too, that절 앞엔 so", "answer": "too, so", "short": "too, so", "ref": "Lesson 7. so ~ that 핵심", "bo": 0, "ch": 9, "v": 0, "nm": ["so, too", "such, so"], "exact": ["too, so", "too,so", "too so"]}, {"no": 11, "set": 1, "type": "객관식", "q": "[Check Up] 가주어 it으로 시작하여 바르게 전환한 것은?\n'To get up early is hard.'", "opts": ["It is hard to get up early.", "It is hard getting up early to.", "To get up early it is hard.", "It to get up early is hard."], "a": "①", "e": "It(가주어) is hard to get up early(진주어).", "answerIndex": 0, "answer": "① It is hard to get up early.", "short": "It is hard to get up early.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 10, "v": 1}, {"no": 12, "set": 1, "type": "객관식", "q": "that절이 주어일 때 가주어 it으로 바르게 전환한 것은?\n'That the cell phone is broken is clear.'", "opts": ["It is clear that the cell phone is broken.", "It is clear to break the cell phone.", "That is clear it the cell phone is broken.", "It the cell phone is broken is clear."], "a": "①", "e": "It is clear that the cell phone is broken.", "answerIndex": 0, "answer": "① It is clear that the cell phone is broken.", "short": "It is clear that the cell phone is broken.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 11, "v": 1}, {"no": 13, "set": 1, "type": "주관식", "q": "빈칸에 알맞은 전치사를 쓰시오.\nIt is difficult (    ) me to solve this problem.", "opts": null, "a": "for", "e": "일반 형용사(difficult)일 때 의미상의 주어 = for + 목적격", "answer": "for", "short": "for", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 12, "v": 0, "nm": ["of", "to", "with"], "exact": ["for"]}, {"no": 14, "set": 1, "type": "객관식", "q": "빈칸에 'of'를 써야 하는 문장은? (사람의 성격·태도 형용사)", "opts": ["It was rude _______ him to say that.", "It is important _______ him to exercise regularly.", "It is easy _______ her to play the piano.", "It is necessary _______ us to wear a mask."], "a": "①", "e": "kind, nice, smart, polite, wise, rude, silly, careless 등은 of + 목적격", "answerIndex": 0, "answer": "① It was rude _______ him to say that.", "short": "It was rude _______ him to say that.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 13, "v": 1}, {"no": 15, "set": 1, "type": "주관식", "q": "빈칸에 알맞은 대명사의 형태를 고르시오.\nIt is easy for (he / him) to pass the test.", "opts": null, "a": "him", "e": "전치사 뒤에는 목적격(him)", "answer": "him", "short": "him", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 14, "v": 0, "nm": ["he", "his", "himself"], "exact": ["him"]}, {"no": 16, "set": 1, "type": "객관식", "q": "다음 중 어법상 틀린 문장은?", "opts": ["It is generous for him to donate all his money.", "It is wise of her to accept the offer.", "It is careless of you to lose the key.", "It is good for your health to eat vegetables."], "a": "①", "e": "generous(관대한)는 성품 형용사이므로 of him", "answerIndex": 0, "answer": "① It is generous for him to donate all his money.", "short": "It is generous for him to donate all his money.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 15, "v": 1}, {"no": 17, "set": 1, "type": "객관식", "q": "다음 중 밑줄 친 'it'의 쓰임이 '가주어'인 것은?", "opts": ["It is exciting to go to a K-pop concert.", "It is cold and windy today. (날씨)", "It is seven o'clock now. (시간)", "I like this bag. It is light. (대명사)"], "a": "①", "e": "to go 이하가 진주어인 가주어 it", "answerIndex": 0, "answer": "① It is exciting to go to a K-pop concert.", "short": "It is exciting to go to a K-pop concert.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 16, "v": 1}, {"no": 18, "set": 1, "type": "객관식", "q": "다음 중 'it'이 '비인칭 주어'로 쓰인 문장은?", "opts": ["It is five kilometers to the station.", "It is important to learn English.", "It is true that she won the prize.", "Where is my watch? - It is on the desk."], "a": "①", "e": "거리(five kilometers) = 비인칭 주어", "answerIndex": 0, "answer": "① It is five kilometers to the station.", "short": "It is five kilometers to the station.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 17, "v": 1}, {"no": 19, "set": 1, "type": "주관식", "q": "괄호 안 단어를 배열하시오: '규칙적으로 운동하는 것은 중요하다.'\n(exercise, is, it, to, regularly, important)", "opts": null, "a": "It is important to exercise regularly.", "e": "It is important to exercise regularly.", "answer": "It is important to exercise regularly.", "short": "It is important to exercise regularly.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 18, "v": 0, "nm": ["To exercise is important."], "exact": ["It is important to exercise regularly.", "it is important to exercise regularly."]}, {"no": 20, "set": 1, "type": "객관식", "q": "'It is always good to get together.'에서 가주어 it의 해석으로 옳은 것은?", "opts": ["가주어 it은 '그것'이라고 해석하지 않는다.", "'그것은 항상 좋다'라고 해석한다.", "'이것'이라고 해석한다.", "날씨로 해석한다."], "a": "①", "e": "가주어 it은 해석하지 않고 진주어를 주어로 해석합니다.", "answerIndex": 0, "answer": "① 가주어 it은 '그것'이라고 해석하지 않는다.", "short": "가주어 it은 '그것'이라고 해석하지 않는다.", "ref": "Lesson 7. 가주어 it · 의미상의 주어 핵심", "bo": 1, "ch": 19, "v": 1}, {"no": 21, "set": 2, "type": "객관식", "q": "[Check Up] 괄호 안 단어를 바르게 배열한 것은?\n'날씨가 추울 뿐만 아니라 바람도 분다.' (is, the, weather, not, cold, only, but, windy, also)", "opts": ["The weather is not only cold but also windy.", "The weather is cold not only but also windy.", "Not only the weather is cold but also windy.", "The weather is not only but also cold windy."], "a": "①", "e": "The weather is not only cold but also windy.", "answerIndex": 0, "answer": "① The weather is not only cold but also windy.", "short": "The weather is not only cold but also windy.", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 20, "v": 1}, {"no": 22, "set": 2, "type": "주관식", "q": "상관접속사 'not only A but also B'에서 생략 가능한 한 단어는?", "opts": null, "a": "also", "e": "also는 생략 가능", "answer": "also", "short": "also", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 21, "v": 0, "nm": ["not", "only", "but"], "exact": ["also"]}, {"no": 23, "set": 2, "type": "객관식", "q": "문장 전환이 바른 것은?\n'She packed not only clothes but also snacks.'", "opts": ["She packed snacks as well as clothes.", "She packed clothes as well as snacks.", "She packed not snacks but clothes.", "She packed neither clothes nor snacks."], "a": "①", "e": "not only A but also B = B as well as A (순서 바뀜 주의!)", "answerIndex": 0, "answer": "① She packed snacks as well as clothes.", "short": "She packed snacks as well as clothes.", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 22, "v": 1}, {"no": 24, "set": 2, "type": "객관식", "q": "병렬 구조(문법적으로 대등한 형태)가 바르게 지켜진 문장은?", "opts": ["He enjoys not only swimming but also skiing.", "He enjoys not only swim but also skiing.", "He enjoys not only swimming but also to ski.", "She is not only smart but also runs fast."], "a": "①", "e": "동명사(swimming) - 동명사(skiing) 병렬", "answerIndex": 0, "answer": "① He enjoys not only swimming but also skiing.", "short": "He enjoys not only swimming but also skiing.", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 23, "v": 1}, {"no": 25, "set": 2, "type": "주관식", "q": "전치사 병렬 주의: 빈칸에 알맞은 전치사를 쓰시오.\nI am interested not only in music but also (   ) art.", "opts": null, "a": "in", "e": "in music과 병렬 -> in art", "answer": "in", "short": "in", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 24, "v": 0, "nm": ["at", "on", "for"], "exact": ["in"]}, {"no": 26, "set": 2, "type": "객관식", "q": "다음 빈칸에 알맞은 동사는? (수의 일치: B에 일치)\nNot only the students but also the teacher _______ to join the event.", "opts": ["wants", "want", "are wanting", "were wanting"], "a": "①", "e": "B에 해당하는 the teacher가 단수이므로 wants", "answerIndex": 0, "answer": "① wants", "short": "wants", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 25, "v": 1}, {"no": 27, "set": 2, "type": "주관식", "q": "빈칸에 알맞은 be동사(is / are)를 쓰시오.\nBoth Tom and Anna (    ) absent today.", "opts": null, "a": "are", "e": "both A and B는 항상 복수 취급 -> are", "answer": "are", "short": "are", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 26, "v": 0, "nm": ["is", "am", "was"], "exact": ["are"]}, {"no": 28, "set": 2, "type": "객관식", "q": "다음 빈칸에 알맞은 동사는?\nEither you or she _______ going to take the job.", "opts": ["is", "are", "am", "be"], "a": "①", "e": "either A or B는 B(she)에 일치 -> is", "answerIndex": 0, "answer": "① is", "short": "is", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 27, "v": 1}, {"no": 29, "set": 2, "type": "객관식", "q": "상관접속사의 뜻 연결이 잘못된 것은?", "opts": ["neither A nor B - A와 B 둘 다", "both A and B - A와 B 둘 다", "either A or B - A와 B 둘 중 하나", "not A but B - A가 아니라 B"], "a": "①", "e": "neither A nor B = A와 B 둘 다 아닌", "answerIndex": 0, "answer": "① neither A nor B - A와 B 둘 다", "short": "neither A nor B - A와 B 둘 다", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 28, "v": 1}, {"no": 30, "set": 2, "type": "주관식", "q": "수 일치 주의: 틀린 단어를 고쳐 쓰시오.\n'The teacher as well as the students want to join the event.'", "opts": null, "a": "wants", "e": "B as well as A에서는 B(The teacher, 단수)에 일치 -> wants", "answer": "wants", "short": "wants", "ref": "Lesson 8. not only ~ but also 핵심", "bo": 2, "ch": 29, "v": 0, "nm": ["want"], "exact": ["wants"]}, {"no": 31, "set": 3, "type": "객관식", "q": "[Check Up] 어법상 틀린 부분을 바르게 고친 문장은?\n'Do you know what does the sign mean?'", "opts": ["Do you know what the sign means?", "Do you know what means the sign?", "Do you know does the sign mean what?", "What do you know the sign means?"], "a": "①", "e": "간접의문문 어순: 의문사 + 주어 + 동사 (does 삭제, means)", "answerIndex": 0, "answer": "① Do you know what the sign means?", "short": "Do you know what the sign means?", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 30, "v": 1}, {"no": 32, "set": 3, "type": "객관식", "q": "두 문장을 간접의문문으로 바르게 합친 것은?\n'Can you tell me?' + 'Where is the post office?'", "opts": ["Can you tell me where the post office is?", "Can you tell me where is the post office?", "Where can you tell me the post office is?", "Can you tell me that where the post office is?"], "a": "①", "e": "where + the post office(주어) + is(동사)", "answerIndex": 0, "answer": "① Can you tell me where the post office is?", "short": "Can you tell me where the post office is?", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 31, "v": 1}, {"no": 33, "set": 3, "type": "객관식", "q": "의문사가 없는 의문문을 간접의문문으로 바르게 합친 것은?\n'Can you tell me?' + 'Is the store open?'", "opts": ["Can you tell me if the store is open?", "Can you tell me is the store open?", "Can you tell me that the store is open?", "Can you tell me whether open the store is?"], "a": "①", "e": "의문사 없을 때: if[whether] + 주어 + 동사", "answerIndex": 0, "answer": "① Can you tell me if the store is open?", "short": "Can you tell me if the store is open?", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 32, "v": 1}, {"no": 34, "set": 3, "type": "객관식", "q": "의문사가 직접의문문의 '주어' 역할을 할 때 바른 문장은?", "opts": ["I'm not sure what caused the problem.", "I don't know who did break the window.", "Do you know who is that boy?", "Tell me what time does the train arrive."], "a": "①", "e": "what이 주어이므로 '의문사(주어)+동사' 어순 유지", "answerIndex": 0, "answer": "① I'm not sure what caused the problem.", "short": "I'm not sure what caused the problem.", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 33, "v": 1}, {"no": 35, "set": 3, "type": "객관식", "q": "생각·추측 동사(think, believe, guess, suppose, imagine)가 쓰일 때 바른 문장은?\n'Do you think?' + 'What is his plan?'", "opts": ["What do you think his plan is?", "Do you think what his plan is?", "What do you think is his plan?", "Do you think what is his plan?"], "a": "①", "e": "think가 주절 동사이면 의문사(What)가 문장 맨 앞으로 이동", "answerIndex": 0, "answer": "① What do you think his plan is?", "short": "What do you think his plan is?", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 34, "v": 1}, {"no": 36, "set": 3, "type": "주관식", "q": "시제 일치 주의: 빈칸을 알맞은 동사 형태로 채우시오.\n'I wonder.' + 'Did she pass the test?' → I wonder if she (      ) the test.", "opts": null, "a": "passed", "e": "did를 없애고 과거형 passed", "answer": "passed", "short": "passed", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 35, "v": 0, "nm": ["pass", "did pass"], "exact": ["passed"]}, {"no": 37, "set": 3, "type": "주관식", "q": "빈칸에 알맞은 단어를 쓰시오.\nI wonder (     ) many languages he can speak.", "opts": null, "a": "how", "e": "how many languages + 주어 + 동사", "answer": "how", "short": "how", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 36, "v": 0, "nm": ["what", "which", "where"], "exact": ["how"]}, {"no": 38, "set": 3, "type": "주관식", "q": "빈칸에 알맞은 접속사를 쓰시오.\nI want to know (       ) he will come to the party or not.", "opts": null, "a": "whether", "e": "or not과 함께 쓰일 때는 whether가 자연스러움", "answer": "whether", "short": "whether", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 37, "v": 0, "nm": ["that", "what", "which"], "exact": ["whether", "if"]}, {"no": 39, "set": 3, "type": "주관식", "q": "문두 도치 주의: 빈칸에 들어갈 한 단어는?\n(     ) do you believe is the best player?", "opts": null, "a": "Who", "e": "believe 때문에 의문사 Who가 문두로 이동", "answer": "Who", "short": "Who", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 38, "v": 0, "nm": ["What", "Which", "Where"], "exact": ["Who", "who"]}, {"no": 40, "set": 3, "type": "객관식", "q": "다음 중 어법상 틀린 문장은?", "opts": ["Do you know how long did it take?", "Do you know how long it took?", "Tell me where she lives.", "Can you guess why she was angry?"], "a": "①", "e": "how long it took가 올바른 평서문 어순", "answerIndex": 0, "answer": "① Do you know how long did it take?", "short": "Do you know how long did it take?", "ref": "Lesson 8. 간접의문문 핵심", "bo": 3, "ch": 39, "v": 1}], "sets": ["Lesson 7. so ~ that 핵심", "Lesson 7. 가주어 it · 의미상의 주어 핵심", "Lesson 8. not only ~ but also 핵심", "Lesson 8. 간접의문문 핵심"]};
+const ITEMS=DATA.items, SETS=DATA.sets;
+const N=ITEMS.length, H=Math.ceil(N/2);
+const ORDER=ITEMS.slice().sort((a,b)=>a.bo-b.bo||a.ch-b.ch||a.v-b.v||a.no-b.no);
+const KEY='englishCore40_v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const qh=s=>esc(s).replace(/([㐀-鿿豈-﫿]+)/g,'<span class="hz">$1</span>');
+const qq=s=>{const h=qh(s);return /^'/.test(s)?h.replace(/class="hz"/g,'class="hz sm"'):h};
+const CIRC=['①','②','③','④'];
+const RNAME={all:`전체 ${N}문항`,h1:`앞 절반 ${H}문항`,h2:`뒤 절반 ${N-H}문항`};
+SETS.forEach((s,i)=>RNAME['s'+i]=s);
+$('prange').innerHTML=Object.keys(RNAME).map(k=>`<option value="${k}">${esc(RNAME[k])}</option>`).join('');
+$('scope').innerHTML=`<option value="all">전체 ${N}문항</option>`+SETS.map((s,i)=>`<option value="${i}">${esc(s)} (${ITEMS.filter(x=>x.set===i).length}문항)</option>`).join('');
+$('thr').innerHTML=[1,.95,.9,.8].map(r=>Math.round(N*r)).map(v=>`<option value="${v}">${v}개</option>`).join('');
+let mem=null;
+function fresh(){return{lv:{},due:{},turn:0,thr:N,mode:'learn',scope:'all',grad:false,phase:1,prange:'all',qform:'mix',mcMode:'orig',mcModeL:'orig',ab:null,kh:{},khShort:'mc',khShow:'screen',rv:{},cycle:0,prac:{},best:0,bestInfo:null,runs:[]}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(fresh(),JSON.parse(r))}catch(e){}return mem||fresh()}
+let S=load();
+const bootStamp=S.savedAt||0;
+let cloudRef=null,cloudBusy=false,cloudDirty=false;
+function save(){S.savedAt=Date.now();mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudDirty=true;pushCloud()}
+async function pushCloud(){
+  if(!cloudRef||cloudBusy||!cloudDirty)return;
+  cloudBusy=true;cloudDirty=false;
+  try{await cloudRef.set({json:JSON.stringify(S),savedAt:S.savedAt});setSync('계정에 저장됨')}
+  catch(e){setSync('계정 저장 실패 · 이 브라우저에만 저장 중');cloudDirty=true}
+  cloudBusy=false;if(cloudDirty)setTimeout(pushCloud,1500);
+}
+function setSync(t){const el=$('sync');if(el)el.textContent=t}
+function mergeState(local,remote,localStamp){
+  const remoteNewer=(remote.savedAt||0)>=localStamp;
+  const base=remoteNewer?remote:local, other=remoteNewer?local:remote;
+  const out=Object.assign(fresh(),JSON.parse(JSON.stringify(base)));
+  out.prac=out.prac||{};
+  for(const [k,v] of Object.entries(other.prac||{})){const b=out.prac[k];if(!b){out.prac[k]=v;continue}
+    const bt=b.t||0,vt=v.t||0;if(vt>bt||(vt===bt&&(v.a||0)>(b.a||0)))out.prac[k]=v}
+  out.ab=out.ab||{};out.kh=out.kh||{};
+  for(const grp of ['kh','ab'])for(const [k,v] of Object.entries(other[grp]||{})){const b=out[grp][k];if(!b){out[grp][k]=v;continue}
+    if((v.best||0)>(b.best||0)){b.best=v.best;b.info=v.info}if((v.runs||[]).length>(b.runs||[]).length)b.runs=v.runs}
+  return out;
+}
+function syncSelects(){$('khShort').value=S.khShort||'mc';$('khShow').value=S.khShow||'screen';$('scope').value=S.scope;$('thr').value=String(S.thr);$('prange').value=S.prange||'all';$('qform').value=S.qform||'mix';$('mcMode').value=S.mcMode||'orig';$('mcModeL').value=S.mcModeL||'orig'}
+async function initCloud(){
+  setSync('계정 기록 불러오는 중…');
+  try{
+    const db=await claude.use('db'), user=await claude.use('user');
+    if(!db||!user){setSync('계정 저장 불가 · 이 브라우저에만 저장 중');return}
+    const id=await user.id();
+    const col=db.collection('data/users/'+id);
+    const ref=col.doc('progress');
+    const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
+    const d=snap&&(typeof snap.data==='function'?snap.data():snap);
+    let remote=null;try{if(d&&d.json)remote=JSON.parse(d.json)}catch(e){}
+    if(remote){
+      try{await col.doc('backup').set({json:d.json,savedAt:remote.savedAt||0,at:Date.now()})}catch(e){}
+      S=mergeState(S,remote,bootStamp);mem=S;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      syncSelects();setMode(S.mode==='attack'?'prac':S.mode);
+    }
+    cloudRef=ref;cloudDirty=true;await pushCloud();
+  }catch(e){setSync('계정 저장 불가 · 이 브라우저에만 저장 중')}
+}
+const lv=no=>S.lv[no]||0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return(s||'').replace(/[\s·,.\-—"'‘’“”()\[\]]/g,'').toLowerCase()}
+function normX(s){return(s||'').replace(/[\s,.·()\[\]'"‘’“”!?~\-—:;/…]/g,'')}
+function checkShort(it,v){const u=normX(v);if(!u)return false;return(it.exact||[]).some(a=>normX(a)===u)}
+const HALF1=ORDER.slice(0,H), HALF2=ORDER.slice(H);
+function mcStyle(kind){
+  if(kind==='prac')return S.mcMode||'orig';
+  return S.mcModeL==='tricky'?'tricky':'orig';
+}
+const MCNAME={orig:'',tricky:' · 모양 비슷한 한자'};
+function modeBests(){
+  const names={orig:'기본 보기',tricky:'모양 비슷한 한자'};
+  return Object.keys(names).map(m=>{const k=S.prange+(m==='orig'?'':'_'+m);const b=(S.ab&&S.ab[k]&&S.ab[k].best)||0;const t=tierOf(b);
+    const txt=`${names[m]} ${b?b+'점'+(t?' '+t.n:''):'기록 없음'}`;return m===(S.mcMode||'orig')?`<b>${txt}</b>`:txt}).join(' · ');
+}
+function rname(){return RNAME[S.prange]+(MCNAME[S.mcMode||'orig']||'')}
+function scopeItems(){
+  if(S.scope!=='all')return ORDER.filter(i=>i.set===+S.scope);
+  return S.phase===1?HALF1:S.phase===2?HALF2:ORDER;
+}
+function twoStep(btn,msg,fn){
+  if(btn.dataset.arm==='1'){btn.dataset.arm='';btn.textContent=btn.dataset.orig;clearTimeout(btn._t);fn();return}
+  btn.dataset.orig=btn.dataset.orig||btn.textContent;btn.dataset.arm='1';btn.textContent=msg+' (한 번 더 누르면 실행)';
+  clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.dataset.arm='';btn.textContent=btn.dataset.orig},5000);
+}
+function rangeItems(){
+  const p=S.prange||'all';let r=p==='h1'?HALF1:p==='h2'?HALF2:p[0]==='s'?ITEMS.filter(i=>i.set===+p.slice(1)):ITEMS;
+  const f=S.qform||'mix';if(f==='fwd')r=r.filter(i=>i.v===0);else if(f==='rev')r=r.filter(i=>i.v===1);
+  return r;
+}
+function AB(){if(!S.ab)S.ab={};const k=S.prange+((S.mcMode||'orig')==='orig'?'':'_'+S.mcMode);if(!S.ab[k])S.ab[k]={best:0,info:null,runs:[]};return S.ab[k]}
+let phaseMsg='';
+function updatePhase(){
+  if(S.phase<2&&HALF1.every(i=>lv(i.no)>=3)){S.phase=2;phaseMsg=`앞 절반 ${H}문항을 다 외웠어요! 이제 뒤 절반을 처음부터 배웁니다. (앞 절반은 복습하지 않아요)`}
+  if(S.phase<3&&ITEMS.every(i=>lv(i.no)>=3)){S.phase=3;S.rv={};phaseMsg=`${N}문항을 모두 외웠어요! 이제 전체 복습을 시작합니다.`}
+  if(phaseMsg){$('banner').classList.remove('hidden');$('banner').textContent=phaseMsg;phaseMsg=''}
+}
+const rvCount=()=>ITEMS.filter(i=>S.rv[i.no]).length;
+function nextReviewAll(){
+  const relearn=ORDER.filter(i=>lv(i.no)<3&&lv(i.no)>=1&&(S.due[i.no]||0)<=S.turn&&i.no!==lastNo)
+    .sort((a,b)=>lv(a.no)-lv(b.no)||(S.due[a.no]||0)-(S.due[b.no]||0));
+  if(relearn.length){const it=relearn[0];return makeTask(it,lv(it.no)===1?'recog':'recall')}
+  let left=ORDER.filter(i=>lv(i.no)>=3&&!S.rv[i.no]&&i.no!==lastNo);
+  if(!left.length&&ORDER.every(i=>S.rv[i.no])){
+    S.cycle++;S.rv={};
+    $('banner').classList.remove('hidden');$('banner').textContent=`전체 복습 ${S.cycle}바퀴 완료! 다시 섞어서 한 바퀴 더 돕니다.`;
+    left=ORDER.filter(i=>i.no!==lastNo);
+  }
+  if(!left.length){const c=ORDER.filter(i=>lv(i.no)<3&&i.no!==lastNo);const it=c[0]||ORDER[0];return makeTask(it,lv(it.no)<=1?'recog':'recall')}
+  return makeTask(left[Math.floor(Math.random()*left.length)],'review');
+}
+function mastered(){return ITEMS.filter(i=>lv(i.no)>=3).length}
+function pracScore(){return rangeItems().filter(i=>S.prac[i.no]&&S.prac[i.no].last).length}
+
+let task=null,answered=false,lastNo=null,pAsked=0,pBlock={};
+const ROUND=20, LIMIT=20;
+const TIERS=[{n:'D',v:4,d:'18개 정답 · 문제당 12초'},{n:'C',v:6,d:'20개 모두 정답 · 문제당 10초'},{n:'B',v:10,d:'20개 모두 정답 · 문제당 6초'},{n:'A',v:15,d:'20개 모두 정답 · 문제당 4초'},{n:'S',v:20,d:'20개 모두 정답 · 문제당 3초'},{n:'SS',v:30,d:'20개 모두 정답 · 문제당 2초'}];
+function tierOf(x){let t=null;TIERS.forEach(T=>{if(x>=T.v)t=T});return t}
+function nextTier(x){return TIERS.find(T=>x<T.v)}
+function tierTable(cur){return '<table>'+TIERS.map(T=>`<tr><td><b>${T.n}</b></td><td>${T.v}점 이상</td><td class="muted">${T.d}</td><td>${cur>=T.v?'✔':''}</td></tr>`).join('')+'</table>'}
+let A=null, tick=null, qStart=0, autoNext=null;
+function stopTimer(){if(tick){clearInterval(tick);tick=null}if(autoNext){clearTimeout(autoNext);autoNext=null}}
+function newRun(){A={list:shuffle(rangeItems()).slice(0,ROUND),i:0,ok:0,time:0,done:false,started:false}}
+function attackIntro(){
+  stopTimer();const ab=AB();
+  $('tag').className='tag t-atk';$('tag').textContent='타임어택';$('ref').textContent=rname();
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="q">준비되면 시작을 누르세요</div>
+  <div>${esc(RNAME[S.prange])}에서 무작위 ${ROUND}문제 · 문제당 ${LIMIT}초${S.mcMode==='tricky'?' · 한자 고르기는 모양 비슷한 한자 보기':''}</div>
+  <div class="muted">점수 = 분당 정답 수 × 정답률 · 맞히면 바로 다음 문제로 넘어갑니다</div>
+  <div style="margin-top:8px">최고 기록: <b>${ab.best||0}</b>${ab.info?` (${ab.info.ok}개 정답 / ${ab.info.secs}초)`:''}${tierOf(ab.best||0)?` · <b>${tierOf(ab.best).n}</b>`:''}</div>
+  <div style="margin-top:6px" class="muted">보기 방식별 최고 기록 (지금 방식은 굵게): ${modeBests()}</div>
+  <div style="margin-top:10px" class="muted">등급 기준 (목표는 A 15점: 다 맞히고 문제당 4초 안에)</div>${tierTable(ab.best||0)}</div>`;
+  $('actions').innerHTML='<button class="b" id="startAtk">시작 (Enter)</button>';
+  $('startAtk').onclick=()=>{A.started=true;next()};
+}
+function nextAttack(){
+  if(!A||A.done)newRun();
+  if(A.i>=A.list.length){A.done=true;return null}
+  const t=makeTask(A.list[A.i],'prac');t.kind='attack';return t;
+}
+function finishRun(){
+  stopTimer();
+  const secs=Math.max(A.time,ROUND);
+  const score=Math.round(A.ok*60/secs*(A.ok/ROUND)*10)/10;
+  const ab=AB();const prev=ab.best||0, isBest=score>prev;
+  if(isBest){ab.best=score;ab.info={ok:A.ok,secs:Math.round(secs*10)/10,at:Date.now()}}
+  ab.runs.push(score);if(ab.runs.length>30)ab.runs.shift();
+  save();A.done=true;
+  $('tag').className='tag t-atk';$('tag').textContent='라운드 끝';$('ref').textContent='';
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="muted">${esc(rname())} · 이번 점수 (분당 정답 수 × 정답률)</div><div class="big">${score}</div>
+  <div>${ROUND}문제 중 ${A.ok}개 정답 · 걸린 시간 ${(Math.round(secs*10)/10)}초 · 문제당 평균 ${(Math.round(secs/ROUND*10)/10)}초</div>
+  <div style="margin-top:6px;font-weight:700;color:${isBest?'#1f7a4d':'#667085'}">${isBest?(prev?`최고 기록 갱신! (이전 ${prev})`:'첫 기록입니다!'):`최고 기록 ${ab.best}까지 ${Math.round((ab.best-score)*10)/10} 남았어요`}</div>
+  <div style="margin-top:6px">${tierOf(score)?`등급: <b>${tierOf(score).n}</b>`:'아직 D(4점) 전이에요'}${nextTier(score)?` · ${nextTier(score).n}(${nextTier(score).v}점)까지 ${Math.round((nextTier(score).v-score)*10)/10}점`:' · 최고 등급!'}</div>
+  <div class="muted" style="margin-top:6px">최근 기록: ${ab.runs.slice(-5).join(' → ')}</div>${tierTable(score)}</div>`;
+  $('actions').innerHTML='<button class="b" id="again">다시 도전 (Enter)</button>';
+  $('again').onclick=()=>{newRun();A.started=true;next()};
+  updateScore();
+}
+
+function nextLearn(){
+  S.turn++;
+  if(S.scope==='all'){updatePhase();if(S.phase===3)return nextReviewAll();}
+  const pool=scopeItems();
+  const active=pool.filter(i=>lv(i.no)>=1);
+  const learning=active.filter(i=>lv(i.no)<3).length;
+  const due=active.filter(i=>(S.due[i.no]||0)<=S.turn&&i.no!==lastNo);
+  const unseen=pool.filter(i=>lv(i.no)===0);
+  let it,kind;
+  if(due.length){due.sort((a,b)=>lv(a.no)-lv(b.no)||(S.due[a.no]||0)-(S.due[b.no]||0));it=due[0]}
+  else if(unseen.length&&(learning<5||!active.length)){it=unseen[0];kind='teach'}
+  else if(unseen.length&&learning>=5){
+    const cand=active.filter(i=>i.no!==lastNo&&lv(i.no)<3).sort((a,b)=>(S.due[a.no]||0)-(S.due[b.no]||0));
+    it=cand[0]||unseen[0];if(!cand[0])kind='teach';
+  }else{
+    const cand=active.filter(i=>i.no!==lastNo).sort((a,b)=>(S.due[a.no]||0)-(S.due[b.no]||0));
+    it=cand[0]||active[0];
+  }
+  if(!kind){const l=lv(it.no);kind=l===1?'recog':l===2?'recall':'review'}
+  return makeTask(it,kind);
+}
+function makeTask(it,kind){
+  const t={it,kind,choices:null,qtext:it.q};
+  if(kind==='teach')return t;
+  const st=mcStyle(kind);t.style=st;
+  if(it.type==='객관식'){
+    if(st==='tricky'&&it.tk){t.choices=shuffle([{t:it.tk.c,ok:true},...it.tk.d.map(x=>({t:x,ok:false}))]);return t}
+    t.choices=shuffle(it.opts.map((o,k)=>({t:o,ok:k===it.answerIndex})));
+  }else if(kind==='recog'&&st==='tricky'&&it.nm){
+    t.choices=shuffle([{t:it.short,ok:true},...it.nm.map(x=>({t:x,ok:false}))]);
+  }else if(kind==='recog'){
+    const others=shuffle(ITEMS.filter(x=>x.type==='주관식'&&x.no!==it.no&&norm(x.short)!==norm(it.short)));
+    others.sort((a,b)=>(b.bo===it.bo)-(a.bo===it.bo));
+    const ds=[];for(const o of others){if(!ds.some(d=>norm(d)===norm(o.short)))ds.push(o.short);if(ds.length===3)break}
+    t.choices=shuffle([{t:it.short,ok:true},...ds.map(d=>({t:d,ok:false}))]);
+  }
+  return t;
+}
+function nextPrac(){
+  pAsked++;
+  const RI=rangeItems();let c=RI.filter(i=>i.no!==lastNo&&!(pBlock[i.no]>pAsked));if(!c.length)c=RI.filter(i=>i.no!==lastNo);if(!c.length)c=RI;
+  const w=c.map(i=>{const s=S.prac[i.no]||{a:0,w:0};return(s.w*2+1)/Math.pow(s.a+1,2)});
+  let r=Math.random()*w.reduce((x,y)=>x+y,0),it=c[c.length-1];
+  for(let k=0;k<c.length;k++){r-=w[k];if(r<=0){it=c[k];break}}
+  return makeTask(it,'prac');
+}
+
+const KH_ROUND=20, KH_T=20, KH_MAX=28500;
+const KC=[{c:'#e21b3c',s:'▲',n:'빨강 세모'},{c:'#1368ce',s:'◆',n:'파랑 마름모'},{c:'#d89e00',s:'●',n:'노랑 동그라미'},{c:'#26890c',s:'■',n:'초록 네모'}];
+let K=null,kTick=null,kStart=0;
+function khStop(){if(kTick){clearInterval(kTick);kTick=null}}
+function khKey(){return S.prange+((S.khShort||'mc')==='type'?'_type':'')}
+function khRec(){S.kh=S.kh||{};const k=khKey();if(!S.kh[k])S.kh[k]={best:0,info:null,runs:[]};return S.kh[k]}
+function khName(){return RNAME[S.prange]+((S.khShort||'mc')==='type'?' · 뜻과 음 직접 쓰기':'')}
+function khNorm(s){return(s||'').toLowerCase().replace(/[\s,.·()\[\]'"‘’“”!?~\-—:;/…]/g,'')}
+function khCheck(it,v){const u=khNorm(v);return !!u&&(it.exact||[]).some(a=>khNorm(a)===u)}
+function khNewRound(){K={list:shuffle(rangeItems()).slice(0,KH_ROUND),i:0,score:0,streak:0,ok:0,times:[],started:false,done:false}}
+function khFocus(on){$('rangeCard').classList.toggle('hidden',on);$('scoreCard').classList.toggle('hidden',on);if(on)window.scrollTo(0,0)}
+function khIntro(){
+  khStop();khFocus(false);const r=khRec();
+  $('tag').className='tag t-atk';$('tag').textContent='카훗 연습';$('ref').textContent=khName();
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="q">준비되면 시작을 누르세요</div>
+  <div>${esc(RNAME[S.prange])}에서 무작위 ${KH_ROUND}문제 · 문제당 ${KH_T}초</div>
+  <div class="muted">카훗처럼 빨리 맞힐수록 점수가 높습니다. 맞히면 최대 1000점이고, 제한 시간이 다 될 때쯤 맞히면 절반쯤으로 줄어듭니다. 0.5초 안에 맞히면 1000점입니다. 2문제 연속 정답부터는 보너스가 붙습니다(100점씩 늘어 최대 500점). 틀리거나 시간이 지나면 0점이고 연속 정답이 끊깁니다.</div>
+  <div class="muted" style="margin-top:6px">${(S.khShow||'screen')==='screen'?'카훗 기본 화면처럼 보기 글자는 위쪽 ‘앞 화면’에만 나오고, 아래 버튼에는 색과 모양만 있습니다. 컴퓨터에서는 숫자 1~4 키로도 누를 수 있습니다.':'보기 글자가 버튼에도 나옵니다.'}${(S.khShort||'mc')==='type'?' 뜻과 음 문제는 직접 씁니다 (20자까지).':' 뜻과 음 문제는 4지선다로 나옵니다.'}</div>
+  <div style="margin-top:8px">이 설정의 최고 점수: <b>${(r.best||0).toLocaleString()}</b>점${r.info?` (${r.info.ok}/${KH_ROUND} 정답)`:''}</div></div>`;
+  $('actions').innerHTML='<button class="b" id="startKh">시작 (Enter)</button>';
+  $('startKh').onclick=()=>{K.started=true;khQuestion()};
+}
+function khQuestion(){
+  khStop();answered=false;khFocus(true);
+  const it=K.list[K.i];K.answered=false;
+  let ch=null;
+  if(it.type==='객관식')ch=shuffle(it.opts.map((o,k)=>({t:o,ok:k===it.answerIndex})));
+  else if((S.khShort||'mc')!=='type')ch=shuffle([{t:it.short,ok:true},...(it.nm||[]).map(x=>({t:x,ok:false}))]);
+  K.choices=ch;
+  $('tag').className='tag t-atk';$('tag').textContent='카훗 연습';
+  $('ref').textContent=`${K.i+1} / ${KH_ROUND} · ${K.score.toLocaleString()}점 · 연속 정답 ${K.streak}`;
+  $('fb').innerHTML='';$('fb').className='';
+  const split=(S.khShow||'screen')==='screen';
+  let h=`<div class="timer"><div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tsec">${KH_T}초</b></div>`;
+  if(ch){
+    if(split){
+      h+=`<div class="kscreen"><div class="muted" style="font-size:12px">앞 화면</div><div class="q" style="margin:4px 0 8px">${qq(it.q)}</div>`+
+         ch.map((c,k)=>`<div class="kopt"><span class="kchip" style="background:${KC[k].c}">${KC[k].s}</span><span>${qh(c.t)}</span></div>`).join('')+`</div>`;
+      h+=`<div class="muted" style="font-size:12px">내 휴대폰</div><div class="kgrid">`+ch.map((c,k)=>`<button class="ktile only" data-k="${k}" style="background:${KC[k].c}" aria-label="${KC[k].n}"><span class="ks">${KC[k].s}</span></button>`).join('')+`</div>`;
+    }else{
+      h+=`<div class="q">${qq(it.q)}</div><div class="kgrid">`+ch.map((c,k)=>`<button class="ktile" data-k="${k}" style="background:${KC[k].c}"><span class="ks">${KC[k].s}</span><span>${qh(c.t)}</span></button>`).join('')+`</div>`;
+    }
+    $('body').innerHTML=h;$('actions').innerHTML='';
+    document.querySelectorAll('.ktile').forEach(b=>b.onclick=()=>khAnswer(ch[+b.dataset.k].ok,+b.dataset.k,false));
+  }else{
+    h+=`<div class="q">${qq(it.q)}</div><input type="text" id="inp" maxlength="20" placeholder="정답을 쓰고 Enter" autocomplete="off">`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML='<button class="b" id="sub">제출</button>';
+    $('sub').onclick=()=>{const v=$('inp').value;if(!v.trim())return $('inp').focus();K.given=v;khAnswer(khCheck(it,v),-1,false)};
+    setTimeout(()=>$('inp')&&$('inp').focus(),0);
+  }
+  kStart=performance.now();
+  kTick=setInterval(()=>{
+    const left=Math.max(0,KH_T-(performance.now()-kStart)/1000);
+    if($('tbar'))$('tbar').style.width=(left/KH_T*100)+'%';
+    if($('tsec'))$('tsec').textContent=Math.ceil(left)+'초';
+    if(left<=0&&!K.answered)khAnswer(false,-1,true);
+  },100);
+}
+function khAnswer(ok,picked,timeout){
+  if(!K||K.answered)return;K.answered=true;answered=true;khStop();
+  const it=K.list[K.i];
+  const t=Math.min(KH_T,(performance.now()-kStart)/1000);
+  let pts=0,bonus=0;
+  if(ok){pts=t<0.5?1000:Math.round((1-(t/KH_T)/2)*1000);K.streak++;K.ok++;bonus=K.streak>=2?Math.min(500,(K.streak-1)*100):0}
+  else K.streak=0;
+  K.score+=pts+bonus;K.times.push(t);
+  if(K.choices)document.querySelectorAll('.ktile').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(K.choices[k].ok)b.classList.add('right');else b.classList.add('dim')});
+  if($('inp'))$('inp').disabled=true;
+  let ans;
+  if(K.choices){const k=K.choices.findIndex(c=>c.ok);ans=`${KC[k].s} ${KC[k].n} · ${K.choices[k].t}`}
+  else ans=it.answer;
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=ok?`<div class="kpts">+${(pts+bonus).toLocaleString()}점</div>${pts}점 (${t.toFixed(1)}초)${bonus?` + 연속 정답 보너스 ${bonus}점 (${K.streak}연속)`:''}<div class="ex">${qh(it.e)}</div>`
+                   :`<b>${timeout?'시간 초과':'틀렸어요'}</b> · 0점, 연속 정답이 끊겼어요<div class="ex">정답: ${qh(ans)}</div><div class="ex">${qh(it.e)}</div>`;
+  $('ref').textContent=`${K.i+1} / ${KH_ROUND} · ${K.score.toLocaleString()}점 · 연속 정답 ${K.streak}`;
+  $('actions').innerHTML=`<button class="b" id="nx">${K.i+1<KH_ROUND?'다음 문제':'결과 보기'} (Enter)</button>`;
+  $('nx').onclick=()=>{K.i++;if(K.i>=Math.min(KH_ROUND,K.list.length))khFinish();else khQuestion()};
+}
+function khFinish(){
+  khStop();K.done=true;khFocus(false);
+  const r=khRec(),prev=r.best||0,isBest=K.score>prev;
+  const avg=K.times.length?K.times.reduce((a,b)=>a+b,0)/K.times.length:0;
+  if(isBest){r.best=K.score;r.info={ok:K.ok,avg:Math.round(avg*10)/10,at:Date.now()}}
+  r.runs=(r.runs||[]).concat(K.score).slice(-30);save();
+  $('tag').className='tag t-atk';$('tag').textContent='결과';$('ref').textContent=khName();
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="muted">이번 점수</div><div class="big">${K.score.toLocaleString()}</div>
+  <div>${KH_ROUND}문제 중 ${K.ok}개 정답 · 문제당 평균 ${avg.toFixed(1)}초 · 만점은 ${KH_MAX.toLocaleString()}점</div>
+  <div style="margin-top:6px;font-weight:700;color:${isBest?'#1f7a4d':'#667085'}">${isBest?(prev?`최고 점수 갱신! (이전 ${prev.toLocaleString()}점)`:'첫 기록입니다!'):`최고 점수 ${prev.toLocaleString()}점까지 ${(prev-K.score).toLocaleString()}점 남았어요`}</div>
+  <div class="muted" style="margin-top:6px">최근 점수: ${r.runs.slice(-5).map(x=>x.toLocaleString()).join(' → ')}</div></div>`;
+  $('actions').innerHTML='<button class="b" id="khAgain">다시 하기 (Enter)</button>';
+  $('khAgain').onclick=()=>{khNewRound();K.started=true;khQuestion()};
+  updateScore();
+}
+
+const TAGS={attack:['t-atk','타임어택'],teach:['t-new','새 개념'],recog:['t-recog','보기 고르기'],recall:['t-recall','직접 떠올리기'],review:['t-review','복습'],prac:['t-prac','실전']};
+function next(){
+  stopTimer();khStop();
+  if(S.mode==='kahoot'){if(!K||K.done)khNewRound();if(!K.started)return khIntro();return khQuestion()}
+  if(S.mode==='attack'){if(!A||A.done)newRun();if(!A.started)return attackIntro();task=nextAttack();if(!task)return finishRun();}
+  else task=S.mode==='learn'?nextLearn():nextPrac();
+  answered=false;save();render();
+}
+function render(){
+  const {it,kind}=task;
+  $('tag').className='tag '+TAGS[kind][0];$('tag').textContent=TAGS[kind][1];
+  $('ref').textContent=kind==='attack'?`${A.i+1} / ${ROUND} · 정답 ${A.ok} · ${it.ref}`:`${it.ref} · ${it.v===0?'주관식':'객관식'}`+(task.style==='tricky'&&it.type==='객관식'?' · 모양 비슷한 한자':'');
+  $('fb').innerHTML='';$('fb').className='';
+  let h='';
+  if(kind==='teach'){
+    h+=`<div class="q">${qq(it.q)}</div>`;
+    if(it.opts)h+=it.opts.map((o,k)=>`<div class="choice ${k===it.answerIndex?'right':''}" style="cursor:default">${CIRC[k]} ${qh(o)}</div>`).join('');
+    h+=`<div class="muted" style="margin-top:10px">정답</div><div class="teach-ans">${qh(it.answer)}</div><div style="margin-top:6px">${qh(it.e)}</div>`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML=`<button class="b" id="gotIt">외웠어요, 다음 (Enter)</button>`;
+    $('gotIt').onclick=()=>{S.lv[it.no]=1;S.due[it.no]=S.turn+2;lastNo=it.no;next()};
+    return;
+  }
+  if(kind==='attack')h+=`<div class="timer"><div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tsec">${LIMIT}초</b></div>`;
+  h+=`<div class="q">${qq(task.qtext||it.q)}</div>`;
+  if(task.choices){
+    h+=task.choices.map((c,k)=>`<button class="choice" data-k="${k}">${CIRC[k]} ${qh(c.t)}</button>`).join('');
+    $('body').innerHTML=h;
+    document.querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{if(!answered)submit(task.choices[+b.dataset.k].ok,+b.dataset.k)});
+    $('actions').innerHTML=`<button class="b g" id="dunno">모르겠어요</button><button class="b g" id="skip">건너뛰기</button>`;
+  }else{
+    h+=`<input type="text" id="inp" placeholder="정답을 쓰고 Enter" autocomplete="off">`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML=`<button class="b" id="sub">제출</button><button class="b g" id="dunno">모르겠어요</button><button class="b g" id="skip">건너뛰기</button>`;
+    $('sub').onclick=()=>{const v=$('inp').value;if(!v.trim())return $('inp').focus();task.given=v;submit(checkShort(it,v))};
+    setTimeout(()=>$('inp')&&$('inp').focus(),0);
+  }
+  $('dunno').onclick=()=>{if(!answered)submit(false,-1)};
+  if($('skip'))$('skip').onclick=()=>{if(!answered){stopTimer();next()}};
+  if(kind==='attack'){
+    qStart=performance.now();
+    tick=setInterval(()=>{
+      const el=(performance.now()-qStart)/1000, left=Math.max(0,LIMIT-el);
+      if($('tbar'))$('tbar').style.width=(left/LIMIT*100)+'%';
+      if($('tsec'))$('tsec').textContent=Math.ceil(left)+'초';
+      if(left<=0&&!answered)submit(false,-1,true);
+    },100);
+  }
+}
+let snap=null;
+function applyResult(ok){
+  const {it,kind}=task;let note='';
+  if(kind==='attack'){if(ok)A.ok++}
+  else if(kind==='prac'){
+    const s=S.prac[it.no]||(S.prac[it.no]={a:0,w:0,last:false});
+    s.a++;if(!ok){s.w++;pBlock[it.no]=pAsked+10}s.last=ok;s.t=Date.now();
+  }else{
+    const l=lv(it.no);
+    if(S.phase===3&&S.scope==='all'){if(ok&&l>=3)S.rv[it.no]=1;if(!ok)delete S.rv[it.no];}
+    if(ok){
+      if(l===1){S.lv[it.no]=2;S.due[it.no]=S.turn+6;note='다음엔 직접 떠올려 봅니다.'}
+      else if(l===2){S.lv[it.no]=3;S.due[it.no]=S.turn+25;note='완전히 외웠어요! +1점'}
+      else{S.due[it.no]=S.turn+60;note='잘 기억하고 있어요.'}
+    }else{
+      S.lv[it.no]=1;S.due[it.no]=S.turn+4;note=l>=3?'외운 문항에서 빠졌어요. 몇 문제 뒤에 다시 나옵니다.':'몇 문제 뒤에 다시 나옵니다.';
+    }
+  }
+  return note;
+}
+function takeSnap(){const no=task.it.no;return{lv:S.lv[no],due:S.due[no],prac:S.prac[no]?JSON.parse(JSON.stringify(S.prac[no])):undefined,rv:S.rv[no],pb:pBlock[no],aok:A?A.ok:0}}
+function restoreSnap(x){const no=task.it.no;const put=(o,k,v)=>{if(v===undefined)delete o[k];else o[k]=v};
+  put(S.lv,no,x.lv);put(S.due,no,x.due);put(S.prac,no,x.prac);put(S.rv,no,x.rv);put(pBlock,no,x.pb);if(A)A.ok=x.aok}
+function submit(ok,picked,timeout){
+  answered=true;
+  const {it,kind}=task;
+  if(kind==='attack'){stopTimer();A.time+=Math.min(LIMIT,(performance.now()-qStart)/1000)}
+  if(task.choices)document.querySelectorAll('.choice[data-k]').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(task.choices[k].ok)b.classList.add('right');else if(k===picked)b.classList.add('wrong')});
+  if($('inp'))$('inp').disabled=true;
+  snap=takeSnap();
+  const note=applyResult(ok);
+  lastNo=it.no;save();
+  showFeedback(ok,kind==='attack'?(timeout?'시간 초과':''):note,false);
+  if(kind==='attack'&&ok)autoNext=setTimeout(()=>{if($('nx'))$('nx').click()},700);
+  updateScore();checkGrad();
+}
+function overrideCorrect(){
+  if(!snap)return;
+  if(autoNext){clearTimeout(autoNext);autoNext=null}
+  restoreSnap(snap);
+  const note=applyResult(true);
+  save();showFeedback(true,task.kind==='attack'?'':note,true);updateScore();checkGrad();
+}
+function showFeedback(ok,note,overridden){
+  const {it,kind}=task;
+  let h=`<b>${ok?(overridden?'정답으로 처리했어요.':'정답!'):'아쉬워요.'}</b> 정답: ${qh(shownAnswer())}`;
+  if(note)h+=` · ${esc(note)}`;
+  h+=`<div class="ex">${qh(it.e)}</div>`;
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=h;
+  let acts=`<button class="b" id="nx">다음 문제 (Enter)</button>`;
+  if(!ok&&task.given&&!task.choices)acts+=`<button class="b g" id="ovr">맞게 썼어요 (정답 처리)</button>`;
+  $('actions').innerHTML=acts;
+  $('nx').onclick=()=>{if(kind==='attack')A.i++;next()};
+  if($('ovr'))$('ovr').onclick=overrideCorrect;
+}
+function shownAnswer(){const c=task.choices;if(!c)return task.it.answer;const k=c.findIndex(x=>x.ok);return CIRC[k]+' '+c[k].t}
+function updateScore(){
+  if(S.mode==='kahoot'){
+    const r=khRec();
+    $('scoreUnit').textContent='점';$('scoreLabel').textContent=`카훗 연습 최고 점수 · ${khName()}`;$('scoreNum').textContent=(r.best||0).toLocaleString();
+    $('scoreSide').innerHTML=`한 판 ${KH_ROUND}문제 · 문제당 ${KH_T}초<br>만점 ${KH_MAX.toLocaleString()}점 (연속 보너스 포함)${r.info?`<br>최고 기록: ${r.info.ok}/${KH_ROUND} 정답 · 평균 ${r.info.avg}초`:''}`;
+    $('scoreBar').style.width=Math.min(100,(r.best||0)/KH_MAX*100)+'%';
+    renderProg();return;
+  }
+  if(S.mode==='attack'){
+    const ab=AB();
+    $('scoreUnit').textContent='점';$('scoreLabel').textContent=`타임어택 최고 기록 · ${rname()}`;$('scoreNum').textContent=ab.best||0;
+    $('scoreSide').innerHTML=`한 라운드 ${ROUND}문제 · 문제당 ${LIMIT}초<br>${ab.info?`최고: ${ab.info.ok}개 정답 / ${ab.info.secs}초 · ${tierOf(ab.best)?tierOf(ab.best).n:'등급 없음'}`:'아직 기록 없음'}<br>목표: A 15점<br>방식별 최고: ${modeBests()}`;
+    $('scoreBar').style.width=Math.min(100,(ab.best||0)/15*100)+'%';
+    renderProg();return;
+  }
+  if(S.mode==='learn'){
+    const m=mastered();const seen=ITEMS.filter(i=>lv(i.no)>=1).length;
+    $('scoreUnit').textContent=` / ${N}`;
+    $('scoreLabel').textContent='학습 점수 (완전히 외운 문항)';$('scoreNum').textContent=m;
+    const ph=S.scope!=='all'?'과별 범위 학습 중':S.phase===1?'1단계: 앞 절반 배우는 중':S.phase===2?'2단계: 뒤 절반 배우는 중':`3단계: 전체 복습 ${rvCount()}/${N} (${S.cycle+1}바퀴째)`;
+    $('scoreSide').innerHTML=`${ph}<br>배운 문항 ${seen}/${N} · 실전 넘어가기: 전체 복습 ${S.thr}개`;
+    $('scoreBar').style.width=(m/N*100)+'%';
+  }else{
+    const RI=rangeItems();const p=pracScore();const tried=RI.filter(i=>S.prac[i.no]).length;
+    $('scoreUnit').textContent=` / ${RI.length}`;
+    $('scoreLabel').textContent=`예상 점수 · ${RNAME[S.prange]} (문항별 가장 최근 결과)`;$('scoreNum').textContent=p;
+    const wrongs=RI.filter(i=>S.prac[i.no]&&!S.prac[i.no].last);
+    const wl=[...new Set(wrongs.map(i=>RAWCH[i.ch]))];
+    $('scoreSide').innerHTML=`실전에서 푼 문항 ${tried}/${RI.length}<br>안 푼 문항은 0점`+(wl.length?`<br>최근에 틀린 문제: <span class="hz">${esc(wl.slice(0,20).join(' '))}</span>${wl.length>20?' 외 '+(wl.length-20)+'자':''}`:'');
+    $('scoreBar').style.width=(RI.length?p/RI.length*100:0)+'%';
+  }
+  renderProg();
+}
+const RAWCH={};ITEMS.forEach(i=>{RAWCH[i.ch]=i.short||i.q.slice(0,12)});
+function renderProg(){
+  let h='<table><tr><td></td><td>배움</td><td>외움</td><td>실전 정답</td></tr>';
+  SETS.forEach((n,si)=>{const its=ITEMS.filter(i=>i.set===si),L=its.length;
+    h+=`<tr><td>${esc(n)}</td><td>${its.filter(i=>lv(i.no)>=1).length}/${L}</td><td>${its.filter(i=>lv(i.no)>=3).length}/${L}</td><td>${its.filter(i=>S.prac[i.no]&&S.prac[i.no].last).length}/${L}</td></tr>`});
+  $('prog').innerHTML=h+'</table>';
+}
+function checkGrad(){
+  if(S.mode==='learn'&&!S.grad&&S.phase===3&&rvCount()>=S.thr){
+    S.grad=true;save();
+    $('banner').classList.remove('hidden');
+    $('banner').textContent=`전체 복습에서 ${rvCount()}문항을 맞혔습니다! 기준 ${S.thr}개를 넘어서 3초 뒤 실전 모드로 넘어갑니다.`;
+    setTimeout(()=>{$('banner').textContent='실전 모드입니다. 시험처럼 문항이 무작위로 계속 나옵니다.';setMode('prac')},3000);
+  }
+}
+function setMode(m){
+  stopTimer();
+  khStop();$('scoreCard').classList.remove('hidden');
+  S.mode=(m==='prac'||m==='attack'||m==='kahoot')?m:'learn';save();
+  $('mLearn').classList.toggle('on',S.mode==='learn');$('mPrac').classList.toggle('on',S.mode==='prac');$('mAtk').classList.toggle('on',S.mode==='attack');$('mKh').classList.toggle('on',S.mode==='kahoot');
+  $('rangeCard').classList.toggle('hidden',S.mode==='learn');
+  const kh=S.mode==='kahoot';['lbMc'].forEach(id=>$(id).classList.toggle('hidden',kh));['lbKhShort','lbKhShow'].forEach(id=>$(id).classList.toggle('hidden',!kh));
+  if(kh)K=null;
+  if(S.mode==='attack')newRun();
+  if(S.mode==='learn')$('banner').classList.add('hidden');
+  lastNo=null;updateScore();next();
+}
+$('mLearn').onclick=()=>setMode('learn');
+$('mPrac').onclick=()=>setMode('prac');
+$('mAtk').onclick=()=>setMode('attack');
+$('mKh').onclick=()=>setMode('kahoot');
+$('khShort').value=S.khShort||'mc';$('khShow').value=S.khShow||'screen';
+$('khShort').onchange=()=>{S.khShort=$('khShort').value;save();if(S.mode==='kahoot')setMode('kahoot')};
+$('khShow').onchange=()=>{S.khShow=$('khShow').value;save();if(S.mode==='kahoot')setMode('kahoot')};
+$('startPos').innerHTML=ORDER.map((it,k)=>`<option value="${k}">${k+1}번째 · ${esc(it.ref)} · ${esc(it.short||it.q.slice(0,18))}</option>`).join('');
+(function(){const k=ORDER.findIndex(i=>lv(i.no)<3);$('startPos').value=String(k<0?0:k)})();
+$('markFrom').onclick=function(){
+  const k=+$('startPos').value;
+  twoStep(this,`${k+1}번째부터 계속`,()=>{
+    ORDER.forEach((it,j)=>{if(j<k){S.lv[it.no]=3;S.due[it.no]=S.turn+60}else{delete S.lv[it.no];delete S.due[it.no]}});
+    S.rv={};S.grad=false;S.phase=k>=H?2:1;S.scope='all';$('scope').value='all';save();setMode('learn');
+  });
+};
+$('prange').value=S.prange||'all';
+$('prange').onchange=()=>{S.prange=$('prange').value;save();lastNo=null;pBlock={};setMode(S.mode)};
+$('qform').value=S.qform||'mix';
+$('qform').onchange=()=>{S.qform=$('qform').value;save();lastNo=null;pBlock={};setMode(S.mode)};
+$('mcMode').value=S.mcMode||'orig';
+$('mcMode').onchange=()=>{S.mcMode=$('mcMode').value;save();lastNo=null;setMode(S.mode)};
+$('mcModeL').value=S.mcModeL||'orig';
+$('mcModeL').onchange=()=>{S.mcModeL=$('mcModeL').value;save();if(S.mode==='learn')next()};
+$('resetAtk').onclick=function(){twoStep(this,'지금 고른 범위의 타임어택 기록을 지울까요?',()=>{const ab=AB();ab.best=0;ab.info=null;ab.runs=[];save();updateScore()})};
+$('scope').value=S.scope;$('thr').value=String(S.thr);
+$('scope').onchange=()=>{S.scope=$('scope').value;save();if(S.mode==='learn')next()};
+$('thr').onchange=()=>{S.thr=+$('thr').value;S.grad=false;save();updateScore();checkGrad()};
+$('resetLearn').onclick=function(){twoStep(this,'학습 기록을 모두 지울까요?',()=>{S.lv={};S.due={};S.turn=0;S.grad=false;S.phase=1;S.rv={};S.cycle=0;save();setMode('learn')})};
+$('resetPrac').onclick=function(){twoStep(this,'실전 기록을 모두 지울까요?',()=>{S.prac={};pBlock={};save();updateScore()})};
+document.addEventListener('keydown',e=>{
+  if(S.mode==='kahoot'&&K&&K.started&&!K.answered&&K.choices&&/^[1-4]$/.test(e.key)&&!(e.target&&e.target.id==='inp')){const k=+e.key-1;e.preventDefault();khAnswer(K.choices[k].ok,k,false);return}
+  if(e.key!=='Enter')return;
+  if(e.target&&e.target.id==='inp'){e.preventDefault();if(!answered)$('sub').click();return}
+  if(e.target&&e.target.tagName==='BUTTON')return;
+  const b=$('nx')||$('gotIt')||$('again')||$('startAtk')||$('startKh')||$('khAgain');if(b){e.preventDefault();b.click()}
+});
+setMode(S.mode==='attack'?'prac':S.mode);
+initCloud();
+}
+</script>
+</body>
+</html>
