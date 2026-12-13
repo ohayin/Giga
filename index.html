@@ -470,15 +470,16 @@ function render(){
     h+=task.choices.map((c,k)=>`<button class="choice" data-k="${k}">${CIRC[k]} ${qh(c.t)}</button>`).join('');
     $('body').innerHTML=h;
     document.querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{if(!answered)submit(task.choices[+b.dataset.k].ok,+b.dataset.k)});
-    $('actions').innerHTML=`<button class="b g" id="dunno">모르겠어요</button>`;
+    $('actions').innerHTML=`<button class="b g" id="dunno">모르겠어요</button><button class="b g" id="skip">건너뛰기</button>`;
   }else{
     h+=`<input type="text" id="inp" placeholder="정답을 쓰고 Enter" autocomplete="off">`;
     $('body').innerHTML=h;
-    $('actions').innerHTML=`<button class="b" id="sub">제출</button><button class="b g" id="dunno">모르겠어요</button>`;
+    $('actions').innerHTML=`<button class="b" id="sub">제출</button><button class="b g" id="dunno">모르겠어요</button><button class="b g" id="skip">건너뛰기</button>`;
     $('sub').onclick=()=>{const v=$('inp').value;if(!v.trim())return $('inp').focus();task.given=v;submit(checkShort(it,v))};
     setTimeout(()=>$('inp')&&$('inp').focus(),0);
   }
   $('dunno').onclick=()=>{if(!answered)submit(false,-1)};
+  if($('skip'))$('skip').onclick=()=>{if(!answered){stopTimer();next()}};
   if(kind==='attack'){
     qStart=performance.now();
     tick=setInterval(()=>{
