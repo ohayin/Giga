@@ -37,6 +37,11 @@
     .controls { display:none; }
     .grid { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; }
   }
+
+  .mem { width:24px; height:24px; flex:0 0 24px; border:1.5px solid #9ca3af; border-radius:6px; background:#fff; color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+  .cell.memorized { opacity:0.45; background:#f0fdf4; }
+  .cell.memorized .mem { background:#10b981; border-color:#10b981; color:#fff; }
+  body.hide-mem .cell.memorized { display:none; }
 </style>
 </head>
 <body>
@@ -47,6 +52,8 @@
       <div class="sub">교과서 新(83자) + 본문·어휘·안중근 의사 유묵 전체 포함 · 왼쪽 네모를 누를 때마다 바를 정(一→丅→下→止→正)으로 회독이 체크됩니다.</div>
     </div>
     <div class="controls">
+      <span class="btn" id="memCount" style="cursor:default;background:#f8fafc">외움 0/148</span>
+      <button class="btn" id="hideMem">외운 한자 숨기기</button>
       <button class="btn" id="toggleAll">음·뜻 전체 가리기</button>
       <button class="btn" id="resetChk">체크 초기화</button>
       <button class="btn" onclick="window.print()">인쇄 / PDF</button>
@@ -55,6 +62,7 @@
   <section class="sec">
   <div class="sec-hd"><span>18과 · 전체 (어휘력 1~4 + 확인하기)</span><span class="cnt">36자</span></div>
   <div class="grid"><div class="cell" data-ch="暖">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">暖</span>
   <span class="snd">난</span>
@@ -62,6 +70,7 @@
 </div>
 </div>
 <div class="cell" data-ch="度">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">度</span>
   <span class="snd">도</span>
@@ -69,6 +78,7 @@
 </div>
 </div>
 <div class="cell" data-ch="泉">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">泉</span>
   <span class="snd">천</span>
@@ -76,6 +86,7 @@
 </div>
 </div>
 <div class="cell" data-ch="保">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">保</span>
   <span class="snd">보</span>
@@ -83,6 +94,7 @@
 </div>
 </div>
 <div class="cell" data-ch="客">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">客</span>
   <span class="snd">객</span>
@@ -90,6 +102,7 @@
 </div>
 </div>
 <div class="cell" data-ch="古">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">古</span>
   <span class="snd">고</span>
@@ -97,6 +110,7 @@
 </div>
 </div>
 <div class="cell" data-ch="失">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">失</span>
   <span class="snd">실</span>
@@ -104,6 +118,7 @@
 </div>
 </div>
 <div class="cell" data-ch="遺">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">遺</span>
   <span class="snd">유</span>
@@ -111,6 +126,7 @@
 </div>
 </div>
 <div class="cell" data-ch="忠">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">忠</span>
   <span class="snd">충</span>
@@ -118,6 +134,7 @@
 </div>
 </div>
 <div class="cell" data-ch="婚">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">婚</span>
   <span class="snd">혼</span>
@@ -125,6 +142,7 @@
 </div>
 </div>
 <div class="cell" data-ch="郞">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">郞</span>
   <span class="snd">랑</span>
@@ -132,6 +150,7 @@
 </div>
 </div>
 <div class="cell" data-ch="便">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">便</span>
   <span class="snd">편</span>
@@ -139,6 +158,7 @@
 </div>
 </div>
 <div class="cell" data-ch="紙">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">紙</span>
   <span class="snd">지</span>
@@ -146,6 +166,7 @@
 </div>
 </div>
 <div class="cell" data-ch="約">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">約</span>
   <span class="snd">약</span>
@@ -153,6 +174,7 @@
 </div>
 </div>
 <div class="cell" data-ch="祝">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">祝</span>
   <span class="snd">축</span>
@@ -160,6 +182,7 @@
 </div>
 </div>
 <div class="cell" data-ch="賀">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">賀</span>
   <span class="snd">하</span>
@@ -167,6 +190,7 @@
 </div>
 </div>
 <div class="cell" data-ch="溫">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">溫</span>
   <span class="snd">온</span>
@@ -174,6 +198,7 @@
 </div>
 </div>
 <div class="cell" data-ch="主">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">主</span>
   <span class="snd">주</span>
@@ -181,6 +206,7 @@
 </div>
 </div>
 <div class="cell" data-ch="今">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">今</span>
   <span class="snd">금</span>
@@ -188,6 +214,7 @@
 </div>
 </div>
 <div class="cell" data-ch="言">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">言</span>
   <span class="snd">언</span>
@@ -195,6 +222,7 @@
 </div>
 </div>
 <div class="cell" data-ch="結">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">結</span>
   <span class="snd">결</span>
@@ -202,6 +230,7 @@
 </div>
 </div>
 <div class="cell" data-ch="新">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">新</span>
   <span class="snd">신</span>
@@ -209,6 +238,7 @@
 </div>
 </div>
 <div class="cell" data-ch="易">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">易</span>
   <span class="snd">역</span>
@@ -216,6 +246,7 @@
 </div>
 </div>
 <div class="cell" data-ch="前">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">前</span>
   <span class="snd">전</span>
@@ -223,6 +254,7 @@
 </div>
 </div>
 <div class="cell" data-ch="匹">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">匹</span>
   <span class="snd">필</span>
@@ -230,6 +262,7 @@
 </div>
 </div>
 <div class="cell" data-ch="夫">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">夫</span>
   <span class="snd">부</span>
@@ -237,6 +270,7 @@
 </div>
 </div>
 <div class="cell" data-ch="猶">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">猶</span>
   <span class="snd">유</span>
@@ -244,6 +278,7 @@
 </div>
 </div>
 <div class="cell" data-ch="不">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">不</span>
   <span class="snd">불</span>
@@ -251,6 +286,7 @@
 </div>
 </div>
 <div class="cell" data-ch="欲">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">欲</span>
   <span class="snd">욕</span>
@@ -258,6 +294,7 @@
 </div>
 </div>
 <div class="cell" data-ch="食">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">食</span>
   <span class="snd">식</span>
@@ -265,6 +302,7 @@
 </div>
 </div>
 <div class="cell" data-ch="況">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">況</span>
   <span class="snd">황</span>
@@ -272,6 +310,7 @@
 </div>
 </div>
 <div class="cell" data-ch="至">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">至</span>
   <span class="snd">지</span>
@@ -279,6 +318,7 @@
 </div>
 </div>
 <div class="cell" data-ch="尊">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">尊</span>
   <span class="snd">존</span>
@@ -286,6 +326,7 @@
 </div>
 </div>
 <div class="cell" data-ch="何">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">何</span>
   <span class="snd">하</span>
@@ -293,6 +334,7 @@
 </div>
 </div>
 <div class="cell" data-ch="故">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">故</span>
   <span class="snd">고</span>
@@ -300,6 +342,7 @@
 </div>
 </div>
 <div class="cell" data-ch="乎">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">乎</span>
   <span class="snd">호</span>
@@ -311,6 +354,7 @@
 <section class="sec">
   <div class="sec-hd"><span>19과 · 178~180(타인능해) + 182(1·3번) + 183(4번)</span><span class="cnt">53자</span></div>
   <div class="grid"><div class="cell" data-ch="萬">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">萬</span>
   <span class="snd">만</span>
@@ -318,6 +362,7 @@
 </div>
 </div>
 <div class="cell" data-ch="取">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">取</span>
   <span class="snd">취</span>
@@ -325,6 +370,7 @@
 </div>
 </div>
 <div class="cell" data-ch="以">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">以</span>
   <span class="snd">이</span>
@@ -332,6 +378,7 @@
 </div>
 </div>
 <div class="cell" data-ch="餘">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">餘</span>
   <span class="snd">여</span>
@@ -339,6 +386,7 @@
 </div>
 </div>
 <div class="cell" data-ch="輸">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">輸</span>
   <span class="snd">수</span>
@@ -346,6 +394,7 @@
 </div>
 </div>
 <div class="cell" data-ch="浮">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">浮</span>
   <span class="snd">부</span>
@@ -353,6 +402,7 @@
 </div>
 </div>
 <div class="cell" data-ch="集">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">集</span>
   <span class="snd">집</span>
@@ -360,6 +410,7 @@
 </div>
 </div>
 <div class="cell" data-ch="頌">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">頌</span>
   <span class="snd">송</span>
@@ -367,6 +418,7 @@
 </div>
 </div>
 <div class="cell" data-ch="庭">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">庭</span>
   <span class="snd">정</span>
@@ -374,6 +426,7 @@
 </div>
 </div>
 <div class="cell" data-ch="雲">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">雲</span>
   <span class="snd">운</span>
@@ -381,6 +434,7 @@
 </div>
 </div>
 <div class="cell" data-ch="若">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">若</span>
   <span class="snd">약</span>
@@ -388,6 +442,7 @@
 </div>
 </div>
 <div class="cell" data-ch="而">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">而</span>
   <span class="snd">이</span>
@@ -395,6 +450,7 @@
 </div>
 </div>
 <div class="cell" data-ch="散">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">散</span>
   <span class="snd">산</span>
@@ -402,6 +458,7 @@
 </div>
 </div>
 <div class="cell" data-ch="密">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">密</span>
   <span class="snd">밀</span>
@@ -409,6 +466,7 @@
 </div>
 </div>
 <div class="cell" data-ch="詩">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">詩</span>
   <span class="snd">시</span>
@@ -416,6 +474,7 @@
 </div>
 </div>
 <div class="cell" data-ch="採">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">採</span>
   <span class="snd">채</span>
@@ -423,6 +482,7 @@
 </div>
 </div>
 <div class="cell" data-ch="念">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">念</span>
   <span class="snd">념</span>
@@ -430,6 +490,7 @@
 </div>
 </div>
 <div class="cell" data-ch="波">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">波</span>
   <span class="snd">파</span>
@@ -437,6 +498,7 @@
 </div>
 </div>
 <div class="cell" data-ch="恨">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">恨</span>
   <span class="snd">한</span>
@@ -444,6 +506,7 @@
 </div>
 </div>
 <div class="cell" data-ch="謝">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">謝</span>
   <span class="snd">사</span>
@@ -451,6 +514,7 @@
 </div>
 </div>
 <div class="cell" data-ch="禮">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">禮</span>
   <span class="snd">례</span>
@@ -458,6 +522,7 @@
 </div>
 </div>
 <div class="cell" data-ch="奉">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">奉</span>
   <span class="snd">봉</span>
@@ -465,6 +530,7 @@
 </div>
 </div>
 <div class="cell" data-ch="仕">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">仕</span>
   <span class="snd">사</span>
@@ -472,6 +538,7 @@
 </div>
 </div>
 <div class="cell" data-ch="次">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">次</span>
   <span class="snd">차</span>
@@ -479,6 +546,7 @@
 </div>
 </div>
 <div class="cell" data-ch="例">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">例</span>
   <span class="snd">례</span>
@@ -486,6 +554,7 @@
 </div>
 </div>
 <div class="cell" data-ch="看">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">看</span>
   <span class="snd">간</span>
@@ -493,6 +562,7 @@
 </div>
 </div>
 <div class="cell" data-ch="病">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">病</span>
   <span class="snd">병</span>
@@ -500,6 +570,7 @@
 </div>
 </div>
 <div class="cell" data-ch="依">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">依</span>
   <span class="snd">의</span>
@@ -507,6 +578,7 @@
 </div>
 </div>
 <div class="cell" data-ch="德">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">德</span>
   <span class="snd">덕</span>
@@ -514,6 +586,7 @@
 </div>
 </div>
 <div class="cell" data-ch="十">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">十</span>
   <span class="snd">십</span>
@@ -521,6 +594,7 @@
 </div>
 </div>
 <div class="cell" data-ch="之">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">之</span>
   <span class="snd">지</span>
@@ -528,6 +602,7 @@
 </div>
 </div>
 <div class="cell" data-ch="一">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">一</span>
   <span class="snd">일</span>
@@ -535,6 +610,7 @@
 </div>
 </div>
 <div class="cell" data-ch="活">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">活</span>
   <span class="snd">활</span>
@@ -542,6 +618,7 @@
 </div>
 </div>
 <div class="cell" data-ch="親">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">親</span>
   <span class="snd">친</span>
@@ -549,6 +626,7 @@
 </div>
 </div>
 <div class="cell" data-ch="族">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">族</span>
   <span class="snd">족</span>
@@ -556,6 +634,7 @@
 </div>
 </div>
 <div class="cell" data-ch="其">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">其</span>
   <span class="snd">기</span>
@@ -563,6 +642,7 @@
 </div>
 </div>
 <div class="cell" data-ch="盡">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">盡</span>
   <span class="snd">진</span>
@@ -570,6 +650,7 @@
 </div>
 </div>
 <div class="cell" data-ch="官">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">官</span>
   <span class="snd">관</span>
@@ -577,6 +658,7 @@
 </div>
 </div>
 <div class="cell" data-ch="黃">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">黃</span>
   <span class="snd">황</span>
@@ -584,6 +666,7 @@
 </div>
 </div>
 <div class="cell" data-ch="者">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">者</span>
   <span class="snd">자</span>
@@ -591,6 +674,7 @@
 </div>
 </div>
 <div class="cell" data-ch="聞">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">聞</span>
   <span class="snd">문</span>
@@ -598,6 +682,7 @@
 </div>
 </div>
 <div class="cell" data-ch="如">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">如</span>
   <span class="snd">여</span>
@@ -605,6 +690,7 @@
 </div>
 </div>
 <div class="cell" data-ch="男">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">男</span>
   <span class="snd">남</span>
@@ -612,6 +698,7 @@
 </div>
 </div>
 <div class="cell" data-ch="女">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">女</span>
   <span class="snd">녀</span>
@@ -619,6 +706,7 @@
 </div>
 </div>
 <div class="cell" data-ch="出">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">出</span>
   <span class="snd">출</span>
@@ -626,6 +714,7 @@
 </div>
 </div>
 <div class="cell" data-ch="恩">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">恩</span>
   <span class="snd">은</span>
@@ -633,6 +722,7 @@
 </div>
 </div>
 <div class="cell" data-ch="他">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">他</span>
   <span class="snd">타</span>
@@ -640,6 +730,7 @@
 </div>
 </div>
 <div class="cell" data-ch="人">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">人</span>
   <span class="snd">인</span>
@@ -647,6 +738,7 @@
 </div>
 </div>
 <div class="cell" data-ch="能">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">能</span>
   <span class="snd">능</span>
@@ -654,6 +746,7 @@
 </div>
 </div>
 <div class="cell" data-ch="千">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">千</span>
   <span class="snd">천</span>
@@ -661,6 +754,7 @@
 </div>
 </div>
 <div class="cell" data-ch="金">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">金</span>
   <span class="snd">금</span>
@@ -668,6 +762,7 @@
 </div>
 </div>
 <div class="cell" data-ch="支">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">支</span>
   <span class="snd">지</span>
@@ -675,6 +770,7 @@
 </div>
 </div>
 <div class="cell" data-ch="解">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">解</span>
   <span class="snd">해</span>
@@ -686,6 +782,7 @@
 <section class="sec">
   <div class="sec-hd"><span>20과 · 184(1·2번) + 186~189(본문·유묵·필기) + 190(2번)</span><span class="cnt">59자</span></div>
   <div class="grid"><div class="cell" data-ch="分">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">分</span>
   <span class="snd">분</span>
@@ -693,6 +790,7 @@
 </div>
 </div>
 <div class="cell" data-ch="羊">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">羊</span>
   <span class="snd">양</span>
@@ -700,6 +798,7 @@
 </div>
 </div>
 <div class="cell" data-ch="理">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">理</span>
   <span class="snd">리</span>
@@ -707,6 +806,7 @@
 </div>
 </div>
 <div class="cell" data-ch="兵">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">兵</span>
   <span class="snd">병</span>
@@ -714,6 +814,7 @@
 </div>
 </div>
 <div class="cell" data-ch="是">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">是</span>
   <span class="snd">시</span>
@@ -721,6 +822,7 @@
 </div>
 </div>
 <div class="cell" data-ch="重">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">重</span>
   <span class="snd">중</span>
@@ -728,6 +830,7 @@
 </div>
 </div>
 <div class="cell" data-ch="根">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">根</span>
   <span class="snd">근</span>
@@ -735,6 +838,7 @@
 </div>
 </div>
 <div class="cell" data-ch="呼">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">呼</span>
   <span class="snd">호</span>
@@ -742,6 +846,7 @@
 </div>
 </div>
 <div class="cell" data-ch="余">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">余</span>
   <span class="snd">여</span>
@@ -749,6 +854,7 @@
 </div>
 </div>
 <div class="cell" data-ch="獨">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">獨</span>
   <span class="snd">독</span>
@@ -756,6 +862,7 @@
 </div>
 </div>
 <div class="cell" data-ch="洋">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">洋</span>
   <span class="snd">양</span>
@@ -763,6 +870,7 @@
 </div>
 </div>
 <div class="cell" data-ch="和">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">和</span>
   <span class="snd">화</span>
@@ -770,6 +878,7 @@
 </div>
 </div>
 <div class="cell" data-ch="憾">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">憾</span>
   <span class="snd">감</span>
@@ -777,6 +886,7 @@
 </div>
 </div>
 <div class="cell" data-ch="焉">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">焉</span>
   <span class="snd">언</span>
@@ -784,6 +894,7 @@
 </div>
 </div>
 <div class="cell" data-ch="起">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">起</span>
   <span class="snd">기</span>
@@ -791,6 +902,7 @@
 </div>
 </div>
 <div class="cell" data-ch="伏">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">伏</span>
   <span class="snd">복</span>
@@ -798,6 +910,7 @@
 </div>
 </div>
 <div class="cell" data-ch="非">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">非</span>
   <span class="snd">비</span>
@@ -805,6 +918,7 @@
 </div>
 </div>
 <div class="cell" data-ch="於">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">於</span>
   <span class="snd">어</span>
@@ -812,6 +926,7 @@
 </div>
 </div>
 <div class="cell" data-ch="大">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">大</span>
   <span class="snd">대</span>
@@ -819,6 +934,7 @@
 </div>
 </div>
 <div class="cell" data-ch="韓">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">韓</span>
   <span class="snd">한</span>
@@ -826,6 +942,7 @@
 </div>
 </div>
 <div class="cell" data-ch="歲">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">歲</span>
   <span class="snd">세</span>
@@ -833,6 +950,7 @@
 </div>
 </div>
 <div class="cell" data-ch="爲">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">爲</span>
   <span class="snd">위</span>
@@ -840,6 +958,7 @@
 </div>
 </div>
 <div class="cell" data-ch="東">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">東</span>
   <span class="snd">동</span>
@@ -847,6 +966,7 @@
 </div>
 </div>
 <div class="cell" data-ch="平">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">平</span>
   <span class="snd">평</span>
@@ -854,6 +974,7 @@
 </div>
 </div>
 <div class="cell" data-ch="立">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">立</span>
   <span class="snd">립</span>
@@ -861,6 +982,7 @@
 </div>
 </div>
 <div class="cell" data-ch="死">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">死</span>
   <span class="snd">사</span>
@@ -868,6 +990,7 @@
 </div>
 </div>
 <div class="cell" data-ch="義">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">義</span>
   <span class="snd">의</span>
@@ -875,6 +998,7 @@
 </div>
 </div>
 <div class="cell" data-ch="忍">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">忍</span>
   <span class="snd">인</span>
@@ -882,6 +1006,7 @@
 </div>
 </div>
 <div class="cell" data-ch="耐">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">耐</span>
   <span class="snd">내</span>
@@ -889,6 +1014,7 @@
 </div>
 </div>
 <div class="cell" data-ch="日">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">日</span>
   <span class="snd">일</span>
@@ -896,6 +1022,7 @@
 </div>
 </div>
 <div class="cell" data-ch="讀">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">讀</span>
   <span class="snd">독</span>
@@ -903,6 +1030,7 @@
 </div>
 </div>
 <div class="cell" data-ch="書">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">書</span>
   <span class="snd">서</span>
@@ -910,6 +1038,7 @@
 </div>
 </div>
 <div class="cell" data-ch="口">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">口</span>
   <span class="snd">구</span>
@@ -917,6 +1046,7 @@
 </div>
 </div>
 <div class="cell" data-ch="中">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">中</span>
   <span class="snd">중</span>
@@ -924,6 +1054,7 @@
 </div>
 </div>
 <div class="cell" data-ch="生">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">生</span>
   <span class="snd">생</span>
@@ -931,6 +1062,7 @@
 </div>
 </div>
 <div class="cell" data-ch="荊">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">荊</span>
   <span class="snd">형</span>
@@ -938,6 +1070,7 @@
 </div>
 </div>
 <div class="cell" data-ch="棘">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">棘</span>
   <span class="snd">극</span>
@@ -945,6 +1078,7 @@
 </div>
 </div>
 <div class="cell" data-ch="志">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">志</span>
   <span class="snd">지</span>
@@ -952,6 +1086,7 @@
 </div>
 </div>
 <div class="cell" data-ch="士">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">士</span>
   <span class="snd">사</span>
@@ -959,6 +1094,7 @@
 </div>
 </div>
 <div class="cell" data-ch="仁">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">仁</span>
   <span class="snd">인</span>
@@ -966,6 +1102,7 @@
 </div>
 </div>
 <div class="cell" data-ch="殺">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">殺</span>
   <span class="snd">살</span>
@@ -973,6 +1110,7 @@
 </div>
 </div>
 <div class="cell" data-ch="身">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">身</span>
   <span class="snd">신</span>
@@ -980,6 +1118,7 @@
 </div>
 </div>
 <div class="cell" data-ch="成">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">成</span>
   <span class="snd">성</span>
@@ -987,6 +1126,7 @@
 </div>
 </div>
 <div class="cell" data-ch="國">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">國</span>
   <span class="snd">국</span>
@@ -994,6 +1134,7 @@
 </div>
 </div>
 <div class="cell" data-ch="獻">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">獻</span>
   <span class="snd">헌</span>
@@ -1001,6 +1142,7 @@
 </div>
 </div>
 <div class="cell" data-ch="軍">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">軍</span>
   <span class="snd">군</span>
@@ -1008,6 +1150,7 @@
 </div>
 </div>
 <div class="cell" data-ch="本">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">本</span>
   <span class="snd">본</span>
@@ -1015,6 +1158,7 @@
 </div>
 </div>
 <div class="cell" data-ch="家">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">家</span>
   <span class="snd">가</span>
@@ -1022,6 +1166,7 @@
 </div>
 </div>
 <div class="cell" data-ch="安">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">安</span>
   <span class="snd">안</span>
@@ -1029,6 +1174,7 @@
 </div>
 </div>
 <div class="cell" data-ch="危">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">危</span>
   <span class="snd">위</span>
@@ -1036,6 +1182,7 @@
 </div>
 </div>
 <div class="cell" data-ch="勞">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">勞</span>
   <span class="snd">로</span>
@@ -1043,6 +1190,7 @@
 </div>
 </div>
 <div class="cell" data-ch="心">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">心</span>
   <span class="snd">심</span>
@@ -1050,6 +1198,7 @@
 </div>
 </div>
 <div class="cell" data-ch="焦">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">焦</span>
   <span class="snd">초</span>
@@ -1057,6 +1206,7 @@
 </div>
 </div>
 <div class="cell" data-ch="思">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">思</span>
   <span class="snd">사</span>
@@ -1064,6 +1214,7 @@
 </div>
 </div>
 <div class="cell" data-ch="誠">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">誠</span>
   <span class="snd">성</span>
@@ -1071,6 +1222,7 @@
 </div>
 </div>
 <div class="cell" data-ch="實">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">實</span>
   <span class="snd">실</span>
@@ -1078,6 +1230,7 @@
 </div>
 </div>
 <div class="cell" data-ch="旅">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">旅</span>
   <span class="snd">려</span>
@@ -1085,6 +1238,7 @@
 </div>
 </div>
 <div class="cell" data-ch="順">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">順</span>
   <span class="snd">순</span>
@@ -1092,6 +1246,7 @@
 </div>
 </div>
 <div class="cell" data-ch="墨">
+  <button class="mem" type="button" title="외운 단어 체크">✓</button>
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
   <div class="cell-info"><span class="hj">墨</span>
   <span class="snd">묵</span>
@@ -1132,9 +1287,42 @@ toggleAllBtn.onclick = () => {
   toggleAllBtn.textContent = allHidden ? '음·뜻 전체 보기' : '음·뜻 전체 가리기';
   document.querySelectorAll('.cell-info').forEach(info => info.classList.toggle('masked', allHidden));
 };
+const MEM_KEY = 'hanjaMem_v1';
+let mem = {};
+try { mem = JSON.parse(localStorage.getItem(MEM_KEY) || '{}'); } catch(e) {}
+function saveMem() { try { localStorage.setItem(MEM_KEY, JSON.stringify(mem)); } catch(e) {} }
+function updateMemCount() {
+  const total = document.querySelectorAll('.cell').length;
+  const cnt = document.querySelectorAll('.cell.memorized').length;
+  document.getElementById('memCount').textContent = `외움 ${cnt}/${total}`;
+}
+document.querySelectorAll('.cell').forEach(cell => {
+  const ch = cell.dataset.ch;
+  const mbtn = cell.querySelector('.mem');
+  const apply = () => cell.classList.toggle('memorized', !!mem[ch]);
+  mbtn.onclick = () => {
+    mem[ch] = !mem[ch];
+    if(!mem[ch]) delete mem[ch];
+    saveMem(); apply(); updateMemCount();
+  };
+  apply();
+});
+updateMemCount();
+
+let hideMemOn = false;
+const hideMemBtn = document.getElementById('hideMem');
+hideMemBtn.onclick = () => {
+  hideMemOn = !hideMemOn;
+  hideMemBtn.classList.toggle('on', hideMemOn);
+  document.body.classList.toggle('hide-mem', hideMemOn);
+};
+
 document.getElementById('resetChk').onclick = () => {
   state = {}; save();
+  mem = {}; saveMem();
   document.querySelectorAll('.cell .jung').forEach(b => { b.textContent=''; b.classList.remove('done'); });
+  document.querySelectorAll('.cell').forEach(c => c.classList.remove('memorized'));
+  updateMemCount();
 };
 </script>
 </body>
