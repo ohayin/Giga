@@ -29,7 +29,8 @@
   .snd { font-size:14px; font-weight:700; color:#111827; }
   .mean { font-size:13px; color:#374151; }
   .new-badge { margin-left:auto; font-size:10px; font-weight:700; color:var(--new); background:#ecfdf5; border:1px solid #a7f3d0; border-radius:4px; padding:1px 4px; }
-  body.hide-mean .mean, body.hide-snd .snd { color:transparent; background:#e5e7eb; border-radius:4px; user-select:none; }
+  .cell-info { display:flex; align-items:center; gap:6px; flex:1; cursor:pointer; padding:2px 4px; border-radius:5px; }
+  .cell-info.masked .snd, .cell-info.masked .mean { color:transparent; background:#e5e7eb; border-radius:4px; user-select:none; }
   @media print {
     body { background:#fff; padding:0; }
     .wrap { border:none; box-shadow:none; padding:0; }
@@ -46,8 +47,7 @@
       <div class="sub">교과서 新(83자) + 본문·어휘·안중근 의사 유묵 전체 포함 · 왼쪽 네모를 누를 때마다 바를 정(一→丅→下→止→正)으로 회독이 체크됩니다.</div>
     </div>
     <div class="controls">
-      <button class="btn" id="toggleSnd">음 가리기</button>
-      <button class="btn" id="toggleMean">뜻 가리기</button>
+      <button class="btn" id="toggleAll">음·뜻 전체 가리기</button>
       <button class="btn" id="resetChk">체크 초기화</button>
       <button class="btn" onclick="window.print()">인쇄 / PDF</button>
     </div>
@@ -56,219 +56,255 @@
   <div class="sec-hd"><span>18과 · 전체 (어휘력 1~4 + 확인하기)</span><span class="cnt">36자</span></div>
   <div class="grid"><div class="cell" data-ch="暖">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">暖</span>
+  <div class="cell-info"><span class="hj">暖</span>
   <span class="snd">난</span>
   <span class="mean">따뜻할</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="度">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">度</span>
+  <div class="cell-info"><span class="hj">度</span>
   <span class="snd">도</span>
   <span class="mean">법도</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="泉">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">泉</span>
+  <div class="cell-info"><span class="hj">泉</span>
   <span class="snd">천</span>
   <span class="mean">샘</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="保">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">保</span>
+  <div class="cell-info"><span class="hj">保</span>
   <span class="snd">보</span>
   <span class="mean">지킬</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="客">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">客</span>
+  <div class="cell-info"><span class="hj">客</span>
   <span class="snd">객</span>
   <span class="mean">손님</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="古">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">古</span>
+  <div class="cell-info"><span class="hj">古</span>
   <span class="snd">고</span>
   <span class="mean">예</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="失">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">失</span>
+  <div class="cell-info"><span class="hj">失</span>
   <span class="snd">실</span>
   <span class="mean">잃을</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="遺">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">遺</span>
+  <div class="cell-info"><span class="hj">遺</span>
   <span class="snd">유</span>
   <span class="mean">남길</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="忠">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">忠</span>
+  <div class="cell-info"><span class="hj">忠</span>
   <span class="snd">충</span>
   <span class="mean">충성</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="婚">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">婚</span>
+  <div class="cell-info"><span class="hj">婚</span>
   <span class="snd">혼</span>
   <span class="mean">혼인할</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="郞">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">郞</span>
+  <div class="cell-info"><span class="hj">郞</span>
   <span class="snd">랑</span>
   <span class="mean">사내</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="便">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">便</span>
+  <div class="cell-info"><span class="hj">便</span>
   <span class="snd">편</span>
   <span class="mean">편할, 소식</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="紙">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">紙</span>
+  <div class="cell-info"><span class="hj">紙</span>
   <span class="snd">지</span>
   <span class="mean">종이</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="約">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">約</span>
+  <div class="cell-info"><span class="hj">約</span>
   <span class="snd">약</span>
   <span class="mean">맺을</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="祝">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">祝</span>
+  <div class="cell-info"><span class="hj">祝</span>
   <span class="snd">축</span>
   <span class="mean">빌</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="賀">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">賀</span>
+  <div class="cell-info"><span class="hj">賀</span>
   <span class="snd">하</span>
   <span class="mean">하례할</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="溫">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">溫</span>
+  <div class="cell-info"><span class="hj">溫</span>
   <span class="snd">온</span>
   <span class="mean">따뜻할</span>
 </div>
+</div>
 <div class="cell" data-ch="主">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">主</span>
+  <div class="cell-info"><span class="hj">主</span>
   <span class="snd">주</span>
   <span class="mean">주인</span>
 </div>
+</div>
 <div class="cell" data-ch="今">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">今</span>
+  <div class="cell-info"><span class="hj">今</span>
   <span class="snd">금</span>
   <span class="mean">이제</span>
 </div>
+</div>
 <div class="cell" data-ch="言">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">言</span>
+  <div class="cell-info"><span class="hj">言</span>
   <span class="snd">언</span>
   <span class="mean">말씀</span>
 </div>
+</div>
 <div class="cell" data-ch="結">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">結</span>
+  <div class="cell-info"><span class="hj">結</span>
   <span class="snd">결</span>
   <span class="mean">맺을</span>
 </div>
+</div>
 <div class="cell" data-ch="新">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">新</span>
+  <div class="cell-info"><span class="hj">新</span>
   <span class="snd">신</span>
   <span class="mean">새</span>
 </div>
+</div>
 <div class="cell" data-ch="易">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">易</span>
+  <div class="cell-info"><span class="hj">易</span>
   <span class="snd">역</span>
   <span class="mean">바꿀</span>
 </div>
+</div>
 <div class="cell" data-ch="前">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">前</span>
+  <div class="cell-info"><span class="hj">前</span>
   <span class="snd">전</span>
   <span class="mean">앞</span>
 </div>
+</div>
 <div class="cell" data-ch="匹">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">匹</span>
+  <div class="cell-info"><span class="hj">匹</span>
   <span class="snd">필</span>
   <span class="mean">짝</span>
 </div>
+</div>
 <div class="cell" data-ch="夫">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">夫</span>
+  <div class="cell-info"><span class="hj">夫</span>
   <span class="snd">부</span>
   <span class="mean">지아비</span>
 </div>
+</div>
 <div class="cell" data-ch="猶">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">猶</span>
+  <div class="cell-info"><span class="hj">猶</span>
   <span class="snd">유</span>
   <span class="mean">오히려</span>
 </div>
+</div>
 <div class="cell" data-ch="不">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">不</span>
+  <div class="cell-info"><span class="hj">不</span>
   <span class="snd">불</span>
   <span class="mean">아닐</span>
 </div>
+</div>
 <div class="cell" data-ch="欲">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">欲</span>
+  <div class="cell-info"><span class="hj">欲</span>
   <span class="snd">욕</span>
   <span class="mean">하고자 할</span>
 </div>
+</div>
 <div class="cell" data-ch="食">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">食</span>
+  <div class="cell-info"><span class="hj">食</span>
   <span class="snd">식</span>
   <span class="mean">먹을</span>
 </div>
+</div>
 <div class="cell" data-ch="況">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">況</span>
+  <div class="cell-info"><span class="hj">況</span>
   <span class="snd">황</span>
   <span class="mean">하물며</span>
 </div>
+</div>
 <div class="cell" data-ch="至">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">至</span>
+  <div class="cell-info"><span class="hj">至</span>
   <span class="snd">지</span>
   <span class="mean">이를</span>
 </div>
+</div>
 <div class="cell" data-ch="尊">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">尊</span>
+  <div class="cell-info"><span class="hj">尊</span>
   <span class="snd">존</span>
   <span class="mean">높을</span>
 </div>
+</div>
 <div class="cell" data-ch="何">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">何</span>
+  <div class="cell-info"><span class="hj">何</span>
   <span class="snd">하</span>
   <span class="mean">어찌</span>
 </div>
+</div>
 <div class="cell" data-ch="故">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">故</span>
+  <div class="cell-info"><span class="hj">故</span>
   <span class="snd">고</span>
   <span class="mean">까닭</span>
 </div>
+</div>
 <div class="cell" data-ch="乎">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">乎</span>
+  <div class="cell-info"><span class="hj">乎</span>
   <span class="snd">호</span>
   <span class="mean">어조사</span>
+</div>
 </div>
 </div>
 </section>
@@ -276,321 +312,374 @@
   <div class="sec-hd"><span>19과 · 178~180(타인능해) + 182(1·3번) + 183(4번)</span><span class="cnt">53자</span></div>
   <div class="grid"><div class="cell" data-ch="萬">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">萬</span>
+  <div class="cell-info"><span class="hj">萬</span>
   <span class="snd">만</span>
   <span class="mean">일만</span>
 </div>
+</div>
 <div class="cell" data-ch="取">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">取</span>
+  <div class="cell-info"><span class="hj">取</span>
   <span class="snd">취</span>
   <span class="mean">가질</span>
 </div>
+</div>
 <div class="cell" data-ch="以">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">以</span>
+  <div class="cell-info"><span class="hj">以</span>
   <span class="snd">이</span>
   <span class="mean">써</span>
 </div>
+</div>
 <div class="cell" data-ch="餘">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">餘</span>
+  <div class="cell-info"><span class="hj">餘</span>
   <span class="snd">여</span>
   <span class="mean">남을</span>
 </div>
+</div>
 <div class="cell" data-ch="輸">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">輸</span>
+  <div class="cell-info"><span class="hj">輸</span>
   <span class="snd">수</span>
   <span class="mean">보낼</span>
 </div>
+</div>
 <div class="cell" data-ch="浮">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">浮</span>
+  <div class="cell-info"><span class="hj">浮</span>
   <span class="snd">부</span>
   <span class="mean">뜰</span>
 </div>
+</div>
 <div class="cell" data-ch="集">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">集</span>
+  <div class="cell-info"><span class="hj">集</span>
   <span class="snd">집</span>
   <span class="mean">모을</span>
 </div>
+</div>
 <div class="cell" data-ch="頌">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">頌</span>
+  <div class="cell-info"><span class="hj">頌</span>
   <span class="snd">송</span>
   <span class="mean">기릴</span>
 </div>
+</div>
 <div class="cell" data-ch="庭">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">庭</span>
+  <div class="cell-info"><span class="hj">庭</span>
   <span class="snd">정</span>
   <span class="mean">뜰</span>
 </div>
+</div>
 <div class="cell" data-ch="雲">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">雲</span>
+  <div class="cell-info"><span class="hj">雲</span>
   <span class="snd">운</span>
   <span class="mean">구름</span>
 </div>
+</div>
 <div class="cell" data-ch="若">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">若</span>
+  <div class="cell-info"><span class="hj">若</span>
   <span class="snd">약</span>
   <span class="mean">같을</span>
 </div>
+</div>
 <div class="cell" data-ch="而">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">而</span>
+  <div class="cell-info"><span class="hj">而</span>
   <span class="snd">이</span>
   <span class="mean">말 이을</span>
 </div>
+</div>
 <div class="cell" data-ch="散">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">散</span>
+  <div class="cell-info"><span class="hj">散</span>
   <span class="snd">산</span>
   <span class="mean">흩어질</span>
 </div>
+</div>
 <div class="cell" data-ch="密">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">密</span>
+  <div class="cell-info"><span class="hj">密</span>
   <span class="snd">밀</span>
   <span class="mean">빽빽할</span>
 </div>
+</div>
 <div class="cell" data-ch="詩">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">詩</span>
+  <div class="cell-info"><span class="hj">詩</span>
   <span class="snd">시</span>
   <span class="mean">글, 시</span>
 </div>
+</div>
 <div class="cell" data-ch="採">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">採</span>
+  <div class="cell-info"><span class="hj">採</span>
   <span class="snd">채</span>
   <span class="mean">캘</span>
 </div>
+</div>
 <div class="cell" data-ch="念">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">念</span>
+  <div class="cell-info"><span class="hj">念</span>
   <span class="snd">념</span>
   <span class="mean">생각</span>
 </div>
+</div>
 <div class="cell" data-ch="波">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">波</span>
+  <div class="cell-info"><span class="hj">波</span>
   <span class="snd">파</span>
   <span class="mean">물결</span>
 </div>
+</div>
 <div class="cell" data-ch="恨">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">恨</span>
+  <div class="cell-info"><span class="hj">恨</span>
   <span class="snd">한</span>
   <span class="mean">한할</span>
 </div>
+</div>
 <div class="cell" data-ch="謝">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">謝</span>
+  <div class="cell-info"><span class="hj">謝</span>
   <span class="snd">사</span>
   <span class="mean">사례할</span>
 </div>
+</div>
 <div class="cell" data-ch="禮">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">禮</span>
+  <div class="cell-info"><span class="hj">禮</span>
   <span class="snd">례</span>
   <span class="mean">예도</span>
 </div>
+</div>
 <div class="cell" data-ch="奉">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">奉</span>
+  <div class="cell-info"><span class="hj">奉</span>
   <span class="snd">봉</span>
   <span class="mean">받들</span>
 </div>
+</div>
 <div class="cell" data-ch="仕">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">仕</span>
+  <div class="cell-info"><span class="hj">仕</span>
   <span class="snd">사</span>
   <span class="mean">벼슬, 섬길</span>
 </div>
+</div>
 <div class="cell" data-ch="次">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">次</span>
+  <div class="cell-info"><span class="hj">次</span>
   <span class="snd">차</span>
   <span class="mean">버금</span>
 </div>
+</div>
 <div class="cell" data-ch="例">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">例</span>
+  <div class="cell-info"><span class="hj">例</span>
   <span class="snd">례</span>
   <span class="mean">법식, 차례</span>
 </div>
+</div>
 <div class="cell" data-ch="看">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">看</span>
+  <div class="cell-info"><span class="hj">看</span>
   <span class="snd">간</span>
   <span class="mean">볼</span>
 </div>
+</div>
 <div class="cell" data-ch="病">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">病</span>
+  <div class="cell-info"><span class="hj">病</span>
   <span class="snd">병</span>
   <span class="mean">병</span>
 </div>
+</div>
 <div class="cell" data-ch="依">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">依</span>
+  <div class="cell-info"><span class="hj">依</span>
   <span class="snd">의</span>
   <span class="mean">의지할</span>
 </div>
+</div>
 <div class="cell" data-ch="德">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">德</span>
+  <div class="cell-info"><span class="hj">德</span>
   <span class="snd">덕</span>
   <span class="mean">덕</span>
 </div>
+</div>
 <div class="cell" data-ch="十">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">十</span>
+  <div class="cell-info"><span class="hj">十</span>
   <span class="snd">십</span>
   <span class="mean">열</span>
 </div>
+</div>
 <div class="cell" data-ch="之">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">之</span>
+  <div class="cell-info"><span class="hj">之</span>
   <span class="snd">지</span>
   <span class="mean">갈</span>
 </div>
+</div>
 <div class="cell" data-ch="一">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">一</span>
+  <div class="cell-info"><span class="hj">一</span>
   <span class="snd">일</span>
   <span class="mean">한</span>
 </div>
+</div>
 <div class="cell" data-ch="活">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">活</span>
+  <div class="cell-info"><span class="hj">活</span>
   <span class="snd">활</span>
   <span class="mean">살</span>
 </div>
+</div>
 <div class="cell" data-ch="親">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">親</span>
+  <div class="cell-info"><span class="hj">親</span>
   <span class="snd">친</span>
   <span class="mean">친할</span>
 </div>
+</div>
 <div class="cell" data-ch="族">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">族</span>
+  <div class="cell-info"><span class="hj">族</span>
   <span class="snd">족</span>
   <span class="mean">겨레</span>
 </div>
+</div>
 <div class="cell" data-ch="其">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">其</span>
+  <div class="cell-info"><span class="hj">其</span>
   <span class="snd">기</span>
   <span class="mean">그</span>
 </div>
+</div>
 <div class="cell" data-ch="盡">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">盡</span>
+  <div class="cell-info"><span class="hj">盡</span>
   <span class="snd">진</span>
   <span class="mean">다할</span>
 </div>
+</div>
 <div class="cell" data-ch="官">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">官</span>
+  <div class="cell-info"><span class="hj">官</span>
   <span class="snd">관</span>
   <span class="mean">벼슬</span>
 </div>
+</div>
 <div class="cell" data-ch="黃">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">黃</span>
+  <div class="cell-info"><span class="hj">黃</span>
   <span class="snd">황</span>
   <span class="mean">누를</span>
 </div>
+</div>
 <div class="cell" data-ch="者">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">者</span>
+  <div class="cell-info"><span class="hj">者</span>
   <span class="snd">자</span>
   <span class="mean">놈</span>
 </div>
+</div>
 <div class="cell" data-ch="聞">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">聞</span>
+  <div class="cell-info"><span class="hj">聞</span>
   <span class="snd">문</span>
   <span class="mean">들을</span>
 </div>
+</div>
 <div class="cell" data-ch="如">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">如</span>
+  <div class="cell-info"><span class="hj">如</span>
   <span class="snd">여</span>
   <span class="mean">같을</span>
 </div>
+</div>
 <div class="cell" data-ch="男">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">男</span>
+  <div class="cell-info"><span class="hj">男</span>
   <span class="snd">남</span>
   <span class="mean">사내</span>
 </div>
+</div>
 <div class="cell" data-ch="女">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">女</span>
+  <div class="cell-info"><span class="hj">女</span>
   <span class="snd">녀</span>
   <span class="mean">계집</span>
 </div>
+</div>
 <div class="cell" data-ch="出">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">出</span>
+  <div class="cell-info"><span class="hj">出</span>
   <span class="snd">출</span>
   <span class="mean">날</span>
 </div>
+</div>
 <div class="cell" data-ch="恩">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">恩</span>
+  <div class="cell-info"><span class="hj">恩</span>
   <span class="snd">은</span>
   <span class="mean">은혜</span>
 </div>
+</div>
 <div class="cell" data-ch="他">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">他</span>
+  <div class="cell-info"><span class="hj">他</span>
   <span class="snd">타</span>
   <span class="mean">다를</span>
 </div>
+</div>
 <div class="cell" data-ch="人">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">人</span>
+  <div class="cell-info"><span class="hj">人</span>
   <span class="snd">인</span>
   <span class="mean">사람</span>
 </div>
+</div>
 <div class="cell" data-ch="能">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">能</span>
+  <div class="cell-info"><span class="hj">能</span>
   <span class="snd">능</span>
   <span class="mean">능할</span>
 </div>
+</div>
 <div class="cell" data-ch="千">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">千</span>
+  <div class="cell-info"><span class="hj">千</span>
   <span class="snd">천</span>
   <span class="mean">일천</span>
 </div>
+</div>
 <div class="cell" data-ch="金">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">金</span>
+  <div class="cell-info"><span class="hj">金</span>
   <span class="snd">금</span>
   <span class="mean">쇠</span>
 </div>
+</div>
 <div class="cell" data-ch="支">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">支</span>
+  <div class="cell-info"><span class="hj">支</span>
   <span class="snd">지</span>
   <span class="mean">지탱할</span>
 </div>
+</div>
 <div class="cell" data-ch="解">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">解</span>
+  <div class="cell-info"><span class="hj">解</span>
   <span class="snd">해</span>
   <span class="mean">풀</span>
+</div>
 </div>
 </div>
 </section>
@@ -598,357 +687,416 @@
   <div class="sec-hd"><span>20과 · 184(1·2번) + 186~189(본문·유묵·필기) + 190(2번)</span><span class="cnt">59자</span></div>
   <div class="grid"><div class="cell" data-ch="分">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">分</span>
+  <div class="cell-info"><span class="hj">分</span>
   <span class="snd">분</span>
   <span class="mean">나눌</span>
 </div>
+</div>
 <div class="cell" data-ch="羊">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">羊</span>
+  <div class="cell-info"><span class="hj">羊</span>
   <span class="snd">양</span>
   <span class="mean">양</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="理">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">理</span>
+  <div class="cell-info"><span class="hj">理</span>
   <span class="snd">리</span>
   <span class="mean">다스릴, 이치</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="兵">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">兵</span>
+  <div class="cell-info"><span class="hj">兵</span>
   <span class="snd">병</span>
   <span class="mean">군사</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="是">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">是</span>
+  <div class="cell-info"><span class="hj">是</span>
   <span class="snd">시</span>
   <span class="mean">옳을, 이</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="重">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">重</span>
+  <div class="cell-info"><span class="hj">重</span>
   <span class="snd">중</span>
   <span class="mean">무거울</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="根">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">根</span>
+  <div class="cell-info"><span class="hj">根</span>
   <span class="snd">근</span>
   <span class="mean">뿌리</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="呼">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">呼</span>
+  <div class="cell-info"><span class="hj">呼</span>
   <span class="snd">호</span>
   <span class="mean">부를</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="余">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">余</span>
+  <div class="cell-info"><span class="hj">余</span>
   <span class="snd">여</span>
   <span class="mean">나</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="獨">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">獨</span>
+  <div class="cell-info"><span class="hj">獨</span>
   <span class="snd">독</span>
   <span class="mean">홀로</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="洋">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">洋</span>
+  <div class="cell-info"><span class="hj">洋</span>
   <span class="snd">양</span>
   <span class="mean">큰 바다</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="和">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">和</span>
+  <div class="cell-info"><span class="hj">和</span>
   <span class="snd">화</span>
   <span class="mean">화목할</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="憾">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">憾</span>
+  <div class="cell-info"><span class="hj">憾</span>
   <span class="snd">감</span>
   <span class="mean">섭섭할</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="焉">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">焉</span>
+  <div class="cell-info"><span class="hj">焉</span>
   <span class="snd">언</span>
   <span class="mean">어찌, 어조사</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="起">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">起</span>
+  <div class="cell-info"><span class="hj">起</span>
   <span class="snd">기</span>
   <span class="mean">일어날</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="伏">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">伏</span>
+  <div class="cell-info"><span class="hj">伏</span>
   <span class="snd">복</span>
   <span class="mean">엎드릴</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="非">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">非</span>
+  <div class="cell-info"><span class="hj">非</span>
   <span class="snd">비</span>
   <span class="mean">아닐, 그를</span><span class="new-badge">新</span>
 </div>
+</div>
 <div class="cell" data-ch="於">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">於</span>
+  <div class="cell-info"><span class="hj">於</span>
   <span class="snd">어</span>
   <span class="mean">어조사</span>
 </div>
+</div>
 <div class="cell" data-ch="大">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">大</span>
+  <div class="cell-info"><span class="hj">大</span>
   <span class="snd">대</span>
   <span class="mean">큰</span>
 </div>
+</div>
 <div class="cell" data-ch="韓">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">韓</span>
+  <div class="cell-info"><span class="hj">韓</span>
   <span class="snd">한</span>
   <span class="mean">나라</span>
 </div>
+</div>
 <div class="cell" data-ch="歲">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">歲</span>
+  <div class="cell-info"><span class="hj">歲</span>
   <span class="snd">세</span>
   <span class="mean">해</span>
 </div>
+</div>
 <div class="cell" data-ch="爲">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">爲</span>
+  <div class="cell-info"><span class="hj">爲</span>
   <span class="snd">위</span>
   <span class="mean">할</span>
 </div>
+</div>
 <div class="cell" data-ch="東">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">東</span>
+  <div class="cell-info"><span class="hj">東</span>
   <span class="snd">동</span>
   <span class="mean">동녘</span>
 </div>
+</div>
 <div class="cell" data-ch="平">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">平</span>
+  <div class="cell-info"><span class="hj">平</span>
   <span class="snd">평</span>
   <span class="mean">평평할</span>
 </div>
+</div>
 <div class="cell" data-ch="立">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">立</span>
+  <div class="cell-info"><span class="hj">立</span>
   <span class="snd">립</span>
   <span class="mean">설</span>
 </div>
+</div>
 <div class="cell" data-ch="死">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">死</span>
+  <div class="cell-info"><span class="hj">死</span>
   <span class="snd">사</span>
   <span class="mean">죽을</span>
 </div>
+</div>
 <div class="cell" data-ch="義">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">義</span>
+  <div class="cell-info"><span class="hj">義</span>
   <span class="snd">의</span>
   <span class="mean">옳을</span>
 </div>
+</div>
 <div class="cell" data-ch="忍">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">忍</span>
+  <div class="cell-info"><span class="hj">忍</span>
   <span class="snd">인</span>
   <span class="mean">참을</span>
 </div>
+</div>
 <div class="cell" data-ch="耐">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">耐</span>
+  <div class="cell-info"><span class="hj">耐</span>
   <span class="snd">내</span>
   <span class="mean">견딜</span>
 </div>
+</div>
 <div class="cell" data-ch="日">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">日</span>
+  <div class="cell-info"><span class="hj">日</span>
   <span class="snd">일</span>
   <span class="mean">날</span>
 </div>
+</div>
 <div class="cell" data-ch="讀">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">讀</span>
+  <div class="cell-info"><span class="hj">讀</span>
   <span class="snd">독</span>
   <span class="mean">읽을</span>
 </div>
+</div>
 <div class="cell" data-ch="書">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">書</span>
+  <div class="cell-info"><span class="hj">書</span>
   <span class="snd">서</span>
   <span class="mean">글</span>
 </div>
+</div>
 <div class="cell" data-ch="口">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">口</span>
+  <div class="cell-info"><span class="hj">口</span>
   <span class="snd">구</span>
   <span class="mean">입</span>
 </div>
+</div>
 <div class="cell" data-ch="中">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">中</span>
+  <div class="cell-info"><span class="hj">中</span>
   <span class="snd">중</span>
   <span class="mean">가운데</span>
 </div>
+</div>
 <div class="cell" data-ch="生">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">生</span>
+  <div class="cell-info"><span class="hj">生</span>
   <span class="snd">생</span>
   <span class="mean">날</span>
 </div>
+</div>
 <div class="cell" data-ch="荊">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">荊</span>
+  <div class="cell-info"><span class="hj">荊</span>
   <span class="snd">형</span>
   <span class="mean">가시</span>
 </div>
+</div>
 <div class="cell" data-ch="棘">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">棘</span>
+  <div class="cell-info"><span class="hj">棘</span>
   <span class="snd">극</span>
   <span class="mean">가시나무</span>
 </div>
+</div>
 <div class="cell" data-ch="志">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">志</span>
+  <div class="cell-info"><span class="hj">志</span>
   <span class="snd">지</span>
   <span class="mean">뜻</span>
 </div>
+</div>
 <div class="cell" data-ch="士">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">士</span>
+  <div class="cell-info"><span class="hj">士</span>
   <span class="snd">사</span>
   <span class="mean">선비</span>
 </div>
+</div>
 <div class="cell" data-ch="仁">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">仁</span>
+  <div class="cell-info"><span class="hj">仁</span>
   <span class="snd">인</span>
   <span class="mean">어질</span>
 </div>
+</div>
 <div class="cell" data-ch="殺">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">殺</span>
+  <div class="cell-info"><span class="hj">殺</span>
   <span class="snd">살</span>
   <span class="mean">죽일</span>
 </div>
+</div>
 <div class="cell" data-ch="身">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">身</span>
+  <div class="cell-info"><span class="hj">身</span>
   <span class="snd">신</span>
   <span class="mean">몸</span>
 </div>
+</div>
 <div class="cell" data-ch="成">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">成</span>
+  <div class="cell-info"><span class="hj">成</span>
   <span class="snd">성</span>
   <span class="mean">이룰</span>
 </div>
+</div>
 <div class="cell" data-ch="國">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">國</span>
+  <div class="cell-info"><span class="hj">國</span>
   <span class="snd">국</span>
   <span class="mean">나라</span>
 </div>
+</div>
 <div class="cell" data-ch="獻">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">獻</span>
+  <div class="cell-info"><span class="hj">獻</span>
   <span class="snd">헌</span>
   <span class="mean">바칠</span>
 </div>
+</div>
 <div class="cell" data-ch="軍">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">軍</span>
+  <div class="cell-info"><span class="hj">軍</span>
   <span class="snd">군</span>
   <span class="mean">군사</span>
 </div>
+</div>
 <div class="cell" data-ch="本">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">本</span>
+  <div class="cell-info"><span class="hj">本</span>
   <span class="snd">본</span>
   <span class="mean">근본</span>
 </div>
+</div>
 <div class="cell" data-ch="家">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">家</span>
+  <div class="cell-info"><span class="hj">家</span>
   <span class="snd">가</span>
   <span class="mean">집</span>
 </div>
+</div>
 <div class="cell" data-ch="安">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">安</span>
+  <div class="cell-info"><span class="hj">安</span>
   <span class="snd">안</span>
   <span class="mean">편안할</span>
 </div>
+</div>
 <div class="cell" data-ch="危">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">危</span>
+  <div class="cell-info"><span class="hj">危</span>
   <span class="snd">위</span>
   <span class="mean">위태할</span>
 </div>
+</div>
 <div class="cell" data-ch="勞">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">勞</span>
+  <div class="cell-info"><span class="hj">勞</span>
   <span class="snd">로</span>
   <span class="mean">수고로울</span>
 </div>
+</div>
 <div class="cell" data-ch="心">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">心</span>
+  <div class="cell-info"><span class="hj">心</span>
   <span class="snd">심</span>
   <span class="mean">마음</span>
 </div>
+</div>
 <div class="cell" data-ch="焦">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">焦</span>
+  <div class="cell-info"><span class="hj">焦</span>
   <span class="snd">초</span>
   <span class="mean">태울</span>
 </div>
+</div>
 <div class="cell" data-ch="思">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">思</span>
+  <div class="cell-info"><span class="hj">思</span>
   <span class="snd">사</span>
   <span class="mean">생각할</span>
 </div>
+</div>
 <div class="cell" data-ch="誠">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">誠</span>
+  <div class="cell-info"><span class="hj">誠</span>
   <span class="snd">성</span>
   <span class="mean">정성</span>
 </div>
+</div>
 <div class="cell" data-ch="實">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">實</span>
+  <div class="cell-info"><span class="hj">實</span>
   <span class="snd">실</span>
   <span class="mean">열매</span>
 </div>
+</div>
 <div class="cell" data-ch="旅">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">旅</span>
+  <div class="cell-info"><span class="hj">旅</span>
   <span class="snd">려</span>
   <span class="mean">나그네</span>
 </div>
+</div>
 <div class="cell" data-ch="順">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">順</span>
+  <div class="cell-info"><span class="hj">順</span>
   <span class="snd">순</span>
   <span class="mean">순할</span>
 </div>
+</div>
 <div class="cell" data-ch="墨">
   <button class="jung" type="button" title="클릭해서 회독 체크(바를 정)"></button>
-  <span class="hj">墨</span>
+  <div class="cell-info"><span class="hj">墨</span>
   <span class="snd">묵</span>
   <span class="mean">먹</span>
+</div>
 </div>
 </div>
 </section>
@@ -973,13 +1121,16 @@ document.querySelectorAll('.cell').forEach(cell => {
   };
   render();
 });
-document.getElementById('toggleSnd').onclick = function() {
-  this.classList.toggle('on');
-  document.body.classList.toggle('hide-snd');
-};
-document.getElementById('toggleMean').onclick = function() {
-  this.classList.toggle('on');
-  document.body.classList.toggle('hide-mean');
+document.querySelectorAll('.cell-info').forEach(info => {
+  info.onclick = () => info.classList.toggle('masked');
+});
+let allHidden = false;
+const toggleAllBtn = document.getElementById('toggleAll');
+toggleAllBtn.onclick = () => {
+  allHidden = !allHidden;
+  toggleAllBtn.classList.toggle('on', allHidden);
+  toggleAllBtn.textContent = allHidden ? '음·뜻 전체 보기' : '음·뜻 전체 가리기';
+  document.querySelectorAll('.cell-info').forEach(info => info.classList.toggle('masked', allHidden));
 };
 document.getElementById('resetChk').onclick = () => {
   state = {}; save();
