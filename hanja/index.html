@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한문 공부방 · 18~20과 (한자·풀이순서·본문·단어)</title>
+<meta name="claude:search" content="한문 시험 범위 한자를 한 글자씩 외우는 퀴즈 공부방입니다. 한자를 보고 뜻과 음을 맞히고, 뜻과 음을 보고 한자를 고르며 학습 모드, 실전 모드, 타임어택, 카훗 연습으로 반복합니다. 낱말 카드와 간격 반복 학습처럼 동작합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3A5F;--bg:#f5f7fa;--line:#dbe2ea;--ok:#1f7a4d;--bad:#b03a2e;--muted:#667085;--hl:#fff3c4;--new:#7a4bd1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:#1d2939;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:18px}
+.modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.modes button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:18px;padding:5px 14px;cursor:pointer}
+.modes button.on{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
+.score{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.muted{color:var(--muted);font-size:13px}
+.bar{height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:var(--ok);transition:width .3s}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;font-weight:600}
+.t-new{background:#efe8fb;color:var(--new)}.t-recog{background:#eef3fa;color:var(--navy)}.t-recall{background:#fff1e0;color:#a15c00}.t-review{background:#e8f5ee;color:var(--ok)}.t-prac{background:#eef3fa;color:var(--navy)}
+.ref{font-size:12px;color:var(--muted)}
+.q{font-size:16px;font-weight:600;margin:10px 0;white-space:pre-line}
+.hz{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:600;font-size:1.5em}
+.q .hz{font-size:64px;line-height:1.15;display:inline-block}
+.q .hz.sm{font-size:1.3em}
+.choice .hz,.ktile .hz{font-size:30px}
+.teach-ans{font-size:22px;font-weight:800;background:var(--hl);display:inline-block;padding:2px 10px;border-radius:6px;margin:6px 0}
+.choice{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#fff;cursor:pointer}
+.choice:hover{border-color:var(--navy)}
+.choice.right{border-color:var(--ok);background:#eaf7ef;font-weight:700}
+.choice.wrong{border-color:var(--bad);background:#fbeeec}
+.choice:disabled{cursor:default}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button.b{font:inherit;font-size:14px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer}
+button.g{background:#fff;color:var(--navy)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px}
+.fb.ok{background:#eaf7ef;color:var(--ok)}.fb.bad{background:#fbeeec;color:var(--bad)}
+.fb .ex{color:#344054;margin-top:6px}
+select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.banner{background:#1f7a4d;color:#fff;border-radius:12px;padding:16px;margin-bottom:12px;font-weight:600}
+.hidden{display:none!important}
+.kscreen{background:#f2f4f7;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.kscreen .kopt{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.kchip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:6px;color:#fff;font-size:15px;flex:0 0 auto}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ktile{border:0;border-radius:10px;color:#fff;font:inherit;font-size:15px;font-weight:600;min-height:70px;padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ktile .ks{font-size:26px;line-height:1}
+.ktile.only{justify-content:center}.ktile.only .ks{font-size:34px}
+.ktile.dim{opacity:.3}.ktile.right{outline:4px solid #111;outline-offset:2px}
+.kpts{font-size:22px;font-weight:800}
+#rangeCard label{display:inline-block;white-space:nowrap;margin:3px 0}#rangeCard select{max-width:230px}
+.timer{display:flex;align-items:center;gap:10px;margin:8px 0}.timer .tb{flex:1;height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden}.timer .tb>div{height:100%;background:#d97706}.timer b{min-width:44px;text-align:right}
+.t-atk{background:#fde8d7;color:#b4530a}
+.res{font-size:15px;line-height:1.8}.res .big{font-size:34px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td{padding:5px 3px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>한문 공부방 · 18~20과 (완전판)</h1>
+  <div class="modes"><button id="mLearn" class="on">학습 모드</button><button id="mPrac">실전 모드</button><button id="mAtk">타임어택</button><button id="mKh">카훗 연습</button></div>
+  <div class="modes" id="catPills" style="margin-top:6px"><button class="on" data-cat="all">전체</button><button data-cat="hanja">새 한자(83자)</button><button data-cat="order">풀이 순서</button><button data-cat="text">본문만</button><button data-cat="word">단어만</button></div>
+</header>
+<main>
+  <div id="banner" class="banner hidden"></div>
+  <div class="card hidden" id="rangeCard" style="padding:12px 16px">
+    <label>범위 <select id="prange"></select></label>
+    <label style="margin-left:6px" id="lbQform">문제 <select id="qform">
+      <option value="mix">두 방향 섞기</option>
+      <option value="fwd">한자 → 뜻과 음만</option>
+      <option value="rev">뜻과 음 → 한자만</option>
+    </select></label>
+    <label style="margin-left:6px" id="lbMc">한자 고르기 보기 <select id="mcMode">
+      <option value="orig">기본 보기</option>
+      <option value="tricky">모양 비슷한 한자</option>
+    </select></label>
+    <label style="margin-left:6px" id="lbKhShort">뜻과 음 <select id="khShort">
+      <option value="mc">4지선다로</option>
+      <option value="type">직접 쓰기 (카훗 타입 앤서)</option>
+    </select></label>
+    <label style="margin-left:6px" id="lbKhShow">보기 글자 <select id="khShow">
+      <option value="screen">앞 화면에만 (카훗 기본)</option>
+      <option value="phone">휴대폰 버튼에도</option>
+    </select></label>
+  </div>
+
+  <div class="card score" id="scoreCard">
+    <div>
+      <div class="muted" id="scoreLabel">학습 점수 (완전히 외운 문항)</div>
+      <div><span class="big" id="scoreNum">0</span><span class="muted" id="scoreUnit"></span></div>
+    </div>
+    <div class="muted" id="scoreSide" style="text-align:right"></div>
+    <div class="muted" id="sync" style="flex-basis:100%;font-size:12px"></div>
+    <div style="flex-basis:100%"><div class="bar"><div id="scoreBar" style="width:0"></div></div></div>
+  </div>
+
+  <div class="card" id="qcard">
+    <div><span class="tag" id="tag"></span><span class="ref" id="ref"></span></div>
+    <div id="body"></div>
+    <div id="fb"></div>
+    <div class="row" id="actions"></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>설정 · 진도 보기</summary>
+      <div class="row">
+        <label>범위 <select id="scope"></select></label>
+        <label>실전 넘어가기 (전체 복습 정답 수) <select id="thr"></select></label>
+      </div>
+      <div class="row"><label>학습 모드 한자 고르기 보기 <select id="mcModeL">
+        <option value="orig">기본 보기</option>
+        <option value="tricky">모양 비슷한 한자</option>
+      </select></label></div>
+      <p class="muted" style="margin-top:4px">시험 범위 새 한자 83자를 한 글자씩 외웁니다. 한 글자마다 두 문항이 있습니다. 하나는 한자를 보고 뜻(훈)과 음을 맞히는 문항이고, 다른 하나는 뜻과 음을 보고 한자를 고르는 문항입니다. 뜻과 음은 '따뜻할 난'처럼 써도 되고 교과서처럼 '난 따뜻하다'로 써도 정답입니다. 띄어쓰기와 쉼표는 상관없고, 뜻이 두 개인 한자는 하나만 써도 맞습니다. 모양 비슷한 한자 보기는 획이나 부수가 닮은 한자를 오답으로 섞어서 정확히 알아야 고를 수 있게 만든 보기입니다.</p>
+      <div id="prog"></div>
+      <p class="muted">학습은 세 단계로 진행됩니다. 1단계에서는 앞 절반을, 2단계에서는 앞 절반 복습 없이 뒤 절반을 처음부터 배우고, 모두 외우면 3단계 전체 복습이 시작됩니다. 전체 복습은 모든 문항을 섞어서 한 바퀴씩 계속 돌고, 틀린 문항은 다시 배우는 단계로 내려가 몇 문제 뒤에 나옵니다. 각 문항은 새 한자를 먼저 알려 준 뒤, 보기 고르기 → 직접 떠올리기 순서로 점점 어렵게 묻고, 맞힐수록 간격을 넓혀 다시 확인합니다. 한 문항을 '직접 떠올리기'까지 맞히면 완전히 외운 것으로 1점이 됩니다. 틀리면 그 문항은 단계가 내려가고 몇 문제 뒤에 다시 나옵니다. 전체 복습에서 기준 개수를 맞히면 자동으로 실전 모드로 넘어갑니다.</p>
+      <p class="muted">타임어택은 고른 범위에서 무작위 20문제를 한 라운드로 풉니다. 문제마다 20초가 주어지고, 시간이 지나면 틀린 것으로 칩니다. 점수는 '분당 정답 수'에 정답률을 곱한 값이라서, 빨리 풀수록 올라가지만 찍어서 빨리 넘기면 오히려 낮아집니다. 정답을 맞히면 자동으로 다음 문제로 넘어갑니다.</p>
+      <div class="row"><label>학습 위치 <select id="startPos" style="max-width:260px"></select></label><button class="b g" id="markFrom">부터 계속</button></div>
+      <p class="muted" style="margin-top:4px">고른 문항 앞의 문항은 모두 외운 것으로 표시하고, 고른 문항부터 새로 배웁니다. (번호는 학습에 나오는 순서)</p>
+      <div class="row"><button class="b g" id="resetAtk">타임어택 기록 초기화</button><button class="b g" id="resetLearn">학습 기록 초기화</button><button class="b g" id="resetPrac">실전 기록 초기화</button></div>
+    </details>
+  </div>
+</main>
+<script>
+{
+const DATA={"items": [{"no": 1, "set": 0, "type": "주관식", "q": "暖\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "따뜻할 난", "e": "교과서 표기: 暖 난 따뜻하다 · 18과 어휘력", "answer": "따뜻할 난", "short": "따뜻할 난", "ref": "18과 어휘력", "bo": 0, "ch": 0, "v": 0, "nm": ["따뜻할 실", "지킬 난", "남길 유"], "exact": ["난 따뜻하다", "난 따뜻할", "따뜻하다 난", "따뜻할 난"], "cat": "hanja"}, {"no": 2, "set": 0, "type": "객관식", "q": "'따뜻할 난'에 해당하는 한자는?", "opts": ["泉", "暖", "度", "便"], "a": "②", "e": "교과서 표기: 暖 난 따뜻하다 · 18과 어휘력", "answerIndex": 1, "answer": "② 暖", "ref": "18과 어휘력", "bo": 0, "ch": 0, "v": 1, "tk": {"q": null, "c": "暖", "d": ["援", "緩", "煖"]}, "cat": "hanja"}, {"no": 3, "set": 0, "type": "주관식", "q": "度\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "법도 도", "e": "교과서 표기: 度 도 법도 · 18과 어휘력", "answer": "법도 도", "short": "법도 도", "ref": "18과 어휘력", "bo": 0, "ch": 1, "v": 0, "nm": ["법도 하", "혼인할 도", "손님 객"], "exact": ["도 법도", "법도 도"], "cat": "hanja"}, {"no": 4, "set": 0, "type": "객관식", "q": "'법도 도'에 해당하는 한자는?", "opts": ["泉", "遺", "暖", "度"], "a": "④", "e": "교과서 표기: 度 도 법도 · 18과 어휘력", "answerIndex": 3, "answer": "④ 度", "ref": "18과 어휘력", "bo": 0, "ch": 1, "v": 1, "tk": {"q": null, "c": "度", "d": ["席", "庶", "渡"]}, "cat": "hanja"}, {"no": 5, "set": 0, "type": "주관식", "q": "泉\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "샘 천", "e": "교과서 표기: 泉 천 샘 · 18과 어휘력", "answer": "샘 천", "short": "샘 천", "ref": "18과 어휘력", "bo": 0, "ch": 2, "v": 0, "nm": ["샘 도", "혼인할 천", "남길 유"], "exact": ["샘 천", "천 샘"], "cat": "hanja"}, {"no": 6, "set": 0, "type": "객관식", "q": "'샘 천'에 해당하는 한자는?", "opts": ["祝", "郞", "泉", "暖"], "a": "③", "e": "교과서 표기: 泉 천 샘 · 18과 어휘력", "answerIndex": 2, "answer": "③ 泉", "ref": "18과 어휘력", "bo": 0, "ch": 2, "v": 1, "tk": {"q": null, "c": "泉", "d": ["線", "原", "白"]}, "cat": "hanja"}, {"no": 7, "set": 0, "type": "주관식", "q": "保\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "지킬 보", "e": "교과서 표기: 保 보 지키다 · 18과 어휘력", "answer": "지킬 보", "short": "지킬 보", "ref": "18과 어휘력", "bo": 0, "ch": 3, "v": 0, "nm": ["지킬 랑", "하례할 보", "남길 유"], "exact": ["보 지키다", "보 지킬", "지키다 보", "지킬 보"], "cat": "hanja"}, {"no": 8, "set": 0, "type": "객관식", "q": "'지킬 보'에 해당하는 한자는?", "opts": ["暖", "賀", "保", "客"], "a": "③", "e": "교과서 표기: 保 보 지키다 · 18과 어휘력", "answerIndex": 2, "answer": "③ 保", "ref": "18과 어휘력", "bo": 0, "ch": 3, "v": 1, "tk": {"q": null, "c": "保", "d": ["呆", "休", "堡"]}, "cat": "hanja"}, {"no": 9, "set": 0, "type": "주관식", "q": "客\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "손님 객", "e": "교과서 표기: 客 객 손님 · 18과 어휘력", "answer": "손님 객", "short": "손님 객", "ref": "18과 어휘력", "bo": 0, "ch": 4, "v": 0, "nm": ["손님 천", "혼인할 객", "법도 도"], "exact": ["객 손님", "손님 객"], "cat": "hanja"}, {"no": 10, "set": 0, "type": "객관식", "q": "'손님 객'에 해당하는 한자는?", "opts": ["客", "婚", "郞", "古"], "a": "①", "e": "교과서 표기: 客 객 손님 · 18과 어휘력", "answerIndex": 0, "answer": "① 客", "ref": "18과 어휘력", "bo": 0, "ch": 4, "v": 1, "tk": {"q": null, "c": "客", "d": ["各", "容", "答"]}, "cat": "hanja"}, {"no": 11, "set": 0, "type": "주관식", "q": "古\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "예 고", "e": "교과서 표기: 古 고 예 · 18과 어휘력", "answer": "예 고", "short": "예 고", "ref": "18과 어휘력", "bo": 0, "ch": 5, "v": 0, "nm": ["예 실", "법도 고", "혼인할 혼"], "exact": ["고 예", "예 고"], "cat": "hanja"}, {"no": 12, "set": 0, "type": "객관식", "q": "'예 고'에 해당하는 한자는?", "opts": ["度", "古", "郞", "紙"], "a": "②", "e": "교과서 표기: 古 고 예 · 18과 어휘력", "answerIndex": 1, "answer": "② 古", "ref": "18과 어휘력", "bo": 0, "ch": 5, "v": 1, "tk": {"q": null, "c": "古", "d": ["占", "吉", "右"]}, "cat": "hanja"}, {"no": 13, "set": 0, "type": "주관식", "q": "失\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "잃을 실", "e": "교과서 표기: 失 실 잃다 · 18과 어휘력", "answer": "잃을 실", "short": "잃을 실", "ref": "18과 어휘력", "bo": 0, "ch": 6, "v": 0, "nm": ["잃을 충", "편할 실", "혼인할 혼"], "exact": ["실 잃다", "실 잃을", "잃다 실", "잃을 실"], "cat": "hanja"}, {"no": 14, "set": 0, "type": "객관식", "q": "'잃을 실'에 해당하는 한자는?", "opts": ["遺", "約", "古", "失"], "a": "④", "e": "교과서 표기: 失 실 잃다 · 18과 어휘력", "answerIndex": 3, "answer": "④ 失", "ref": "18과 어휘력", "bo": 0, "ch": 6, "v": 1, "tk": {"q": null, "c": "失", "d": ["矢", "夫", "天"]}, "cat": "hanja"}, {"no": 15, "set": 0, "type": "주관식", "q": "遺\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "남길 유", "e": "교과서 표기: 遺 유 남기다 · 18과 어휘력", "answer": "남길 유", "short": "남길 유", "ref": "18과 어휘력", "bo": 0, "ch": 7, "v": 0, "nm": ["남길 고", "손님 유", "지킬 보"], "exact": ["남기다 유", "남길 유", "유 남기다", "유 남길"], "cat": "hanja"}, {"no": 16, "set": 0, "type": "객관식", "q": "'남길 유'에 해당하는 한자는?", "opts": ["紙", "遺", "約", "泉"], "a": "②", "e": "교과서 표기: 遺 유 남기다 · 18과 어휘력", "answerIndex": 1, "answer": "② 遺", "ref": "18과 어휘력", "bo": 0, "ch": 7, "v": 1, "tk": {"q": null, "c": "遺", "d": ["遣", "貴", "違"]}, "cat": "hanja"}, {"no": 17, "set": 0, "type": "주관식", "q": "忠\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "충성 충", "e": "교과서 표기: 忠 충 충성 · 18과 어휘력", "answer": "충성 충", "short": "충성 충", "ref": "18과 어휘력", "bo": 0, "ch": 8, "v": 0, "nm": ["충성 혼", "남길 충", "예 고"], "exact": ["충 충성", "충성 충"], "cat": "hanja"}, {"no": 18, "set": 0, "type": "객관식", "q": "'충성 충'에 해당하는 한자는?", "opts": ["客", "遺", "忠", "紙"], "a": "③", "e": "교과서 표기: 忠 충 충성 · 18과 어휘력", "answerIndex": 2, "answer": "③ 忠", "ref": "18과 어휘력", "bo": 0, "ch": 8, "v": 1, "tk": {"q": null, "c": "忠", "d": ["中", "患", "思"]}, "cat": "hanja"}, {"no": 19, "set": 0, "type": "주관식", "q": "婚\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "혼인할 혼", "e": "교과서 표기: 婚 혼 혼인하다 · 18과 어휘력", "answer": "혼인할 혼", "short": "혼인할 혼", "ref": "18과 어휘력", "bo": 0, "ch": 9, "v": 0, "nm": ["혼인할 천", "맺을 혼", "예 고"], "exact": ["혼 혼인하다", "혼 혼인할", "혼인하다 혼", "혼인할 혼"], "cat": "hanja"}, {"no": 20, "set": 0, "type": "객관식", "q": "'혼인할 혼'에 해당하는 한자는?", "opts": ["遺", "婚", "失", "泉"], "a": "②", "e": "교과서 표기: 婚 혼 혼인하다 · 18과 어휘력", "answerIndex": 1, "answer": "② 婚", "ref": "18과 어휘력", "bo": 0, "ch": 9, "v": 1, "tk": {"q": null, "c": "婚", "d": ["昏", "姻", "始"]}, "cat": "hanja"}, {"no": 21, "set": 0, "type": "주관식", "q": "郞\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "사내 랑", "e": "교과서 표기: 郞 랑 사내 · 18과 어휘력", "answer": "사내 랑", "short": "사내 랑", "ref": "18과 어휘력", "bo": 0, "ch": 10, "v": 0, "nm": ["사내 약", "충성 랑", "혼인할 혼"], "exact": ["랑 사내", "사내 랑"], "cat": "hanja"}, {"no": 22, "set": 0, "type": "객관식", "q": "'사내 랑'에 해당하는 한자는?", "opts": ["約", "祝", "郞", "古"], "a": "③", "e": "교과서 표기: 郞 랑 사내 · 18과 어휘력", "answerIndex": 2, "answer": "③ 郞", "ref": "18과 어휘력", "bo": 0, "ch": 10, "v": 1, "tk": {"q": null, "c": "郞", "d": ["朗", "浪", "良"]}, "cat": "hanja"}, {"no": 23, "set": 0, "type": "주관식", "q": "便\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "편할 편, 소식 편", "e": "교과서 표기: 便 편 편하다, 소식 · 18과 어휘력", "answer": "편할 편, 소식 편", "short": "편할 편, 소식 편", "ref": "18과 어휘력", "bo": 0, "ch": 11, "v": 0, "nm": ["편할 혼", "남길 편", "하례할 하"], "exact": ["소식 편", "편 소식", "편 편하다", "편 편하다 소식", "편 편할", "편 편할 소식", "편하다 소식 편", "편하다 편", "편하다 편, 소식 편", "편할 소식 편", "편할 편", "편할 편, 소식 편"], "cat": "hanja"}, {"no": 24, "set": 0, "type": "객관식", "q": "'편할 편, 소식 편'에 해당하는 한자는?", "opts": ["便", "度", "遺", "約"], "a": "①", "e": "교과서 표기: 便 편 편하다, 소식 · 18과 어휘력", "answerIndex": 0, "answer": "① 便", "ref": "18과 어휘력", "bo": 0, "ch": 11, "v": 1, "tk": {"q": null, "c": "便", "d": ["使", "更", "硬"]}, "cat": "hanja"}, {"no": 25, "set": 0, "type": "주관식", "q": "紙\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "종이 지", "e": "교과서 표기: 紙 지 종이 · 18과 어휘력", "answer": "종이 지", "short": "종이 지", "ref": "18과 어휘력", "bo": 0, "ch": 12, "v": 0, "nm": ["종이 편", "사내 지", "법도 도"], "exact": ["종이 지", "지 종이"], "cat": "hanja"}, {"no": 26, "set": 0, "type": "객관식", "q": "'종이 지'에 해당하는 한자는?", "opts": ["暖", "便", "紙", "祝"], "a": "③", "e": "교과서 표기: 紙 지 종이 · 18과 어휘력", "answerIndex": 2, "answer": "③ 紙", "ref": "18과 어휘력", "bo": 0, "ch": 12, "v": 1, "tk": {"q": null, "c": "紙", "d": ["低", "氏", "納"]}, "cat": "hanja"}, {"no": 27, "set": 0, "type": "주관식", "q": "約\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "맺을 약", "e": "교과서 표기: 約 약 맺다 · 18과 어휘력", "answer": "맺을 약", "short": "맺을 약", "ref": "18과 어휘력", "bo": 0, "ch": 13, "v": 0, "nm": ["맺을 객", "편할 약", "잃을 실"], "exact": ["맺다 약", "맺을 약", "약 맺다", "약 맺을"], "cat": "hanja"}, {"no": 28, "set": 0, "type": "객관식", "q": "'맺을 약'에 해당하는 한자는?", "opts": ["約", "古", "郞", "賀"], "a": "①", "e": "교과서 표기: 約 약 맺다 · 18과 어휘력", "answerIndex": 0, "answer": "① 約", "ref": "18과 어휘력", "bo": 0, "ch": 13, "v": 1, "tk": {"q": null, "c": "約", "d": ["的", "紡", "級"]}, "cat": "hanja"}, {"no": 29, "set": 0, "type": "주관식", "q": "祝\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "빌 축", "e": "교과서 표기: 祝 축 빌다 · 18과 어휘력", "answer": "빌 축", "short": "빌 축", "ref": "18과 어휘력", "bo": 0, "ch": 14, "v": 0, "nm": ["빌 천", "혼인할 축", "법도 도"], "exact": ["빌 축", "빌다 축", "축 빌", "축 빌다"], "cat": "hanja"}, {"no": 30, "set": 0, "type": "객관식", "q": "'빌 축'에 해당하는 한자는?", "opts": ["暖", "祝", "遺", "保"], "a": "②", "e": "교과서 표기: 祝 축 빌다 · 18과 어휘력", "answerIndex": 1, "answer": "② 祝", "ref": "18과 어휘력", "bo": 0, "ch": 14, "v": 1, "tk": {"q": null, "c": "祝", "d": ["兄", "視", "況"]}, "cat": "hanja"}, {"no": 31, "set": 0, "type": "주관식", "q": "賀\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "하례할 하", "e": "교과서 표기: 賀 하 하례하다 · 18과 어휘력", "answer": "하례할 하", "short": "하례할 하", "ref": "18과 어휘력", "bo": 0, "ch": 15, "v": 0, "nm": ["하례할 실", "빌 하", "남길 유"], "exact": ["하 하례하다", "하 하례할", "하례하다 하", "하례할 하"], "cat": "hanja"}, {"no": 32, "set": 0, "type": "객관식", "q": "'하례할 하'에 해당하는 한자는?", "opts": ["度", "泉", "遺", "賀"], "a": "④", "e": "교과서 표기: 賀 하 하례하다 · 18과 어휘력", "answerIndex": 3, "answer": "④ 賀", "ref": "18과 어휘력", "bo": 0, "ch": 15, "v": 1, "tk": {"q": null, "c": "賀", "d": ["加", "貨", "架"]}, "cat": "hanja"}, {"no": 33, "set": 1, "type": "주관식", "q": "分\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "나눌 분", "e": "교과서 표기: 分 분 나누다 · 19과 김만덕의 나눔", "answer": "나눌 분", "short": "나눌 분", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 16, "v": 0, "nm": ["나눌 집", "벼슬 분", "캘 채"], "exact": ["나누다 분", "나눌 분", "분 나누다", "분 나눌"], "cat": "hanja"}, {"no": 34, "set": 1, "type": "객관식", "q": "'나눌 분'에 해당하는 한자는?", "opts": ["分", "謝", "奉", "波"], "a": "①", "e": "교과서 표기: 分 분 나누다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 分", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 16, "v": 1, "tk": {"q": null, "c": "分", "d": ["兮", "公", "今"]}, "cat": "hanja"}, {"no": 35, "set": 1, "type": "주관식", "q": "解\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "풀 해", "e": "교과서 표기: 解 해 풀다 · 19과 김만덕의 나눔", "answer": "풀 해", "short": "풀 해", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 17, "v": 0, "nm": ["풀 운", "기릴 해", "흩어질 산"], "exact": ["풀 해", "풀다 해", "해 풀", "해 풀다"], "cat": "hanja"}, {"no": 36, "set": 1, "type": "객관식", "q": "'풀 해'에 해당하는 한자는?", "opts": ["散", "病", "解", "分"], "a": "③", "e": "교과서 표기: 解 해 풀다 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 解", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 17, "v": 1, "tk": {"q": null, "c": "解", "d": ["角", "觧", "鮮"]}, "cat": "hanja"}, {"no": 37, "set": 1, "type": "주관식", "q": "等\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "무리 등, 같을 등", "e": "교과서 표기: 等 등 무리, 같다 · 19과 김만덕의 나눔", "answer": "무리 등, 같을 등", "short": "무리 등, 같을 등", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 18, "v": 0, "nm": ["무리 분", "기릴 등", "받들 봉"], "exact": ["같다 등", "같을 등", "등 같다", "등 같을", "등 무리", "등 무리 같다", "등 무리 같을", "무리 같다 등", "무리 같을 등", "무리 등", "무리 등, 같다 등", "무리 등, 같을 등"], "cat": "hanja"}, {"no": 38, "set": 1, "type": "객관식", "q": "'무리 등, 같을 등'에 해당하는 한자는?", "opts": ["等", "集", "富", "恨"], "a": "①", "e": "교과서 표기: 等 등 무리, 같다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 等", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 18, "v": 1, "tk": {"q": null, "c": "等", "d": ["特", "待", "寺"]}, "cat": "hanja"}, {"no": 39, "set": 1, "type": "주관식", "q": "萬\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "일만 만", "e": "교과서 표기: 萬 만 일만 · 19과 김만덕의 나눔", "answer": "일만 만", "short": "일만 만", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 19, "v": 0, "nm": ["일만 례", "보낼 만", "볼 간"], "exact": ["만 일만", "일만 만"], "cat": "hanja"}, {"no": 40, "set": 1, "type": "객관식", "q": "'일만 만'에 해당하는 한자는?", "opts": ["若", "取", "萬", "禮"], "a": "③", "e": "교과서 표기: 萬 만 일만 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 萬", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 19, "v": 1, "tk": {"q": null, "c": "萬", "d": ["禺", "邁", "蔓"]}, "cat": "hanja"}, {"no": 41, "set": 1, "type": "주관식", "q": "取\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "가질 취", "e": "교과서 표기: 取 취 가지다 · 19과 김만덕의 나눔", "answer": "가질 취", "short": "가질 취", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 20, "v": 0, "nm": ["가질 정", "뜰 취", "생각 념"], "exact": ["가지다 취", "가질 취", "취 가지다", "취 가질"], "cat": "hanja"}, {"no": 42, "set": 1, "type": "객관식", "q": "'가질 취'에 해당하는 한자는?", "opts": ["取", "萬", "分", "輸"], "a": "①", "e": "교과서 표기: 取 취 가지다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 取", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 20, "v": 1, "tk": {"q": null, "c": "取", "d": ["最", "耳", "趣"]}, "cat": "hanja"}, {"no": 43, "set": 1, "type": "주관식", "q": "以\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "써 이", "e": "교과서 표기: 以 이 써 · 19과 김만덕의 나눔", "answer": "써 이", "short": "써 이", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 21, "v": 0, "nm": ["써 한", "풀 이", "가질 취"], "exact": ["써 이", "이 써"], "cat": "hanja"}, {"no": 44, "set": 1, "type": "객관식", "q": "'써 이'에 해당하는 한자는?", "opts": ["而", "以", "謝", "頌"], "a": "②", "e": "교과서 표기: 以 이 써 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 以", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 21, "v": 1, "tk": {"q": null, "c": "以", "d": ["似", "比", "収"]}, "cat": "hanja"}, {"no": 45, "set": 1, "type": "주관식", "q": "餘\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "남을 여", "e": "교과서 표기: 餘 여 남다 · 19과 김만덕의 나눔", "answer": "남을 여", "short": "남을 여", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 22, "v": 0, "nm": ["남을 간", "뜰 여", "병 병"], "exact": ["남다 여", "남을 여", "여 남다", "여 남을"], "cat": "hanja"}, {"no": 46, "set": 1, "type": "객관식", "q": "'남을 여'에 해당하는 한자는?", "opts": ["看", "貧", "餘", "例"], "a": "③", "e": "교과서 표기: 餘 여 남다 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 餘", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 22, "v": 1, "tk": {"q": null, "c": "餘", "d": ["余", "除", "徐"]}, "cat": "hanja"}, {"no": 47, "set": 1, "type": "주관식", "q": "輸\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "보낼 수", "e": "교과서 표기: 輸 수 보내다 · 19과 김만덕의 나눔", "answer": "보낼 수", "short": "보낼 수", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 23, "v": 0, "nm": ["보낼 념", "글 수", "볼 간"], "exact": ["보내다 수", "보낼 수", "수 보내다", "수 보낼"], "cat": "hanja"}, {"no": 48, "set": 1, "type": "객관식", "q": "'보낼 수'에 해당하는 한자는?", "opts": ["解", "輸", "庭", "而"], "a": "②", "e": "교과서 표기: 輸 수 보내다 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 輸", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 23, "v": 1, "tk": {"q": null, "c": "輸", "d": ["愉", "輪", "喩"]}, "cat": "hanja"}, {"no": 49, "set": 1, "type": "주관식", "q": "浮\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "뜰 부", "e": "교과서 표기: 浮 부 뜨다 · 19과 김만덕의 나눔", "answer": "뜰 부", "short": "뜰 부", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 24, "v": 0, "nm": ["뜰 빈", "써 부", "글 시, 시 시"], "exact": ["뜨다 부", "뜰 부", "부 뜨다", "부 뜰"], "cat": "hanja"}, {"no": 50, "set": 1, "type": "객관식", "q": "'뜰 부'에 해당하는 한자는?", "opts": ["恨", "浮", "波", "庭"], "a": "②", "e": "교과서 표기: 浮 부 뜨다 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 浮", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 24, "v": 1, "tk": {"q": null, "c": "浮", "d": ["乳", "孚", "淳"]}, "cat": "hanja"}, {"no": 51, "set": 1, "type": "주관식", "q": "集\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "모을 집", "e": "교과서 표기: 集 집 모으다 · 19과 김만덕의 나눔", "answer": "모을 집", "short": "모을 집", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 25, "v": 0, "nm": ["모을 산", "같을 집", "빽빽할 밀"], "exact": ["모으다 집", "모을 집", "집 모으다", "집 모을"], "cat": "hanja"}, {"no": 52, "set": 1, "type": "객관식", "q": "'모을 집'에 해당하는 한자는?", "opts": ["若", "禮", "散", "集"], "a": "④", "e": "교과서 표기: 集 집 모으다 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 集", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 25, "v": 1, "tk": {"q": null, "c": "集", "d": ["隻", "焦", "進"]}, "cat": "hanja"}, {"no": 53, "set": 1, "type": "주관식", "q": "頌\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "기릴 송", "e": "교과서 표기: 頌 송 기리다 · 19과 김만덕의 나눔", "answer": "기릴 송", "short": "기릴 송", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 26, "v": 0, "nm": ["기릴 해", "캘 송", "볼 간"], "exact": ["기리다 송", "기릴 송", "송 기리다", "송 기릴"], "cat": "hanja"}, {"no": 54, "set": 1, "type": "객관식", "q": "'기릴 송'에 해당하는 한자는?", "opts": ["詩", "若", "波", "頌"], "a": "④", "e": "교과서 표기: 頌 송 기리다 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 頌", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 26, "v": 1, "tk": {"q": null, "c": "頌", "d": ["公", "頃", "領"]}, "cat": "hanja"}, {"no": 55, "set": 1, "type": "주관식", "q": "庭\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "뜰 정", "e": "교과서 표기: 庭 정 뜰 · 19과 김만덕의 나눔", "answer": "뜰 정", "short": "뜰 정", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 27, "v": 0, "nm": ["뜰 한", "써 정", "흩어질 산"], "exact": ["뜰 정", "정 뜰"], "cat": "hanja"}, {"no": 56, "set": 1, "type": "객관식", "q": "'뜰 정'에 해당하는 한자는?", "opts": ["看", "餘", "庭", "散"], "a": "③", "e": "교과서 표기: 庭 정 뜰 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 庭", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 27, "v": 1, "tk": {"q": null, "c": "庭", "d": ["廷", "挺", "廳"]}, "cat": "hanja"}, {"no": 57, "set": 1, "type": "주관식", "q": "雲\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "구름 운", "e": "교과서 표기: 雲 운 구름 · 19과 김만덕의 나눔", "answer": "구름 운", "short": "구름 운", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 28, "v": 0, "nm": ["구름 간", "나눌 운", "물결 파"], "exact": ["구름 운", "운 구름"], "cat": "hanja"}, {"no": 58, "set": 1, "type": "객관식", "q": "'구름 운'에 해당하는 한자는?", "opts": ["謝", "以", "雲", "輸"], "a": "③", "e": "교과서 표기: 雲 운 구름 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 雲", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 28, "v": 1, "tk": {"q": null, "c": "雲", "d": ["雪", "云", "電"]}, "cat": "hanja"}, {"no": 59, "set": 1, "type": "주관식", "q": "若\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "같을 약", "e": "교과서 표기: 若 약 같다 · 19과 김만덕의 나눔", "answer": "같을 약", "short": "같을 약", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 29, "v": 0, "nm": ["같을 사", "생각 약", "써 이"], "exact": ["같다 약", "같을 약", "약 같다", "약 같을"], "cat": "hanja"}, {"no": 60, "set": 1, "type": "객관식", "q": "'같을 약'에 해당하는 한자는?", "opts": ["若", "以", "禮", "例"], "a": "①", "e": "교과서 표기: 若 약 같다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 若", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 29, "v": 1, "tk": {"q": null, "c": "若", "d": ["苦", "右", "著"]}, "cat": "hanja"}, {"no": 61, "set": 1, "type": "주관식", "q": "而\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "말 이을 이", "e": "교과서 표기: 而 이 말 잇다 · 19과 김만덕의 나눔", "answer": "말 이을 이", "short": "말 이을 이", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 30, "v": 0, "nm": ["말 이을 해", "모을 이", "법식 례, 차례 례"], "exact": ["말 이을 이", "말 잇다 이", "이 말 이을", "이 말 잇다"], "cat": "hanja"}, {"no": 62, "set": 1, "type": "객관식", "q": "'말 이을 이'에 해당하는 한자는?", "opts": ["而", "集", "波", "看"], "a": "①", "e": "교과서 표기: 而 이 말 잇다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 而", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 30, "v": 1, "tk": {"q": null, "c": "而", "d": ["面", "耐", "兩"]}, "cat": "hanja"}, {"no": 63, "set": 1, "type": "주관식", "q": "散\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "흩어질 산", "e": "교과서 표기: 散 산 흩어지다 · 19과 김만덕의 나눔", "answer": "흩어질 산", "short": "흩어질 산", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 31, "v": 0, "nm": ["흩어질 해", "나눌 산", "남을 여"], "exact": ["산 흩어지다", "산 흩어질", "흩어지다 산", "흩어질 산"], "cat": "hanja"}, {"no": 64, "set": 1, "type": "객관식", "q": "'흩어질 산'에 해당하는 한자는?", "opts": ["雲", "散", "浮", "仕"], "a": "②", "e": "교과서 표기: 散 산 흩어지다 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 散", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 31, "v": 1, "tk": {"q": null, "c": "散", "d": ["敬", "撒", "歲"]}, "cat": "hanja"}, {"no": 65, "set": 1, "type": "주관식", "q": "密\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "빽빽할 밀", "e": "교과서 표기: 密 밀 빽빽하다 · 19과 김만덕의 나눔", "answer": "빽빽할 밀", "short": "빽빽할 밀", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 32, "v": 0, "nm": ["빽빽할 약", "은혜 밀", "의지할 의"], "exact": ["밀 빽빽하다", "밀 빽빽할", "빽빽하다 밀", "빽빽할 밀"], "cat": "hanja"}, {"no": 66, "set": 1, "type": "객관식", "q": "'빽빽할 밀'에 해당하는 한자는?", "opts": ["富", "詩", "散", "密"], "a": "④", "e": "교과서 표기: 密 밀 빽빽하다 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 密", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 32, "v": 1, "tk": {"q": null, "c": "密", "d": ["蜜", "宓", "必"]}, "cat": "hanja"}, {"no": 67, "set": 1, "type": "주관식", "q": "詩\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "글 시, 시 시", "e": "교과서 표기: 詩 시 글, 시 · 19과 김만덕의 나눔", "answer": "글 시, 시 시", "short": "글 시, 시 시", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 33, "v": 0, "nm": ["글 파", "법식 시", "받들 봉"], "exact": ["글 시", "글 시 시", "글 시, 시 시", "시 글", "시 글 시", "시 시"], "cat": "hanja"}, {"no": 68, "set": 1, "type": "객관식", "q": "'글 시, 시 시'에 해당하는 한자는?", "opts": ["集", "詩", "浮", "依"], "a": "②", "e": "교과서 표기: 詩 시 글, 시 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 詩", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 33, "v": 1, "tk": {"q": null, "c": "詩", "d": ["時", "寺", "持"]}, "cat": "hanja"}, {"no": 69, "set": 1, "type": "주관식", "q": "採\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "캘 채", "e": "교과서 표기: 採 채 캐다 · 19과 김만덕의 나눔", "answer": "캘 채", "short": "캘 채", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 34, "v": 0, "nm": ["캘 분", "모을 채", "뜰 정"], "exact": ["채 캐다", "채 캘", "캐다 채", "캘 채"], "cat": "hanja"}, {"no": 70, "set": 1, "type": "객관식", "q": "'캘 채'에 해당하는 한자는?", "opts": ["採", "輸", "看", "集"], "a": "①", "e": "교과서 표기: 採 채 캐다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 採", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 34, "v": 1, "tk": {"q": null, "c": "採", "d": ["菜", "彩", "探"]}, "cat": "hanja"}, {"no": 71, "set": 1, "type": "주관식", "q": "惠\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "은혜 혜", "e": "교과서 표기: 惠 혜 은혜 · 19과 김만덕의 나눔", "answer": "은혜 혜", "short": "은혜 혜", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 35, "v": 0, "nm": ["은혜 여", "일만 혜", "흩어질 산"], "exact": ["은혜 혜", "혜 은혜"], "cat": "hanja"}, {"no": 72, "set": 1, "type": "객관식", "q": "'은혜 혜'에 해당하는 한자는?", "opts": ["惠", "詩", "等", "雲"], "a": "①", "e": "교과서 표기: 惠 혜 은혜 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 惠", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 35, "v": 1, "tk": {"q": null, "c": "惠", "d": ["恵", "專", "慧"]}, "cat": "hanja"}, {"no": 73, "set": 1, "type": "주관식", "q": "貧\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "가난할 빈", "e": "교과서 표기: 貧 빈 가난하다 · 19과 김만덕의 나눔", "answer": "가난할 빈", "short": "가난할 빈", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 36, "v": 0, "nm": ["가난할 해", "가질 빈", "버금 차"], "exact": ["가난하다 빈", "가난할 빈", "빈 가난하다", "빈 가난할"], "cat": "hanja"}, {"no": 74, "set": 1, "type": "객관식", "q": "'가난할 빈'에 해당하는 한자는?", "opts": ["富", "貧", "依", "雲"], "a": "②", "e": "교과서 표기: 貧 빈 가난하다 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 貧", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 36, "v": 1, "tk": {"q": null, "c": "貧", "d": ["貪", "分", "貨"]}, "cat": "hanja"}, {"no": 75, "set": 1, "type": "주관식", "q": "富\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "부유할 부", "e": "교과서 표기: 富 부 부유하다 · 19과 김만덕의 나눔", "answer": "부유할 부", "short": "부유할 부", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 37, "v": 0, "nm": ["부유할 의", "흩어질 부", "빽빽할 밀"], "exact": ["부 부유하다", "부 부유할", "부유하다 부", "부유할 부"], "cat": "hanja"}, {"no": 76, "set": 1, "type": "객관식", "q": "'부유할 부'에 해당하는 한자는?", "opts": ["浮", "次", "雲", "富"], "a": "④", "e": "교과서 표기: 富 부 부유하다 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 富", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 37, "v": 1, "tk": {"q": null, "c": "富", "d": ["福", "副", "畐"]}, "cat": "hanja"}, {"no": 77, "set": 1, "type": "주관식", "q": "念\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "생각 념", "e": "교과서 표기: 念 념 생각 · 19과 김만덕의 나눔", "answer": "생각 념", "short": "생각 념", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 38, "v": 0, "nm": ["생각 차", "가난할 념", "가질 취"], "exact": ["념 생각", "생각 념"], "cat": "hanja"}, {"no": 78, "set": 1, "type": "객관식", "q": "'생각 념'에 해당하는 한자는?", "opts": ["散", "念", "取", "仕"], "a": "②", "e": "교과서 표기: 念 념 생각 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 念", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 38, "v": 1, "tk": {"q": null, "c": "念", "d": ["今", "怠", "忍"]}, "cat": "hanja"}, {"no": 79, "set": 1, "type": "주관식", "q": "波\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "물결 파", "e": "교과서 표기: 波 파 물결 · 19과 김만덕의 나눔", "answer": "물결 파", "short": "물결 파", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 39, "v": 0, "nm": ["물결 수", "모을 파", "한할 한"], "exact": ["물결 파", "파 물결"], "cat": "hanja"}, {"no": 80, "set": 1, "type": "객관식", "q": "'물결 파'에 해당하는 한자는?", "opts": ["密", "浮", "集", "波"], "a": "④", "e": "교과서 표기: 波 파 물결 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 波", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 39, "v": 1, "tk": {"q": null, "c": "波", "d": ["彼", "破", "皮"]}, "cat": "hanja"}, {"no": 81, "set": 1, "type": "주관식", "q": "恨\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "한할 한", "e": "교과서 표기: 恨 한 한하다 · 19과 김만덕의 나눔", "answer": "한할 한", "short": "한할 한", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 40, "v": 0, "nm": ["한할 례", "병 한", "기릴 송"], "exact": ["한 한하다", "한 한할", "한하다 한", "한할 한"], "cat": "hanja"}, {"no": 82, "set": 1, "type": "객관식", "q": "'한할 한'에 해당하는 한자는?", "opts": ["而", "仕", "頌", "恨"], "a": "④", "e": "교과서 표기: 恨 한 한하다 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 恨", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 40, "v": 1, "tk": {"q": null, "c": "恨", "d": ["根", "限", "很"]}, "cat": "hanja"}, {"no": 83, "set": 1, "type": "주관식", "q": "謝\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "사례할 사", "e": "교과서 표기: 謝 사 사례하다 · 19과 김만덕의 나눔", "answer": "사례할 사", "short": "사례할 사", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 41, "v": 0, "nm": ["사례할 운", "생각 사", "가난할 빈"], "exact": ["사 사례하다", "사 사례할", "사례하다 사", "사례할 사"], "cat": "hanja"}, {"no": 84, "set": 1, "type": "객관식", "q": "'사례할 사'에 해당하는 한자는?", "opts": ["以", "波", "謝", "解"], "a": "③", "e": "교과서 표기: 謝 사 사례하다 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 謝", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 41, "v": 1, "tk": {"q": null, "c": "謝", "d": ["射", "討", "詩"]}, "cat": "hanja"}, {"no": 85, "set": 1, "type": "주관식", "q": "禮\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "예도 례", "e": "교과서 표기: 禮 례 예도 · 19과 김만덕의 나눔", "answer": "예도 례", "short": "예도 례", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 42, "v": 0, "nm": ["예도 차", "풀 례", "한할 한"], "exact": ["례 예도", "예도 례"], "cat": "hanja"}, {"no": 86, "set": 1, "type": "객관식", "q": "'예도 례'에 해당하는 한자는?", "opts": ["採", "依", "禮", "富"], "a": "③", "e": "교과서 표기: 禮 례 예도 · 19과 김만덕의 나눔", "answerIndex": 2, "answer": "③ 禮", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 42, "v": 1, "tk": {"q": null, "c": "禮", "d": ["體", "豊", "福"]}, "cat": "hanja"}, {"no": 87, "set": 1, "type": "주관식", "q": "奉\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "받들 봉", "e": "교과서 표기: 奉 봉 받들다 · 19과 김만덕의 나눔", "answer": "받들 봉", "short": "받들 봉", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 43, "v": 0, "nm": ["받들 여", "써 봉", "빽빽할 밀"], "exact": ["받들 봉", "받들다 봉", "봉 받들", "봉 받들다"], "cat": "hanja"}, {"no": 88, "set": 1, "type": "객관식", "q": "'받들 봉'에 해당하는 한자는?", "opts": ["奉", "等", "詩", "庭"], "a": "①", "e": "교과서 표기: 奉 봉 받들다 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 奉", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 43, "v": 1, "tk": {"q": null, "c": "奉", "d": ["奏", "秦", "春"]}, "cat": "hanja"}, {"no": 89, "set": 1, "type": "주관식", "q": "仕\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "벼슬 사, 섬길 사", "e": "교과서 표기: 仕 사 벼슬, 섬기다 · 19과 김만덕의 나눔", "answer": "벼슬 사, 섬길 사", "short": "벼슬 사, 섬길 사", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 44, "v": 0, "nm": ["벼슬 밀", "사례할 사", "모을 집"], "exact": ["벼슬 사", "벼슬 사, 섬기다 사", "벼슬 사, 섬길 사", "벼슬 섬기다 사", "벼슬 섬길 사", "사 벼슬", "사 벼슬 섬기다", "사 벼슬 섬길", "사 섬기다", "사 섬길", "섬기다 사", "섬길 사"], "cat": "hanja"}, {"no": 90, "set": 1, "type": "객관식", "q": "'벼슬 사, 섬길 사'에 해당하는 한자는?", "opts": ["貧", "仕", "病", "依"], "a": "②", "e": "교과서 표기: 仕 사 벼슬, 섬기다 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 仕", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 44, "v": 1, "tk": {"q": null, "c": "仕", "d": ["任", "士", "仁"]}, "cat": "hanja"}, {"no": 91, "set": 1, "type": "주관식", "q": "次\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "버금 차", "e": "교과서 표기: 次 차 버금 · 19과 김만덕의 나눔", "answer": "버금 차", "short": "버금 차", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 45, "v": 0, "nm": ["버금 정", "받들 차", "가질 취"], "exact": ["버금 차", "차 버금"], "cat": "hanja"}, {"no": 92, "set": 1, "type": "객관식", "q": "'버금 차'에 해당하는 한자는?", "opts": ["解", "次", "詩", "以"], "a": "②", "e": "교과서 표기: 次 차 버금 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 次", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 45, "v": 1, "tk": {"q": null, "c": "次", "d": ["欠", "吹", "冷"]}, "cat": "hanja"}, {"no": 93, "set": 1, "type": "주관식", "q": "例\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "법식 례, 차례 례", "e": "교과서 표기: 例 례 법식, 차례 · 19과 김만덕의 나눔", "answer": "법식 례, 차례 례", "short": "법식 례, 차례 례", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 46, "v": 0, "nm": ["법식 취", "빽빽할 례", "보낼 수"], "exact": ["례 법식", "례 법식 차례", "례 차례", "법식 례", "법식 례, 차례 례", "법식 차례 례", "차례 례"], "cat": "hanja"}, {"no": 94, "set": 1, "type": "객관식", "q": "'법식 례, 차례 례'에 해당하는 한자는?", "opts": ["富", "次", "分", "例"], "a": "④", "e": "교과서 표기: 例 례 법식, 차례 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 例", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 46, "v": 1, "tk": {"q": null, "c": "例", "d": ["列", "烈", "倒"]}, "cat": "hanja"}, {"no": 95, "set": 1, "type": "주관식", "q": "看\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "볼 간", "e": "교과서 표기: 看 간 보다 · 19과 김만덕의 나눔", "answer": "볼 간", "short": "볼 간", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 47, "v": 0, "nm": ["볼 등", "흩어질 간", "보낼 수"], "exact": ["간 보다", "간 볼", "보다 간", "볼 간"], "cat": "hanja"}, {"no": 96, "set": 1, "type": "객관식", "q": "'볼 간'에 해당하는 한자는?", "opts": ["萬", "看", "頌", "密"], "a": "②", "e": "교과서 표기: 看 간 보다 · 19과 김만덕의 나눔", "answerIndex": 1, "answer": "② 看", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 47, "v": 1, "tk": {"q": null, "c": "看", "d": ["着", "省", "手"]}, "cat": "hanja"}, {"no": 97, "set": 1, "type": "주관식", "q": "病\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "병 병", "e": "교과서 표기: 病 병 병 · 19과 김만덕의 나눔", "answer": "병 병", "short": "병 병", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 48, "v": 0, "nm": ["병 혜", "같을 병", "캘 채"], "exact": ["병 병"], "cat": "hanja"}, {"no": 98, "set": 1, "type": "객관식", "q": "'병 병'에 해당하는 한자는?", "opts": ["病", "仕", "依", "庭"], "a": "①", "e": "교과서 표기: 病 병 병 · 19과 김만덕의 나눔", "answerIndex": 0, "answer": "① 病", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 48, "v": 1, "tk": {"q": null, "c": "病", "d": ["丙", "疾", "痛"]}, "cat": "hanja"}, {"no": 99, "set": 1, "type": "주관식", "q": "依\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "의지할 의", "e": "교과서 표기: 依 의 의지하다 · 19과 김만덕의 나눔", "answer": "의지할 의", "short": "의지할 의", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 49, "v": 0, "nm": ["의지할 밀", "무리 의", "나눌 분"], "exact": ["의 의지하다", "의 의지할", "의지하다 의", "의지할 의"], "cat": "hanja"}, {"no": 100, "set": 1, "type": "객관식", "q": "'의지할 의'에 해당하는 한자는?", "opts": ["雲", "病", "解", "依"], "a": "④", "e": "교과서 표기: 依 의 의지하다 · 19과 김만덕의 나눔", "answerIndex": 3, "answer": "④ 依", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 49, "v": 1, "tk": {"q": null, "c": "依", "d": ["衣", "伊", "伏"]}, "cat": "hanja"}, {"no": 101, "set": 2, "type": "주관식", "q": "羊\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "양 양", "e": "교과서 표기: 羊 양 양 · 20과 대한국인 안중근", "answer": "양 양", "short": "양 양", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 50, "v": 0, "nm": ["양 여", "바탕 양", "헤아릴 량"], "exact": ["양 양"], "cat": "hanja"}, {"no": 102, "set": 2, "type": "객관식", "q": "'양 양'에 해당하는 한자는?", "opts": ["起", "素", "羊", "片"], "a": "③", "e": "교과서 표기: 羊 양 양 · 20과 대한국인 안중근", "answerIndex": 2, "answer": "③ 羊", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 50, "v": 1, "tk": {"q": null, "c": "羊", "d": ["美", "半", "洋"]}, "cat": "hanja"}, {"no": 103, "set": 2, "type": "주관식", "q": "理\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "다스릴 리, 이치 리", "e": "교과서 표기: 理 리 다스리다, 이치 · 20과 대한국인 안중근", "answer": "다스릴 리, 이치 리", "short": "다스릴 리, 이치 리", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 51, "v": 0, "nm": ["다스릴 양", "본디 리", "지경 계"], "exact": ["다스리다 리", "다스리다 리, 이치 리", "다스리다 이치 리", "다스릴 리", "다스릴 리, 이치 리", "다스릴 이치 리", "리 다스리다", "리 다스리다 이치", "리 다스릴", "리 다스릴 이치", "리 이치", "이치 리"], "cat": "hanja"}, {"no": 104, "set": 2, "type": "객관식", "q": "'다스릴 리, 이치 리'에 해당하는 한자는?", "opts": ["理", "洋", "羊", "重"], "a": "①", "e": "교과서 표기: 理 리 다스리다, 이치 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 理", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 51, "v": 1, "tk": {"q": null, "c": "理", "d": ["里", "埋", "現"]}, "cat": "hanja"}, {"no": 105, "set": 2, "type": "주관식", "q": "兵\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "군사 병", "e": "교과서 표기: 兵 병 군사 · 20과 대한국인 안중근", "answer": "군사 병", "short": "군사 병", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 52, "v": 0, "nm": ["군사 질", "섭섭할 병", "무거울 중"], "exact": ["군사 병", "병 군사"], "cat": "hanja"}, {"no": 106, "set": 2, "type": "객관식", "q": "'군사 병'에 해당하는 한자는?", "opts": ["呼", "兵", "河", "單"], "a": "②", "e": "교과서 표기: 兵 병 군사 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 兵", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 52, "v": 1, "tk": {"q": null, "c": "兵", "d": ["丘", "共", "其"]}, "cat": "hanja"}, {"no": 107, "set": 2, "type": "주관식", "q": "是\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "옳을 시, 이 시", "e": "교과서 표기: 是 시 옳다, 이 · 20과 대한국인 안중근", "answer": "옳을 시, 이 시", "short": "옳을 시, 이 시", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 53, "v": 0, "nm": ["옳을 병", "정할 시", "어찌 언, 어조사 언"], "exact": ["시 옳다", "시 옳다 이", "시 옳을", "시 옳을 이", "시 이", "옳다 시", "옳다 시, 이 시", "옳다 이 시", "옳을 시", "옳을 시, 이 시", "옳을 이 시", "이 시"], "cat": "hanja"}, {"no": 108, "set": 2, "type": "객관식", "q": "'옳을 시, 이 시'에 해당하는 한자는?", "opts": ["是", "非", "伏", "憾"], "a": "①", "e": "교과서 표기: 是 시 옳다, 이 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 是", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 53, "v": 1, "tk": {"q": null, "c": "是", "d": ["足", "早", "星"]}, "cat": "hanja"}, {"no": 109, "set": 2, "type": "주관식", "q": "重\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "무거울 중", "e": "교과서 표기: 重 중 무겁다 · 20과 대한국인 안중근", "answer": "무거울 중", "short": "무거울 중", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 54, "v": 0, "nm": ["무거울 균", "부를 중", "깨뜨릴 파"], "exact": ["무거울 중", "무겁다 중", "중 무거울", "중 무겁다"], "cat": "hanja"}, {"no": 110, "set": 2, "type": "객관식", "q": "'무거울 중'에 해당하는 한자는?", "opts": ["片", "重", "兵", "起"], "a": "②", "e": "교과서 표기: 重 중 무겁다 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 重", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 54, "v": 1, "tk": {"q": null, "c": "重", "d": ["童", "量", "里"]}, "cat": "hanja"}, {"no": 111, "set": 2, "type": "주관식", "q": "根\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "뿌리 근", "e": "교과서 표기: 根 근 뿌리 · 20과 대한국인 안중근", "answer": "뿌리 근", "short": "뿌리 근", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 55, "v": 0, "nm": ["뿌리 균", "홑 근", "부를 호"], "exact": ["근 뿌리", "뿌리 근"], "cat": "hanja"}, {"no": 112, "set": 2, "type": "객관식", "q": "'뿌리 근'에 해당하는 한자는?", "opts": ["根", "宙", "島", "伏"], "a": "①", "e": "교과서 표기: 根 근 뿌리 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 根", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 55, "v": 1, "tk": {"q": null, "c": "根", "d": ["恨", "銀", "呼"]}, "cat": "hanja"}, {"no": 113, "set": 2, "type": "주관식", "q": "呼\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "부를 호", "e": "교과서 표기: 呼 호 부르다 · 20과 대한국인 안중근", "answer": "부를 호", "short": "부를 호", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 56, "v": 0, "nm": ["부를 방", "뿌리 호", "화목할 화"], "exact": ["부르다 호", "부를 호", "호 부르다", "호 부를"], "cat": "hanja"}, {"no": 114, "set": 2, "type": "객관식", "q": "'부를 호'에 해당하는 한자는?", "opts": ["呼", "素", "兵", "理"], "a": "①", "e": "교과서 표기: 呼 호 부르다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 呼", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 56, "v": 1, "tk": {"q": null, "c": "呼", "d": ["乎", "評", "吁"]}, "cat": "hanja"}, {"no": 115, "set": 2, "type": "주관식", "q": "余\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "나 여", "e": "교과서 표기: 余 여 나 · 20과 대한국인 안중근", "answer": "나 여", "short": "나 여", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 57, "v": 0, "nm": ["나 근", "화목할 여", "홑 단"], "exact": ["나 여", "여 나"], "cat": "hanja"}, {"no": 116, "set": 2, "type": "객관식", "q": "'나 여'에 해당하는 한자는?", "opts": ["量", "唱", "余", "和"], "a": "③", "e": "교과서 표기: 余 여 나 · 20과 대한국인 안중근", "answerIndex": 2, "answer": "③ 余", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 57, "v": 1, "tk": {"q": null, "c": "余", "d": ["餘", "全", "舍"]}, "cat": "hanja"}, {"no": 117, "set": 2, "type": "주관식", "q": "獨\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "홀로 독", "e": "교과서 표기: 獨 독 홀로 · 20과 대한국인 안중근", "answer": "홀로 독", "short": "홀로 독", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 58, "v": 0, "nm": ["홀로 병", "바탕 독", "큰 바다 양"], "exact": ["독 홀로", "홀로 독"], "cat": "hanja"}, {"no": 118, "set": 2, "type": "객관식", "q": "'홀로 독'에 해당하는 한자는?", "opts": ["氷", "根", "獨", "理"], "a": "③", "e": "교과서 표기: 獨 독 홀로 · 20과 대한국인 안중근", "answerIndex": 2, "answer": "③ 獨", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 58, "v": 1, "tk": {"q": null, "c": "獨", "d": ["燭", "濁", "觸"]}, "cat": "hanja"}, {"no": 119, "set": 2, "type": "주관식", "q": "洋\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "큰 바다 양", "e": "교과서 표기: 洋 양 큰 바다 · 20과 대한국인 안중근", "answer": "큰 바다 양", "short": "큰 바다 양", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 59, "v": 0, "nm": ["큰 바다 극", "부를 양", "홑 단"], "exact": ["양 큰 바다", "큰 바다 양"], "cat": "hanja"}, {"no": 120, "set": 2, "type": "객관식", "q": "'큰 바다 양'에 해당하는 한자는?", "opts": ["非", "理", "洋", "是"], "a": "③", "e": "교과서 표기: 洋 양 큰 바다 · 20과 대한국인 안중근", "answerIndex": 2, "answer": "③ 洋", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 59, "v": 1, "tk": {"q": null, "c": "洋", "d": ["羊", "祥", "詳"]}, "cat": "hanja"}, {"no": 121, "set": 2, "type": "주관식", "q": "和\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "화목할 화", "e": "교과서 표기: 和 화 화목하다 · 20과 대한국인 안중근", "answer": "화목할 화", "short": "화목할 화", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 60, "v": 0, "nm": ["화목할 양", "정할 화", "무거울 중"], "exact": ["화 화목하다", "화 화목할", "화목하다 화", "화목할 화"], "cat": "hanja"}, {"no": 122, "set": 2, "type": "객관식", "q": "'화목할 화'에 해당하는 한자는?", "opts": ["和", "重", "根", "宙"], "a": "①", "e": "교과서 표기: 和 화 화목하다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 和", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 60, "v": 1, "tk": {"q": null, "c": "和", "d": ["私", "知", "利"]}, "cat": "hanja"}, {"no": 123, "set": 2, "type": "주관식", "q": "憾\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "섭섭할 감", "e": "교과서 표기: 憾 감 섭섭하다 · 20과 대한국인 안중근", "answer": "섭섭할 감", "short": "섭섭할 감", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 61, "v": 0, "nm": ["섭섭할 파", "일어날 감", "얼음 빙"], "exact": ["감 섭섭하다", "감 섭섭할", "섭섭하다 감", "섭섭할 감"], "cat": "hanja"}, {"no": 124, "set": 2, "type": "객관식", "q": "'섭섭할 감'에 해당하는 한자는?", "opts": ["憾", "單", "量", "定"], "a": "①", "e": "교과서 표기: 憾 감 섭섭하다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 憾", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 61, "v": 1, "tk": {"q": null, "c": "憾", "d": ["感", "減", "撼"]}, "cat": "hanja"}, {"no": 125, "set": 2, "type": "주관식", "q": "焉\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "어찌 언, 어조사 언", "e": "교과서 표기: 焉 언 어찌, 어조사 · 20과 대한국인 안중근", "answer": "어찌 언, 어조사 언", "short": "어찌 언, 어조사 언", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 62, "v": 0, "nm": ["어찌 병", "섬 언", "무거울 중"], "exact": ["어조사 언", "어찌 어조사 언", "어찌 언", "어찌 언, 어조사 언", "언 어조사", "언 어찌", "언 어찌 어조사"], "cat": "hanja"}, {"no": 126, "set": 2, "type": "객관식", "q": "'어찌 언, 어조사 언'에 해당하는 한자는?", "opts": ["均", "洋", "焉", "房"], "a": "③", "e": "교과서 표기: 焉 언 어찌, 어조사 · 20과 대한국인 안중근", "answerIndex": 2, "answer": "③ 焉", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 62, "v": 1, "tk": {"q": null, "c": "焉", "d": ["烏", "馬", "鳥"]}, "cat": "hanja"}, {"no": 127, "set": 2, "type": "주관식", "q": "島\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "섬 도", "e": "교과서 표기: 島 도 섬 · 20과 대한국인 안중근", "answer": "섬 도", "short": "섬 도", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 63, "v": 0, "nm": ["섬 양", "집 도", "옳을 시, 이 시"], "exact": ["도 섬", "섬 도"], "cat": "hanja"}, {"no": 128, "set": 2, "type": "객관식", "q": "'섬 도'에 해당하는 한자는?", "opts": ["量", "島", "呼", "伏"], "a": "②", "e": "교과서 표기: 島 도 섬 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 島", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 63, "v": 1, "tk": {"q": null, "c": "島", "d": ["鳥", "烏", "嶋"]}, "cat": "hanja"}, {"no": 129, "set": 2, "type": "주관식", "q": "起\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "일어날 기", "e": "교과서 표기: 起 기 일어나다 · 20과 대한국인 안중근", "answer": "일어날 기", "short": "일어날 기", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 64, "v": 0, "nm": ["일어날 하", "정할 기", "나 여"], "exact": ["기 일어나다", "기 일어날", "일어나다 기", "일어날 기"], "cat": "hanja"}, {"no": 130, "set": 2, "type": "객관식", "q": "'일어날 기'에 해당하는 한자는?", "opts": ["根", "片", "焉", "起"], "a": "④", "e": "교과서 표기: 起 기 일어나다 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 起", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 64, "v": 1, "tk": {"q": null, "c": "起", "d": ["超", "赴", "記"]}, "cat": "hanja"}, {"no": 131, "set": 2, "type": "주관식", "q": "氷\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "얼음 빙", "e": "교과서 표기: 氷 빙 얼음 · 20과 대한국인 안중근", "answer": "얼음 빙", "short": "얼음 빙", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 65, "v": 0, "nm": ["얼음 정", "무거울 빙", "아닐 비, 그를 비"], "exact": ["빙 얼음", "얼음 빙"], "cat": "hanja"}, {"no": 132, "set": 2, "type": "객관식", "q": "'얼음 빙'에 해당하는 한자는?", "opts": ["氷", "島", "伏", "單"], "a": "①", "e": "교과서 표기: 氷 빙 얼음 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 氷", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 65, "v": 1, "tk": {"q": null, "c": "氷", "d": ["水", "永", "氺"]}, "cat": "hanja"}, {"no": 133, "set": 2, "type": "주관식", "q": "破\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "깨뜨릴 파", "e": "교과서 표기: 破 파 깨뜨리다 · 20과 대한국인 안중근", "answer": "깨뜨릴 파", "short": "깨뜨릴 파", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 66, "v": 0, "nm": ["깨뜨릴 양", "방 파", "다할 극"], "exact": ["깨뜨리다 파", "깨뜨릴 파", "파 깨뜨리다", "파 깨뜨릴"], "cat": "hanja"}, {"no": 134, "set": 2, "type": "객관식", "q": "'깨뜨릴 파'에 해당하는 한자는?", "opts": ["破", "伏", "獨", "余"], "a": "①", "e": "교과서 표기: 破 파 깨뜨리다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 破", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 66, "v": 1, "tk": {"q": null, "c": "破", "d": ["波", "皮", "砂"]}, "cat": "hanja"}, {"no": 135, "set": 2, "type": "주관식", "q": "房\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "방 방", "e": "교과서 표기: 房 방 방 · 20과 대한국인 안중근", "answer": "방 방", "short": "방 방", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 67, "v": 0, "nm": ["방 량", "본디 방", "다스릴 리, 이치 리"], "exact": ["방 방"], "cat": "hanja"}, {"no": 136, "set": 2, "type": "객관식", "q": "'방 방'에 해당하는 한자는?", "opts": ["和", "量", "羊", "房"], "a": "④", "e": "교과서 표기: 房 방 방 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 房", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 67, "v": 1, "tk": {"q": null, "c": "房", "d": ["方", "戶", "放"]}, "cat": "hanja"}, {"no": 137, "set": 2, "type": "주관식", "q": "伏\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "엎드릴 복", "e": "교과서 표기: 伏 복 엎드리다 · 20과 대한국인 안중근", "answer": "엎드릴 복", "short": "엎드릴 복", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 68, "v": 0, "nm": ["엎드릴 양", "집 복", "지경 계"], "exact": ["복 엎드리다", "복 엎드릴", "엎드리다 복", "엎드릴 복"], "cat": "hanja"}, {"no": 138, "set": 2, "type": "객관식", "q": "'엎드릴 복'에 해당하는 한자는?", "opts": ["伏", "唱", "單", "余"], "a": "①", "e": "교과서 표기: 伏 복 엎드리다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 伏", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 68, "v": 1, "tk": {"q": null, "c": "伏", "d": ["犬", "代", "休"]}, "cat": "hanja"}, {"no": 139, "set": 2, "type": "주관식", "q": "河\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "물 하", "e": "교과서 표기: 河 하 물 · 20과 대한국인 안중근", "answer": "물 하", "short": "물 하", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 69, "v": 0, "nm": ["물 균", "본디 하", "나 여"], "exact": ["물 하", "하 물"], "cat": "hanja"}, {"no": 140, "set": 2, "type": "객관식", "q": "'물 하'에 해당하는 한자는?", "opts": ["河", "焉", "羊", "伏"], "a": "①", "e": "교과서 표기: 河 하 물 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 河", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 69, "v": 1, "tk": {"q": null, "c": "河", "d": ["何", "可", "阿"]}, "cat": "hanja"}, {"no": 141, "set": 2, "type": "주관식", "q": "片\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "조각 편", "e": "교과서 표기: 片 편 조각 · 20과 대한국인 안중근", "answer": "조각 편", "short": "조각 편", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 70, "v": 0, "nm": ["조각 소", "홑 편", "무거울 중"], "exact": ["조각 편", "편 조각"], "cat": "hanja"}, {"no": 142, "set": 2, "type": "객관식", "q": "'조각 편'에 해당하는 한자는?", "opts": ["房", "片", "質", "極"], "a": "②", "e": "교과서 표기: 片 편 조각 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 片", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 70, "v": 1, "tk": {"q": null, "c": "片", "d": ["斤", "爿", "版"]}, "cat": "hanja"}, {"no": 143, "set": 2, "type": "주관식", "q": "唱\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "부를 창", "e": "교과서 표기: 唱 창 부르다 · 20과 대한국인 안중근", "answer": "부를 창", "short": "부를 창", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 71, "v": 0, "nm": ["부를 시", "엎드릴 창", "큰 바다 양"], "exact": ["부르다 창", "부를 창", "창 부르다", "창 부를"], "cat": "hanja"}, {"no": 144, "set": 2, "type": "객관식", "q": "'부를 창'에 해당하는 한자는?", "opts": ["唱", "房", "氷", "質"], "a": "①", "e": "교과서 표기: 唱 창 부르다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 唱", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 71, "v": 1, "tk": {"q": null, "c": "唱", "d": ["昌", "喝", "唄"]}, "cat": "hanja"}, {"no": 145, "set": 2, "type": "주관식", "q": "均\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "고를 균", "e": "교과서 표기: 均 균 고르다 · 20과 대한국인 안중근", "answer": "고를 균", "short": "고를 균", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 72, "v": 0, "nm": ["고를 질", "다스릴 균", "본디 소"], "exact": ["고르다 균", "고를 균", "균 고르다", "균 고를"], "cat": "hanja"}, {"no": 146, "set": 2, "type": "객관식", "q": "'고를 균'에 해당하는 한자는?", "opts": ["是", "島", "根", "均"], "a": "④", "e": "교과서 표기: 均 균 고르다 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 均", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 72, "v": 1, "tk": {"q": null, "c": "均", "d": ["坊", "勻", "約"]}, "cat": "hanja"}, {"no": 147, "set": 2, "type": "주관식", "q": "界\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "지경 계", "e": "교과서 표기: 界 계 지경 · 20과 대한국인 안중근", "answer": "지경 계", "short": "지경 계", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 73, "v": 0, "nm": ["지경 복", "헤아릴 계", "옳을 시, 이 시"], "exact": ["계 지경", "지경 계"], "cat": "hanja"}, {"no": 148, "set": 2, "type": "객관식", "q": "'지경 계'에 해당하는 한자는?", "opts": ["獨", "宙", "和", "界"], "a": "④", "e": "교과서 표기: 界 계 지경 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 界", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 73, "v": 1, "tk": {"q": null, "c": "界", "d": ["介", "畏", "思"]}, "cat": "hanja"}, {"no": 149, "set": 2, "type": "주관식", "q": "極\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "다할 극", "e": "교과서 표기: 極 극 다하다 · 20과 대한국인 안중근", "answer": "다할 극", "short": "다할 극", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 74, "v": 0, "nm": ["다할 하", "깨뜨릴 극", "본디 소"], "exact": ["극 다하다", "극 다할", "다하다 극", "다할 극"], "cat": "hanja"}, {"no": 150, "set": 2, "type": "객관식", "q": "'다할 극'에 해당하는 한자는?", "opts": ["河", "宙", "氷", "極"], "a": "④", "e": "교과서 표기: 極 극 다하다 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 極", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 74, "v": 1, "tk": {"q": null, "c": "極", "d": ["亟", "棟", "植"]}, "cat": "hanja"}, {"no": 151, "set": 2, "type": "주관식", "q": "單\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "홑 단", "e": "교과서 표기: 單 단 홑 · 20과 대한국인 안중근", "answer": "홑 단", "short": "홑 단", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 75, "v": 0, "nm": ["홑 화", "무거울 단", "섬 도"], "exact": ["단 홑", "홑 단"], "cat": "hanja"}, {"no": 152, "set": 2, "type": "객관식", "q": "'홑 단'에 해당하는 한자는?", "opts": ["量", "單", "起", "非"], "a": "②", "e": "교과서 표기: 單 단 홑 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 單", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 75, "v": 1, "tk": {"q": null, "c": "單", "d": ["戰", "禪", "彈"]}, "cat": "hanja"}, {"no": 153, "set": 2, "type": "주관식", "q": "素\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "본디 소", "e": "교과서 표기: 素 소 본디 · 20과 대한국인 안중근", "answer": "본디 소", "short": "본디 소", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 76, "v": 0, "nm": ["본디 독", "어찌 소", "얼음 빙"], "exact": ["본디 소", "소 본디"], "cat": "hanja"}, {"no": 154, "set": 2, "type": "객관식", "q": "'본디 소'에 해당하는 한자는?", "opts": ["唱", "素", "憾", "根"], "a": "②", "e": "교과서 표기: 素 소 본디 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 素", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 76, "v": 1, "tk": {"q": null, "c": "素", "d": ["索", "紊", "表"]}, "cat": "hanja"}, {"no": 155, "set": 2, "type": "주관식", "q": "宇\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "집 우", "e": "교과서 표기: 宇 우 집 · 20과 대한국인 안중근", "answer": "집 우", "short": "집 우", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 77, "v": 0, "nm": ["집 계", "깨뜨릴 우", "어찌 언, 어조사 언"], "exact": ["우 집", "집 우"], "cat": "hanja"}, {"no": 156, "set": 2, "type": "객관식", "q": "'집 우'에 해당하는 한자는?", "opts": ["素", "理", "極", "宇"], "a": "④", "e": "교과서 표기: 宇 우 집 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 宇", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 77, "v": 1, "tk": {"q": null, "c": "宇", "d": ["字", "守", "宙"]}, "cat": "hanja"}, {"no": 157, "set": 2, "type": "주관식", "q": "質\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "바탕 질", "e": "교과서 표기: 質 질 바탕 · 20과 대한국인 안중근", "answer": "바탕 질", "short": "바탕 질", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 78, "v": 0, "nm": ["바탕 극", "방 질", "부를 창"], "exact": ["바탕 질", "질 바탕"], "cat": "hanja"}, {"no": 158, "set": 2, "type": "객관식", "q": "'바탕 질'에 해당하는 한자는?", "opts": ["量", "質", "是", "房"], "a": "②", "e": "교과서 표기: 質 질 바탕 · 20과 대한국인 안중근", "answerIndex": 1, "answer": "② 質", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 78, "v": 1, "tk": {"q": null, "c": "質", "d": ["貿", "貨", "賀"]}, "cat": "hanja"}, {"no": 159, "set": 2, "type": "주관식", "q": "非\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "아닐 비, 그를 비", "e": "교과서 표기: 非 비 아니다, 그르다 · 20과 대한국인 안중근", "answer": "아닐 비, 그를 비", "short": "아닐 비, 그를 비", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 79, "v": 0, "nm": ["아닐 근", "방 비", "얼음 빙"], "exact": ["그르다 비", "그를 비", "비 그르다", "비 그를", "비 아니다", "비 아니다 그르다", "비 아닐", "비 아닐 그를", "아니다 그르다 비", "아니다 비", "아니다 비, 그르다 비", "아닐 그를 비", "아닐 비", "아닐 비, 그를 비"], "cat": "hanja"}, {"no": 160, "set": 2, "type": "객관식", "q": "'아닐 비, 그를 비'에 해당하는 한자는?", "opts": ["質", "極", "單", "非"], "a": "④", "e": "교과서 표기: 非 비 아니다, 그르다 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 非", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 79, "v": 1, "tk": {"q": null, "c": "非", "d": ["悲", "北", "韭"]}, "cat": "hanja"}, {"no": 161, "set": 2, "type": "주관식", "q": "定\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "정할 정", "e": "교과서 표기: 定 정 정하다 · 20과 대한국인 안중근", "answer": "정할 정", "short": "정할 정", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 80, "v": 0, "nm": ["정할 독", "군사 정", "집 우"], "exact": ["정 정하다", "정 정할", "정하다 정", "정할 정"], "cat": "hanja"}, {"no": 162, "set": 2, "type": "객관식", "q": "'정할 정'에 해당하는 한자는?", "opts": ["定", "羊", "量", "宙"], "a": "①", "e": "교과서 표기: 定 정 정하다 · 20과 대한국인 안중근", "answerIndex": 0, "answer": "① 定", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 80, "v": 1, "tk": {"q": null, "c": "定", "d": ["足", "宗", "是"]}, "cat": "hanja"}, {"no": 163, "set": 2, "type": "주관식", "q": "宙\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "집 주", "e": "교과서 표기: 宙 주 집 · 20과 대한국인 안중근", "answer": "집 주", "short": "집 주", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 81, "v": 0, "nm": ["집 질", "얼음 주", "부를 호"], "exact": ["주 집", "집 주"], "cat": "hanja"}, {"no": 164, "set": 2, "type": "객관식", "q": "'집 주'에 해당하는 한자는?", "opts": ["洋", "呼", "起", "宙"], "a": "④", "e": "교과서 표기: 宙 주 집 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 宙", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 81, "v": 1, "tk": {"q": null, "c": "宙", "d": ["由", "宇", "羊"]}, "cat": "hanja"}, {"no": 165, "set": 2, "type": "주관식", "q": "量\n이 한자의 뜻(훈)과 음은?", "opts": null, "a": "헤아릴 량", "e": "교과서 표기: 量 량 헤아리다 · 20과 대한국인 안중근", "answer": "헤아릴 량", "short": "헤아릴 량", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 82, "v": 0, "nm": ["헤아릴 독", "일어날 량", "군사 병"], "exact": ["량 헤아리다", "량 헤아릴", "헤아리다 량", "헤아릴 량"], "cat": "hanja"}, {"no": 166, "set": 2, "type": "객관식", "q": "'헤아릴 량'에 해당하는 한자는?", "opts": ["獨", "河", "破", "量"], "a": "④", "e": "교과서 표기: 量 량 헤아리다 · 20과 대한국인 안중근", "answerIndex": 3, "answer": "④ 量", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 82, "v": 1, "tk": {"q": null, "c": "量", "d": ["重", "里", "童"]}, "cat": "hanja"}, {"no": 167, "set": 1, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 19과] '萬德은 取十之一하여'의 올바른 풀이 순서는?\n(①萬 ②德 ③取 ④十 ⑤之 ⑥一)", "opts": ["①② → ④⑤⑥ → ③ (만덕은 십분의 일을 가지고)", "①② → ③ → ④⑤⑥ (만덕은 가지고 십분의 일을)", "④⑤⑥ → ①② → ③", "③ → ④⑤⑥ → ①②"], "a": "①", "e": "교과서 178쪽: 萬(1) 德(2) 取(6) 十(3) 之(4) 一(5) → 1-2-6-3-4-5", "answerIndex": 0, "answer": "① ①② → ④⑤⑥ → ③ (만덕은 십분의 일을 가지고)", "short": "①② → ④⑤⑥ → ③ (만덕은 십분의 일을 가지고)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 83, "v": 1}, {"no": 168, "set": 1, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 19과] '以活親族하고'의 올바른 풀이 순서는?\n(①以 ②活 ③親 ④族)", "opts": ["② → ③④ → ① (친족을 살리고 / 이로써)", "① → ② → ③④", "③④ → ① → ②", "① → ③④ → ②"], "a": "①", "e": "교과서 178쪽: 以(4) 活(1) 親(2) 族(3)", "answerIndex": 0, "answer": "① ② → ③④ → ① (친족을 살리고 / 이로써)", "short": "② → ③④ → ① (친족을 살리고 / 이로써)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 84, "v": 1}, {"no": 169, "set": 1, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 19과] '其餘는 盡輸之官이라'의 올바른 풀이 순서는?\n(①其 ②餘 ③盡 ④輸 ⑤之 ⑥官)", "opts": ["①② → ③ → ⑤⑥ → ④ (그 나머지는 전부 관아에 실어 보냈다)", "①② → ④ → ③ → ⑤⑥", "③ → ①② → ④ → ⑤⑥", "⑤⑥ → ④ → ①② → ③"], "a": "①", "e": "교과서 178쪽: 其(1) 餘(2) 盡(3) 輸(6) 之(4) 官(5)", "answerIndex": 0, "answer": "① ①② → ③ → ⑤⑥ → ④ (그 나머지는 전부 관아에 실어 보냈다)", "short": "①② → ③ → ⑤⑥ → ④ (그 나머지는 전부 관아에 실어 보냈다)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 85, "v": 1}, {"no": 170, "set": 1, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 19과] '浮黃者가 聞之하고'의 풀이 순서는?\n(①浮 ②黃 ③者 ④聞 ⑤之)", "opts": ["②①③ → ⑤ → ④ (누렇게 뜬 자가 그것을 듣고)", "①②③ → ④ → ⑤", "⑤ → ④ → ①②③", "④ → ⑤ → ②①③"], "a": "①", "e": "교과서 179쪽 필기: 浮(2) 黃(1) 者(3) 聞(5) 之(4)", "answerIndex": 0, "answer": "① ②①③ → ⑤ → ④ (누렇게 뜬 자가 그것을 듣고)", "short": "②①③ → ⑤ → ④ (누렇게 뜬 자가 그것을 듣고)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 86, "v": 1}, {"no": 171, "set": 1, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 19과] '集官庭如雲이라'의 올바른 풀이 순서는?\n(①集 ②官 ③庭 ④如 ⑤雲)", "opts": ["②③ → ⑤④ → ① (관아 뜰에 구름처럼 모여들었다)", "① → ②③ → ④⑤", "⑤④ → ① → ②③", "②③ → ① → ④⑤"], "a": "①", "e": "교과서 179쪽: 集(5) 官(1) 庭(2) 如(4) 雲(3)", "answerIndex": 0, "answer": "① ②③ → ⑤④ → ① (관아 뜰에 구름처럼 모여들었다)", "short": "②③ → ⑤④ → ① (관아 뜰에 구름처럼 모여들었다)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 87, "v": 1}, {"no": 172, "set": 1, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 19과] '男若女가 出而頌萬德之恩하다'에서 '頌萬德之恩'의 풀이 순서는?\n(①頌 ②萬 ③德 ④之 ⑤恩)", "opts": ["②③④⑤ → ① (만덕의 은혜를 칭송하였다)", "① → ②③④⑤", "④⑤ → ②③ → ①", "②③ → ① → ④⑤"], "a": "①", "e": "교과서 179쪽: 萬德之恩(목적어) 먼저 후 頌(서술어)", "answerIndex": 0, "answer": "① ②③④⑤ → ① (만덕의 은혜를 칭송하였다)", "short": "②③④⑤ → ① (만덕의 은혜를 칭송하였다)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 88, "v": 1}, {"no": 173, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과] '於是에 重根이 大呼大韓萬歲하다'에서 '於是'의 풀이 순서는?", "opts": ["是(이,1) → 於(에,2) ('이에')", "於(1) → 是(2)", "뒤에서부터 한 글자씩", "重根을 먼저 풀이한다"], "a": "①", "e": "교과서 186쪽: 於(2) 是(1)", "answerIndex": 0, "answer": "① 是(이,1) → 於(에,2) ('이에')", "short": "是(이,1) → 於(에,2) ('이에')", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 89, "v": 1}, {"no": 174, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과] '大呼大韓萬歲하다'의 올바른 풀이 순서는?\n(①大 ②呼 ③大 ④韓 ⑤萬 ⑥歲)", "opts": ["① → ③④⑤⑥ → ② (크게 대한 만세를 외쳤다)", "①② → ③④⑤⑥", "③④⑤⑥ → ① → ②", "② → ① → ③④⑤⑥"], "a": "①", "e": "교과서 186쪽: 大(3) 呼(8) 大(4) 韓(5) 萬(6) 歲(7)", "answerIndex": 0, "answer": "① ① → ③④⑤⑥ → ② (크게 대한 만세를 외쳤다)", "short": "① → ③④⑤⑥ → ② (크게 대한 만세를 외쳤다)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 90, "v": 1}, {"no": 175, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과] '余爲大韓獨立而死하고'의 올바른 풀이 순서는?\n(①余 ②爲 ③大 ④韓 ⑤獨 ⑥立 ⑦而 ⑧死)", "opts": ["① → ③④⑤⑥ → ② → ⑦⑧ (나는 대한 독립을 위해서 죽고)", "①② → ③④⑤⑥ → ⑦⑧", "③④⑤⑥ → ① → ② → ⑦⑧", "⑦⑧ → ② → ① → ③④⑤⑥"], "a": "①", "e": "교과서 187쪽: 余(1) 爲(6) 大(2) 韓(3) 獨(4) 立(5) 而(7) 死(8)", "answerIndex": 0, "answer": "① ① → ③④⑤⑥ → ② → ⑦⑧ (나는 대한 독립을 위해서 죽고)", "short": "① → ③④⑤⑥ → ② → ⑦⑧ (나는 대한 독립을 위해서 죽고)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 91, "v": 1}, {"no": 176, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과] '爲東洋平和而死하니'의 올바른 풀이 순서는?\n(①爲 ②東 ③洋 ④平 ⑤和 ⑥而 ⑦死)", "opts": ["②③④⑤ → ① → ⑥⑦ (동양 평화를 위해서 죽으니)", "① → ②③④⑤ → ⑥⑦", "⑥⑦ → ① → ②③④⑤", "②③④⑤ → ⑥⑦ → ①"], "a": "①", "e": "교과서 187쪽: 爲(5) 東(1) 洋(2) 平(3) 和(4) 而(6) 死(7)", "answerIndex": 0, "answer": "① ②③④⑤ → ① → ⑥⑦ (동양 평화를 위해서 죽으니)", "short": "②③④⑤ → ① → ⑥⑦ (동양 평화를 위해서 죽으니)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 92, "v": 1}, {"no": 177, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과] '死何憾焉이리오'의 풀이 순서는?", "opts": ["死(1) → 何(2) → 憾(3) → 焉(4) (글자 순서대로)", "死(1) → 焉(2) → 何(3) → 憾(4)", "何(1) → 憾(2) → 死(3) → 焉(4)", "焉(1) → 憾(2) → 何(3) → 死(4)"], "a": "①", "e": "교과서 187쪽: 死(1) 何(2) 憾(3) 焉(4)", "answerIndex": 0, "answer": "① 死(1) → 何(2) → 憾(3) → 焉(4) (글자 순서대로)", "short": "死(1) → 何(2) → 憾(3) → 焉(4) (글자 순서대로)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 93, "v": 1}, {"no": 178, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과 유묵] '一日不讀書 口中生荊棘'에서 '口中生荊棘'의 풀이 번호 순서는?", "opts": ["1 - 2 - 5 - 4 - 3 (입 안에 가시가 생긴다)", "1 - 2 - 3 - 4 - 5", "2 - 1 - 4 - 3 - 5", "5 - 4 - 3 - 2 - 1"], "a": "①", "e": "교과서 188쪽 필기: 12543", "answerIndex": 0, "answer": "① 1 - 2 - 5 - 4 - 3 (입 안에 가시가 생긴다)", "short": "1 - 2 - 5 - 4 - 3 (입 안에 가시가 생긴다)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 94, "v": 1}, {"no": 179, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과 유묵] '志士仁人 殺身成仁'과 '爲國獻身 軍人本分'의 풀이 순서가 바르게 짝지어진 것은?", "opts": ["殺身成仁: 2-1-4-3 / 爲國獻身: 2-1-4-3", "殺身成仁: 1-2-3-4 / 爲國獻身: 1-2-3-4", "殺身成仁: 1-2-4-3 / 爲國獻身: 2-1-3-4", "殺身成仁: 4-3-2-1 / 爲國獻身: 4-3-2-1"], "a": "①", "e": "교과서 188쪽 필기: 殺(2)身(1)成(4)仁(3) / 爲(2)國(1)獻(4)身(3)", "answerIndex": 0, "answer": "① 殺身成仁: 2-1-4-3 / 爲國獻身: 2-1-4-3", "short": "殺身成仁: 2-1-4-3 / 爲國獻身: 2-1-4-3", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 95, "v": 1}, {"no": 180, "set": 2, "type": "객관식", "cat": "order", "q": "[풀이 순서 · 20과 비석] 안중근 의사 유묵 '國家安危 勞心焦思'에서 '勞心焦思'의 풀이 순서는?", "opts": ["2 - 1 - 4 - 3 (마음을 수고롭게 하고 생각을 태운다)", "1 - 2 - 3 - 4", "1 - 2 - 4 - 3", "4 - 3 - 2 - 1"], "a": "①", "e": "교과서 188쪽 필기: 勞(2) 心(1) 焦(4) 思(3) → 2143", "answerIndex": 0, "answer": "① 2 - 1 - 4 - 3 (마음을 수고롭게 하고 생각을 태운다)", "short": "2 - 1 - 4 - 3 (마음을 수고롭게 하고 생각을 태운다)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 96, "v": 1}, {"no": 181, "set": 0, "type": "객관식", "cat": "text", "q": "[본문 · 18과] '今何故( ㉠ )前言乎?' (지금 무슨 까닭으로 전에 하신 말씀을 바꾸십니까?)에서 ㉠에 들어갈 한자는?", "opts": ["易 (바꿀 역)", "言 (말씀 언)", "食 (먹을 식)", "保 (지킬 보)"], "a": "①", "e": "교과서 175쪽 확인하기: 今何故易前言乎", "answerIndex": 0, "answer": "① 易 (바꿀 역)", "short": "易 (바꿀 역)", "ref": "18과 어휘력", "bo": 0, "ch": 97, "v": 1}, {"no": 182, "set": 0, "type": "객관식", "cat": "text", "q": "[본문 · 18과] '匹夫猶不欲食言, 況至尊乎?'에서 '食言'의 뜻과 '匹夫'와 상대되는 단어는?", "opts": ["식언(약속을 어김) / 至尊(지존)", "거짓말 / 忠言", "유언 / 遺言", "음식 / 君子"], "a": "①", "e": "교과서 175쪽 확인하기", "answerIndex": 0, "answer": "① 식언(약속을 어김) / 至尊(지존)", "short": "식언(약속을 어김) / 至尊(지존)", "ref": "18과 어휘력", "bo": 0, "ch": 98, "v": 1}, {"no": 183, "set": 1, "type": "주관식", "cat": "text", "q": "[본문 · 19과] '萬德은 取十之一하여 以活親族하고'에서 '十之一'의 뜻은?", "opts": null, "a": "십분의 일", "e": "교과서 180쪽", "answer": "십분의 일", "short": "십분의 일", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 99, "v": 0, "nm": ["열 명 중 한 명", "열한 번째", "백분의 일"], "exact": ["십분의 일", "10분의 1", "십분의일"]}, {"no": 184, "set": 1, "type": "객관식", "cat": "text", "q": "[본문 · 19과] '其餘는 盡輸之官이라'에서 '之'가 가리키는 것은?", "opts": ["그것 (만덕이 사들인 쌀 / 친족을 살리고 남은 나머지 쌀)", "만덕의 집", "관아 앞뜰", "제주도 백성"], "a": "①", "e": "교과서 180, 183쪽", "answerIndex": 0, "answer": "① 그것 (만덕이 사들인 쌀 / 친족을 살리고 남은 나머지 쌀)", "short": "그것 (만덕이 사들인 쌀 / 친족을 살리고 남은 나머지 쌀)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 100, "v": 1}, {"no": 185, "set": 1, "type": "주관식", "cat": "text", "q": "[본문 · 19과] '浮黃者가 聞之하고'에서 '浮黃(부황)'의 뜻은?", "opts": null, "a": "오래 굶어 살가죽이 들떠서 붓고 누렇게 되는 병", "e": "교과서 180쪽", "answer": "오래 굶어 살가죽이 들떠서 붓고 누렇게 되는 병", "short": "오래 굶어 살가죽이 들떠서 붓고 누렇게 되는 병", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 101, "v": 0, "nm": ["전염병", "감기", "배고파 울부짖음"], "exact": ["오래 굶어 살가죽이 들떠서 붓고 누렇게 되는 병", "굶주려 누렇게 뜸", "부황"]}, {"no": 186, "set": 1, "type": "객관식", "cat": "text", "q": "[본문 · 19과] '集官庭如雲이라'의 바른 풀이(해석)는?", "opts": ["관아 앞뜰에 구름처럼 모여들었다.", "관아에 먹구름이 끼었다.", "구름이 관아 뜰을 지나갔다.", "백성들이 집으로 흩어졌다."], "a": "①", "e": "교과서 180쪽", "answerIndex": 0, "answer": "① 관아 앞뜰에 구름처럼 모여들었다.", "short": "관아 앞뜰에 구름처럼 모여들었다.", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 102, "v": 1}, {"no": 187, "set": 1, "type": "주관식", "cat": "text", "q": "[본문 · 19과] '男若女가 出而頌萬德之恩하다'에서 '若'의 뜻은?", "opts": null, "a": "~와/과", "e": "교과서 180쪽: 男若女 = 남자와 여자", "answer": "~와/과", "short": "~와/과", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 103, "v": 0, "nm": ["만약", "같다", "너"], "exact": ["~와/과", "와", "과", "및"]}, {"no": 188, "set": 1, "type": "객관식", "cat": "text", "q": "[본문 · 19과] 구례 운조루 쌀독 마개에 적힌 '他人能解(타인능해)'의 뜻은?", "opts": ["다른 사람들도 마개를 열 수 있다.", "다른 사람은 절대 열지 마라.", "스스로의 힘으로 해결하라.", "쌀독에 쌀을 채워 넣어라."], "a": "①", "e": "교과서 180쪽", "answerIndex": 0, "answer": "① 다른 사람들도 마개를 열 수 있다.", "short": "다른 사람들도 마개를 열 수 있다.", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 104, "v": 1}, {"no": 189, "set": 1, "type": "객관식", "cat": "text", "q": "[본문 · 19과] 경주 최 부잣집의 가훈 '六訓(육훈)'의 내용으로 옳지 않은 것은?", "opts": ["만석 이상의 재물은 모두 땅을 늘리는 데 써라.", "과거를 보되 진사 이상 벼슬을 하지 마라.", "흉년에는 땅을 늘리지 마라.", "주변 100리 안에 굶는 사람이 없게 하라."], "a": "①", "e": "교과서 181쪽: 만석 이상의 재물은 사회에 환원하라", "answerIndex": 0, "answer": "① 만석 이상의 재물은 모두 땅을 늘리는 데 써라.", "short": "만석 이상의 재물은 모두 땅을 늘리는 데 써라.", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 105, "v": 1}, {"no": 190, "set": 2, "type": "객관식", "cat": "text", "q": "[본문 · 20과] '於是에 重根이 大呼大韓萬歲하다'의 바른 독음과 풀이는?", "opts": ["어시에 중근이 대호대한만세하다 / 이에 중근이 크게 대한 만세를 외쳤다.", "어시에 중근이 / 이 날 중근이 집에 돌아갔다.", "대호대한만세 / 대한의 큰 호랑이가 만세를 불렀다.", "이에 중근이 침묵하였다."], "a": "①", "e": "교과서 186, 188쪽", "answerIndex": 0, "answer": "① 어시에 중근이 대호대한만세하다 / 이에 중근이 크게 대한 만세를 외쳤다.", "short": "어시에 중근이 대호대한만세하다 / 이에 중근이 크게 대한 만세를 외쳤다.", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 106, "v": 1}, {"no": 191, "set": 2, "type": "주관식", "cat": "text", "q": "[본문 · 20과] '余爲大韓獨立而死하고'에서 '余'와 '爲'의 풀이는? (예: 나, 위하여)", "opts": null, "a": "나, 위하여", "e": "교과서 188쪽", "answer": "나, 위하여", "short": "나, 위하여", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 107, "v": 0, "nm": ["너, 하다", "우리, 되다"], "exact": ["나, 위하여", "나, ~을 위하여", "여, 위"]}, {"no": 192, "set": 2, "type": "객관식", "cat": "text", "q": "[본문 · 20과] '爲東洋平和而死하니 死何憾焉이리오'의 바른 풀이는?", "opts": ["동양 평화를 위해서 죽으니 죽은들 어찌 유감스럽겠는가?", "동양 평화를 위해서 살다가 병들어 죽었으니 원통하다.", "동양의 평화가 깨졌으니 어찌 기쁘겠는가?", "죽으면 동양의 평화가 오지 않을 것이다."], "a": "①", "e": "교과서 188쪽", "answerIndex": 0, "answer": "① 동양 평화를 위해서 죽으니 죽은들 어찌 유감스럽겠는가?", "short": "동양 평화를 위해서 죽으니 죽은들 어찌 유감스럽겠는가?", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 108, "v": 1}, {"no": 193, "set": 2, "type": "객관식", "cat": "text", "q": "[본문 · 20과] 안중근 의사의 유묵 '一日不讀書 口中生荊棘'의 뜻은?", "opts": ["하루라도 책을 읽지 않으면 입안에 가시가 생긴다.", "하루에 한 권씩 책을 읽으면 마음이 편하다.", "입을 조심하면 가시에 찔리지 않는다.", "책을 읽지 않아도 말은 잘할 수 있다."], "a": "①", "e": "교과서 188쪽 창의 활동", "answerIndex": 0, "answer": "① 하루라도 책을 읽지 않으면 입안에 가시가 생긴다.", "short": "하루라도 책을 읽지 않으면 입안에 가시가 생긴다.", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 109, "v": 1}, {"no": 194, "set": 2, "type": "객관식", "cat": "text", "q": "[본문 · 20과] '志士仁人 殺身成仁'과 '爲國獻身 軍人本分'의 뜻 연결로 옳은 것은?", "opts": ["살신성인: 몸을 희생해 인을 이룸 / 위국헌신: 나라를 위해 헌신함이 군인의 본분", "살신성인: 몸을 지켜 부자가 된다", "위국헌신: 나라를 떠나 몸을 숨긴다", "둘 다 전쟁을 피하라는 뜻이다"], "a": "①", "e": "교과서 188쪽 창의 활동", "answerIndex": 0, "answer": "① 살신성인: 몸을 희생해 인을 이룸 / 위국헌신: 나라를 위해 헌신함이 군인의 본분", "short": "살신성인: 몸을 희생해 인을 이룸 / 위국헌신: 나라를 위해 헌신함이 군인의 본분", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 110, "v": 1}, {"no": 195, "set": 2, "type": "객관식", "cat": "text", "q": "[본문 · 20과] 안중근 의사의 유묵 '耐忍(인내)', '誠實(성실)', '國家安危 勞心焦思'에서 '國家安危 勞心焦思'의 뜻은?", "opts": ["나라의 안위를 걱정하며 애태움(마음을 수고롭게 하고 생각을 태움)", "국가의 평화를 즐기며 편안히 쉼", "집안의 안정을 위해 재산을 모음", "외국과 화친하여 부를 누림"], "a": "①", "e": "교과서 188쪽", "answerIndex": 0, "answer": "① 나라의 안위를 걱정하며 애태움(마음을 수고롭게 하고 생각을 태움)", "short": "나라의 안위를 걱정하며 애태움(마음을 수고롭게 하고 생각을 태움)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 111, "v": 1}, {"no": 196, "set": 0, "type": "주관식", "cat": "word", "q": "[단어 · 18과] '溫暖'과 '保溫'의 음은? (예: 온난, 보온)", "opts": null, "a": "온난, 보온", "e": "교과서 174쪽", "answer": "온난, 보온", "short": "온난, 보온", "ref": "18과 어휘력", "bo": 0, "ch": 112, "v": 0, "nm": ["온도, 온천", "고금, 주객"], "exact": ["온난, 보온", "온난 보온"]}, {"no": 197, "set": 0, "type": "객관식", "cat": "word", "q": "[단어 · 18과] 뜻이 서로 상대(반대)되는 한자로 이루어진 단어끼리 바르게 짝지어진 것은?", "opts": ["主客 (주인-손님), 古今 (예-지금)", "溫暖 (온-난), 溫度 (온-도)", "結婚 (결-혼), 新郎 (신-랑)", "祝賀 (축-하), 便紙 (편-지)"], "a": "①", "e": "교과서 174쪽 ②", "answerIndex": 0, "answer": "① 主客 (주인-손님), 古今 (예-지금)", "short": "主客 (주인-손님), 古今 (예-지금)", "ref": "18과 어휘력", "bo": 0, "ch": 113, "v": 1}, {"no": 198, "set": 0, "type": "객관식", "cat": "word", "q": "[단어 · 18과] '言(말씀 언)' 어휘(忠言, 遺言, 失言) 중 '그는 죽기 전 마지막 (    )을 남겼다'에 알맞은 것은?", "opts": ["遺言 (유언)", "忠言 (충언)", "失言 (실언)", "言約 (언약)"], "a": "①", "e": "교과서 174쪽 ③", "answerIndex": 0, "answer": "① 遺言 (유언)", "short": "遺言 (유언)", "ref": "18과 어휘력", "bo": 0, "ch": 114, "v": 1}, {"no": 199, "set": 0, "type": "객관식", "cat": "word", "q": "[단어 · 18과] 생활 속 어휘 '結婚, 新郎, 言約, 祝賀, 便紙' 중 독음이 잘못 연결된 것은?", "opts": ["便紙 - 편지 (O) / 言約 - 언어 (X)", "結婚 - 결혼", "新郎 - 신랑", "祝賀 - 축하"], "a": "①", "e": "교과서 175쪽 ④: 言約은 '언약'", "answerIndex": 0, "answer": "① 便紙 - 편지 (O) / 言約 - 언어 (X)", "short": "便紙 - 편지 (O) / 言約 - 언어 (X)", "ref": "18과 어휘력", "bo": 0, "ch": 115, "v": 1}, {"no": 200, "set": 1, "type": "객관식", "cat": "word", "q": "[단어 · 19과] '分解'와 '等分'의 풀이 연결로 옳은 것은?", "opts": ["分解: 낱낱으로 풀어 나눔 / 等分: 분량을 똑같이 나눔", "分解: 똑같이 나눔 / 等分: 낱낱으로 풂", "分解: 하나로 합침 / 等分: 다르게 나눔", "둘 다 똑같은 뜻이다"], "a": "①", "e": "교과서 176쪽", "answerIndex": 0, "answer": "① 分解: 낱낱으로 풀어 나눔 / 等分: 분량을 똑같이 나눔", "short": "分解: 낱낱으로 풀어 나눔 / 等分: 분량을 똑같이 나눔", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 116, "v": 1}, {"no": 201, "set": 1, "type": "객관식", "cat": "word", "q": "[단어 · 19과] '集(모을 집)' 활용 어휘 '集散, 密集, 詩集, 採集' 중 뜻풀이가 틀린 것은?", "opts": ["集散 - 빽빽하게 모여 있음", "集散 - 모였다 흩어짐", "詩集 - 여러 시를 모아서 엮은 책", "採集 - 캐거나 거두어 모아 모음"], "a": "①", "e": "교과서 182쪽 ①", "answerIndex": 0, "answer": "① 集散 - 빽빽하게 모여 있음", "short": "集散 - 빽빽하게 모여 있음", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 117, "v": 1}, {"no": 202, "set": 1, "type": "객관식", "cat": "word", "q": "[단어 · 19과] 뜻이 서로 비슷한 한자(유의)와 상대되는 한자(대립) 단어의 연결이 바른 것은?", "opts": ["恩惠 (유의: 은혜-은혜) / 貧富 (대립: 가난-부유)", "恩惠 (대립) / 貧富 (유의)", "貧富 (유의: 빈곤-빈천)", "恩惠 (대립: 은인-은사)"], "a": "①", "e": "교과서 182쪽 ②", "answerIndex": 0, "answer": "① 恩惠 (유의: 은혜-은혜) / 貧富 (대립: 가난-부유)", "short": "恩惠 (유의: 은혜-은혜) / 貧富 (대립: 가난-부유)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 118, "v": 1}, {"no": 203, "set": 1, "type": "객관식", "cat": "word", "q": "[단어 · 19과] '餘(남을 여)' 활용 어휘 중 '사건의 (    )가 크다'에 들어갈 말은?", "opts": ["餘波 (여파) - 어떤 일이 끝난 뒤에 남아 미치는 영향", "餘念 (여념)", "餘恨 (여한)", "謝禮 (사례)"], "a": "①", "e": "교과서 182쪽 ③", "answerIndex": 0, "answer": "① 餘波 (여파) - 어떤 일이 끝난 뒤에 남아 미치는 영향", "short": "餘波 (여파) - 어떤 일이 끝난 뒤에 남아 미치는 영향", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 119, "v": 1}, {"no": 204, "set": 1, "type": "객관식", "cat": "word", "q": "[단어 · 19과] 생활 속 한자 어휘 '謝禮, 次例, 奉仕, 看病, 依支' 중 '아픈 사람을 돌봄'을 뜻하는 한자어는?", "opts": ["看病 (간병)", "奉仕 (봉사)", "依支 (의지)", "謝禮 (사례)"], "a": "①", "e": "교과서 183쪽 ④", "answerIndex": 0, "answer": "① 看病 (간병)", "short": "看病 (간병)", "ref": "19과 김만덕의 나눔", "bo": 1, "ch": 120, "v": 1}, {"no": 205, "set": 2, "type": "객관식", "cat": "word", "q": "[단어 · 20과] '義(옳을 의)' 활용 단어의 빈칸 연결은?\n(1) (  )을 일으켜 외세에 맞서 싸우자! / (2) 친구와의 (  )를 지켜야 해.", "opts": ["(1) 義兵(의병) / (2) 義理(의리)", "(1) 義理 / (2) 義兵", "(1) 義士 / (2) 義捐", "(1) 正義 / (2) 義擧"], "a": "①", "e": "교과서 184쪽 ②", "answerIndex": 0, "answer": "① (1) 義兵(의병) / (2) 義理(의리)", "short": "(1) 義兵(의병) / (2) 義理(의리)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 121, "v": 1}, {"no": 206, "set": 2, "type": "객관식", "cat": "word", "q": "[단어 · 20과] '獨(홀로 독)' 활용 어휘 '獨島, 獨房, 獨唱, 單獨' 중 '혼자서 노래를 부름'을 뜻하는 말은?", "opts": ["獨唱 (독창)", "獨房 (독방)", "單獨 (단독)", "獨島 (독도)"], "a": "①", "e": "교과서 190쪽 ①", "answerIndex": 0, "answer": "① 獨唱 (독창)", "short": "獨唱 (독창)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 122, "v": 1}, {"no": 207, "set": 2, "type": "객관식", "cat": "word", "q": "[단어 · 20과] 상대되는 한자 단어 '是非(시비)'와 '起伏(기복)'의 풀이로 바른 것은?", "opts": ["是非: 옳고 그름 / 起伏: 일어나고 엎드림(오르내림)", "是非: 나고 듦 / 起伏: 크고 작음", "是非: 옳고 옳음 / 起伏: 서고 앉음", "是非: 있고 없음 / 起伏: 가고 옴"], "a": "①", "e": "교과서 190쪽 ②", "answerIndex": 0, "answer": "① 是非: 옳고 그름 / 起伏: 일어나고 엎드림(오르내림)", "short": "是非: 옳고 그름 / 起伏: 일어나고 엎드림(오르내림)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 123, "v": 1}, {"no": 208, "set": 2, "type": "객관식", "cat": "word", "q": "[단어 · 20과] '平(평평하다)' 활용 어휘 '平均, 平素, 平定' 중 '뛰어난 실력으로 세계 대회를 (    )했다'에 들어갈 말은?", "opts": ["平定 (평정)", "平均 (평균)", "平素 (평소)", "平和 (평화)"], "a": "①", "e": "교과서 190쪽 ③", "answerIndex": 0, "answer": "① 平定 (평정)", "short": "平定 (평정)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 124, "v": 1}, {"no": 209, "set": 2, "type": "객관식", "cat": "word", "q": "[단어 · 20과] 생활 속 한자 어휘 '氷河, 世界, 南極, 宇宙, 破片, 質量' 중 '깨어져서 떨어진 조각'을 뜻하는 단어는?", "opts": ["破片 (파편)", "氷河 (빙하)", "質量 (질량)", "宇宙 (우주)"], "a": "①", "e": "교과서 191쪽 ④", "answerIndex": 0, "answer": "① 破片 (파편)", "short": "破片 (파편)", "ref": "20과 대한국인 안중근", "bo": 2, "ch": 125, "v": 1}], "sets": ["18과 어휘력", "19과 김만덕의 나눔", "20과 대한국인 안중근"]};
+const ITEMS=DATA.items, SETS=DATA.sets;
+const N=ITEMS.length, H=Math.ceil(N/2);
+const ORDER=ITEMS.slice().sort((a,b)=>a.bo-b.bo||a.ch-b.ch||a.v-b.v||a.no-b.no);
+const KEY='hanjaLearnPlus_v2';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const qh=s=>esc(s).replace(/([㐀-鿿豈-﫿]+)/g,'<span class="hz">$1</span>');
+const qq=s=>{const h=qh(s);return /^'/.test(s)?h.replace(/class="hz"/g,'class="hz sm"'):h};
+const CIRC=['①','②','③','④'];
+const RNAME={all:`전체 ${N}문항`,h1:`앞 절반 ${H}문항`,h2:`뒤 절반 ${N-H}문항`};
+SETS.forEach((s,i)=>RNAME['s'+i]=s);
+$('prange').innerHTML=Object.keys(RNAME).map(k=>`<option value="${k}">${esc(RNAME[k])}</option>`).join('');
+$('scope').innerHTML=`<option value="all">전체 ${N}문항</option>`+SETS.map((s,i)=>`<option value="${i}">${esc(s)} (${ITEMS.filter(x=>x.set===i).length}문항)</option>`).join('');
+$('thr').innerHTML=[1,.95,.9,.8].map(r=>Math.round(N*r)).map(v=>`<option value="${v}">${v}개</option>`).join('');
+let mem=null;
+function fresh(){return{lv:{},due:{},turn:0,thr:N,mode:'learn',scope:'all',cat:'all',grad:false,phase:1,prange:'all',qform:'mix',mcMode:'orig',mcModeL:'orig',ab:null,kh:{},khShort:'mc',khShow:'screen',rv:{},cycle:0,prac:{},best:0,bestInfo:null,runs:[]}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(fresh(),JSON.parse(r))}catch(e){}return mem||fresh()}
+let S=load();
+const bootStamp=S.savedAt||0;
+let cloudRef=null,cloudBusy=false,cloudDirty=false;
+function save(){S.savedAt=Date.now();mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudDirty=true;pushCloud()}
+async function pushCloud(){
+  if(!cloudRef||cloudBusy||!cloudDirty)return;
+  cloudBusy=true;cloudDirty=false;
+  try{await cloudRef.set({json:JSON.stringify(S),savedAt:S.savedAt});setSync('계정에 저장됨')}
+  catch(e){setSync('계정 저장 실패 · 이 브라우저에만 저장 중');cloudDirty=true}
+  cloudBusy=false;if(cloudDirty)setTimeout(pushCloud,1500);
+}
+function setSync(t){const el=$('sync');if(el)el.textContent=t}
+function mergeState(local,remote,localStamp){
+  const remoteNewer=(remote.savedAt||0)>=localStamp;
+  const base=remoteNewer?remote:local, other=remoteNewer?local:remote;
+  const out=Object.assign(fresh(),JSON.parse(JSON.stringify(base)));
+  out.prac=out.prac||{};
+  for(const [k,v] of Object.entries(other.prac||{})){const b=out.prac[k];if(!b){out.prac[k]=v;continue}
+    const bt=b.t||0,vt=v.t||0;if(vt>bt||(vt===bt&&(v.a||0)>(b.a||0)))out.prac[k]=v}
+  out.ab=out.ab||{};out.kh=out.kh||{};
+  for(const grp of ['kh','ab'])for(const [k,v] of Object.entries(other[grp]||{})){const b=out[grp][k];if(!b){out[grp][k]=v;continue}
+    if((v.best||0)>(b.best||0)){b.best=v.best;b.info=v.info}if((v.runs||[]).length>(b.runs||[]).length)b.runs=v.runs}
+  return out;
+}
+function syncSelects(){$('khShort').value=S.khShort||'mc';$('khShow').value=S.khShow||'screen';$('scope').value=S.scope;$('thr').value=String(S.thr);$('prange').value=S.prange||'all';$('qform').value=S.qform||'mix';$('mcMode').value=S.mcMode||'orig';$('mcModeL').value=S.mcModeL||'orig'}
+async function initCloud(){
+  setSync('계정 기록 불러오는 중…');
+  try{
+    const db=await claude.use('db'), user=await claude.use('user');
+    if(!db||!user){setSync('계정 저장 불가 · 이 브라우저에만 저장 중');return}
+    const id=await user.id();
+    const col=db.collection('data/users/'+id);
+    const ref=col.doc('progress');
+    const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
+    const d=snap&&(typeof snap.data==='function'?snap.data():snap);
+    let remote=null;try{if(d&&d.json)remote=JSON.parse(d.json)}catch(e){}
+    if(remote){
+      try{await col.doc('backup').set({json:d.json,savedAt:remote.savedAt||0,at:Date.now()})}catch(e){}
+      S=mergeState(S,remote,bootStamp);mem=S;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      syncSelects();setMode(S.mode==='attack'?'prac':S.mode);
+    }
+    cloudRef=ref;cloudDirty=true;await pushCloud();
+  }catch(e){setSync('계정 저장 불가 · 이 브라우저에만 저장 중')}
+}
+const lv=no=>S.lv[no]||0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return(s||'').replace(/[\s·,.\-—"'‘’“”()\[\]]/g,'').toLowerCase()}
+function normX(s){return(s||'').replace(/[\s,.·()\[\]'"‘’“”!?~\-—:;/…]/g,'')}
+function checkShort(it,v){const u=normX(v);if(!u)return false;return(it.exact||[]).some(a=>normX(a)===u)}
+const HALF1=ORDER.slice(0,H), HALF2=ORDER.slice(H);
+function mcStyle(kind){
+  if(kind==='prac')return S.mcMode||'orig';
+  return S.mcModeL==='tricky'?'tricky':'orig';
+}
+const MCNAME={orig:'',tricky:' · 모양 비슷한 한자'};
+function modeBests(){
+  const names={orig:'기본 보기',tricky:'모양 비슷한 한자'};
+  return Object.keys(names).map(m=>{const k=S.prange+(m==='orig'?'':'_'+m);const b=(S.ab&&S.ab[k]&&S.ab[k].best)||0;const t=tierOf(b);
+    const txt=`${names[m]} ${b?b+'점'+(t?' '+t.n:''):'기록 없음'}`;return m===(S.mcMode||'orig')?`<b>${txt}</b>`:txt}).join(' · ');
+}
+function rname(){return RNAME[S.prange]+(MCNAME[S.mcMode||'orig']||'')}
+function scopeItems(){
+  const c=S.cat||'all';
+  if(c!=='all')return ORDER.filter(i=>i.cat===c&&(S.scope==='all'||i.set===+S.scope));
+  if(S.scope!=='all')return ORDER.filter(i=>i.set===+S.scope);
+  return S.phase===1?HALF1:S.phase===2?HALF2:ORDER;
+}
+function twoStep(btn,msg,fn){
+  if(btn.dataset.arm==='1'){btn.dataset.arm='';btn.textContent=btn.dataset.orig;clearTimeout(btn._t);fn();return}
+  btn.dataset.orig=btn.dataset.orig||btn.textContent;btn.dataset.arm='1';btn.textContent=msg+' (한 번 더 누르면 실행)';
+  clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.dataset.arm='';btn.textContent=btn.dataset.orig},5000);
+}
+function rangeItems(){
+  const p=S.prange||'all';const c=S.cat||'all';let r=p==='h1'?HALF1:p==='h2'?HALF2:p[0]==='s'?ITEMS.filter(i=>i.set===+p.slice(1)):ITEMS;
+  if(c!=='all')r=ITEMS.filter(i=>i.cat===c&&(p[0]!=='s'||i.set===+p.slice(1)));
+  const f=S.qform||'mix';if(f==='fwd')r=r.filter(i=>i.v===0);else if(f==='rev')r=r.filter(i=>i.v===1);
+  return r;
+}
+function AB(){if(!S.ab)S.ab={};const k=S.prange+((S.mcMode||'orig')==='orig'?'':'_'+S.mcMode);if(!S.ab[k])S.ab[k]={best:0,info:null,runs:[]};return S.ab[k]}
+let phaseMsg='';
+function updatePhase(){
+  if(S.phase<2&&HALF1.every(i=>lv(i.no)>=3)){S.phase=2;phaseMsg=`앞 절반 ${H}문항을 다 외웠어요! 이제 뒤 절반을 처음부터 배웁니다. (앞 절반은 복습하지 않아요)`}
+  if(S.phase<3&&ITEMS.every(i=>lv(i.no)>=3)){S.phase=3;S.rv={};phaseMsg=`${N}문항을 모두 외웠어요! 이제 전체 복습을 시작합니다.`}
+  if(phaseMsg){$('banner').classList.remove('hidden');$('banner').textContent=phaseMsg;phaseMsg=''}
+}
+const rvCount=()=>ITEMS.filter(i=>S.rv[i.no]).length;
+function nextReviewAll(){
+  const relearn=ORDER.filter(i=>lv(i.no)<3&&lv(i.no)>=1&&(S.due[i.no]||0)<=S.turn&&i.no!==lastNo)
+    .sort((a,b)=>lv(a.no)-lv(b.no)||(S.due[a.no]||0)-(S.due[b.no]||0));
+  if(relearn.length){const it=relearn[0];return makeTask(it,lv(it.no)===1?'recog':'recall')}
+  let left=ORDER.filter(i=>lv(i.no)>=3&&!S.rv[i.no]&&i.no!==lastNo);
+  if(!left.length&&ORDER.every(i=>S.rv[i.no])){
+    S.cycle++;S.rv={};
+    $('banner').classList.remove('hidden');$('banner').textContent=`전체 복습 ${S.cycle}바퀴 완료! 다시 섞어서 한 바퀴 더 돕니다.`;
+    left=ORDER.filter(i=>i.no!==lastNo);
+  }
+  if(!left.length){const c=ORDER.filter(i=>lv(i.no)<3&&i.no!==lastNo);const it=c[0]||ORDER[0];return makeTask(it,lv(it.no)<=1?'recog':'recall')}
+  return makeTask(left[Math.floor(Math.random()*left.length)],'review');
+}
+function mastered(){return ITEMS.filter(i=>lv(i.no)>=3).length}
+function pracScore(){return rangeItems().filter(i=>S.prac[i.no]&&S.prac[i.no].last).length}
+
+let task=null,answered=false,lastNo=null,pAsked=0,pBlock={};
+const ROUND=20, LIMIT=20;
+const TIERS=[{n:'D',v:4,d:'18개 정답 · 문제당 12초'},{n:'C',v:6,d:'20개 모두 정답 · 문제당 10초'},{n:'B',v:10,d:'20개 모두 정답 · 문제당 6초'},{n:'A',v:15,d:'20개 모두 정답 · 문제당 4초'},{n:'S',v:20,d:'20개 모두 정답 · 문제당 3초'},{n:'SS',v:30,d:'20개 모두 정답 · 문제당 2초'}];
+function tierOf(x){let t=null;TIERS.forEach(T=>{if(x>=T.v)t=T});return t}
+function nextTier(x){return TIERS.find(T=>x<T.v)}
+function tierTable(cur){return '<table>'+TIERS.map(T=>`<tr><td><b>${T.n}</b></td><td>${T.v}점 이상</td><td class="muted">${T.d}</td><td>${cur>=T.v?'✔':''}</td></tr>`).join('')+'</table>'}
+let A=null, tick=null, qStart=0, autoNext=null;
+function stopTimer(){if(tick){clearInterval(tick);tick=null}if(autoNext){clearTimeout(autoNext);autoNext=null}}
+function newRun(){A={list:shuffle(rangeItems()).slice(0,ROUND),i:0,ok:0,time:0,done:false,started:false}}
+function attackIntro(){
+  stopTimer();const ab=AB();
+  $('tag').className='tag t-atk';$('tag').textContent='타임어택';$('ref').textContent=rname();
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="q">준비되면 시작을 누르세요</div>
+  <div>${esc(RNAME[S.prange])}에서 무작위 ${ROUND}문제 · 문제당 ${LIMIT}초${S.mcMode==='tricky'?' · 한자 고르기는 모양 비슷한 한자 보기':''}</div>
+  <div class="muted">점수 = 분당 정답 수 × 정답률 · 맞히면 바로 다음 문제로 넘어갑니다</div>
+  <div style="margin-top:8px">최고 기록: <b>${ab.best||0}</b>${ab.info?` (${ab.info.ok}개 정답 / ${ab.info.secs}초)`:''}${tierOf(ab.best||0)?` · <b>${tierOf(ab.best).n}</b>`:''}</div>
+  <div style="margin-top:6px" class="muted">보기 방식별 최고 기록 (지금 방식은 굵게): ${modeBests()}</div>
+  <div style="margin-top:10px" class="muted">등급 기준 (목표는 A 15점: 다 맞히고 문제당 4초 안에)</div>${tierTable(ab.best||0)}</div>`;
+  $('actions').innerHTML='<button class="b" id="startAtk">시작 (Enter)</button>';
+  $('startAtk').onclick=()=>{A.started=true;next()};
+}
+function nextAttack(){
+  if(!A||A.done)newRun();
+  if(A.i>=A.list.length){A.done=true;return null}
+  const t=makeTask(A.list[A.i],'prac');t.kind='attack';return t;
+}
+function finishRun(){
+  stopTimer();
+  const secs=Math.max(A.time,ROUND);
+  const score=Math.round(A.ok*60/secs*(A.ok/ROUND)*10)/10;
+  const ab=AB();const prev=ab.best||0, isBest=score>prev;
+  if(isBest){ab.best=score;ab.info={ok:A.ok,secs:Math.round(secs*10)/10,at:Date.now()}}
+  ab.runs.push(score);if(ab.runs.length>30)ab.runs.shift();
+  save();A.done=true;
+  $('tag').className='tag t-atk';$('tag').textContent='라운드 끝';$('ref').textContent='';
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="muted">${esc(rname())} · 이번 점수 (분당 정답 수 × 정답률)</div><div class="big">${score}</div>
+  <div>${ROUND}문제 중 ${A.ok}개 정답 · 걸린 시간 ${(Math.round(secs*10)/10)}초 · 문제당 평균 ${(Math.round(secs/ROUND*10)/10)}초</div>
+  <div style="margin-top:6px;font-weight:700;color:${isBest?'#1f7a4d':'#667085'}">${isBest?(prev?`최고 기록 갱신! (이전 ${prev})`:'첫 기록입니다!'):`최고 기록 ${ab.best}까지 ${Math.round((ab.best-score)*10)/10} 남았어요`}</div>
+  <div style="margin-top:6px">${tierOf(score)?`등급: <b>${tierOf(score).n}</b>`:'아직 D(4점) 전이에요'}${nextTier(score)?` · ${nextTier(score).n}(${nextTier(score).v}점)까지 ${Math.round((nextTier(score).v-score)*10)/10}점`:' · 최고 등급!'}</div>
+  <div class="muted" style="margin-top:6px">최근 기록: ${ab.runs.slice(-5).join(' → ')}</div>${tierTable(score)}</div>`;
+  $('actions').innerHTML='<button class="b" id="again">다시 도전 (Enter)</button>';
+  $('again').onclick=()=>{newRun();A.started=true;next()};
+  updateScore();
+}
+
+function nextLearn(){
+  S.turn++;
+  if(S.scope==='all'){updatePhase();if(S.phase===3)return nextReviewAll();}
+  const pool=scopeItems();
+  const active=pool.filter(i=>lv(i.no)>=1);
+  const learning=active.filter(i=>lv(i.no)<3).length;
+  const due=active.filter(i=>(S.due[i.no]||0)<=S.turn&&i.no!==lastNo);
+  const unseen=pool.filter(i=>lv(i.no)===0);
+  let it,kind;
+  if(due.length){due.sort((a,b)=>lv(a.no)-lv(b.no)||(S.due[a.no]||0)-(S.due[b.no]||0));it=due[0]}
+  else if(unseen.length&&(learning<5||!active.length)){it=unseen[0];kind='teach'}
+  else if(unseen.length&&learning>=5){
+    const cand=active.filter(i=>i.no!==lastNo&&lv(i.no)<3).sort((a,b)=>(S.due[a.no]||0)-(S.due[b.no]||0));
+    it=cand[0]||unseen[0];if(!cand[0])kind='teach';
+  }else{
+    const cand=active.filter(i=>i.no!==lastNo).sort((a,b)=>(S.due[a.no]||0)-(S.due[b.no]||0));
+    it=cand[0]||active[0];
+  }
+  if(!kind){const l=lv(it.no);kind=l===1?'recog':l===2?'recall':'review'}
+  return makeTask(it,kind);
+}
+function makeTask(it,kind){
+  const t={it,kind,choices:null,qtext:it.q};
+  if(kind==='teach')return t;
+  const st=mcStyle(kind);t.style=st;
+  if(it.type==='객관식'){
+    if(st==='tricky'&&it.tk){t.choices=shuffle([{t:it.tk.c,ok:true},...it.tk.d.map(x=>({t:x,ok:false}))]);return t}
+    t.choices=shuffle(it.opts.map((o,k)=>({t:o,ok:k===it.answerIndex})));
+  }else if(kind==='recog'&&st==='tricky'&&it.nm){
+    t.choices=shuffle([{t:it.short,ok:true},...it.nm.map(x=>({t:x,ok:false}))]);
+  }else if(kind==='recog'){
+    const others=shuffle(ITEMS.filter(x=>x.type==='주관식'&&x.no!==it.no&&norm(x.short)!==norm(it.short)));
+    others.sort((a,b)=>(b.bo===it.bo)-(a.bo===it.bo));
+    const ds=[];for(const o of others){if(!ds.some(d=>norm(d)===norm(o.short)))ds.push(o.short);if(ds.length===3)break}
+    t.choices=shuffle([{t:it.short,ok:true},...ds.map(d=>({t:d,ok:false}))]);
+  }
+  return t;
+}
+function nextPrac(){
+  pAsked++;
+  const RI=rangeItems();let c=RI.filter(i=>i.no!==lastNo&&!(pBlock[i.no]>pAsked));if(!c.length)c=RI.filter(i=>i.no!==lastNo);if(!c.length)c=RI;
+  const w=c.map(i=>{const s=S.prac[i.no]||{a:0,w:0};return(s.w*2+1)/Math.pow(s.a+1,2)});
+  let r=Math.random()*w.reduce((x,y)=>x+y,0),it=c[c.length-1];
+  for(let k=0;k<c.length;k++){r-=w[k];if(r<=0){it=c[k];break}}
+  return makeTask(it,'prac');
+}
+
+const KH_ROUND=20, KH_T=20, KH_MAX=28500;
+const KC=[{c:'#e21b3c',s:'▲',n:'빨강 세모'},{c:'#1368ce',s:'◆',n:'파랑 마름모'},{c:'#d89e00',s:'●',n:'노랑 동그라미'},{c:'#26890c',s:'■',n:'초록 네모'}];
+let K=null,kTick=null,kStart=0;
+function khStop(){if(kTick){clearInterval(kTick);kTick=null}}
+function khKey(){return S.prange+((S.khShort||'mc')==='type'?'_type':'')}
+function khRec(){S.kh=S.kh||{};const k=khKey();if(!S.kh[k])S.kh[k]={best:0,info:null,runs:[]};return S.kh[k]}
+function khName(){return RNAME[S.prange]+((S.khShort||'mc')==='type'?' · 뜻과 음 직접 쓰기':'')}
+function khNorm(s){return(s||'').toLowerCase().replace(/[\s,.·()\[\]'"‘’“”!?~\-—:;/…]/g,'')}
+function khCheck(it,v){const u=khNorm(v);return !!u&&(it.exact||[]).some(a=>khNorm(a)===u)}
+function khNewRound(){K={list:shuffle(rangeItems()).slice(0,KH_ROUND),i:0,score:0,streak:0,ok:0,times:[],started:false,done:false}}
+function khFocus(on){$('rangeCard').classList.toggle('hidden',on);$('scoreCard').classList.toggle('hidden',on);if(on)window.scrollTo(0,0)}
+function khIntro(){
+  khStop();khFocus(false);const r=khRec();
+  $('tag').className='tag t-atk';$('tag').textContent='카훗 연습';$('ref').textContent=khName();
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="q">준비되면 시작을 누르세요</div>
+  <div>${esc(RNAME[S.prange])}에서 무작위 ${KH_ROUND}문제 · 문제당 ${KH_T}초</div>
+  <div class="muted">카훗처럼 빨리 맞힐수록 점수가 높습니다. 맞히면 최대 1000점이고, 제한 시간이 다 될 때쯤 맞히면 절반쯤으로 줄어듭니다. 0.5초 안에 맞히면 1000점입니다. 2문제 연속 정답부터는 보너스가 붙습니다(100점씩 늘어 최대 500점). 틀리거나 시간이 지나면 0점이고 연속 정답이 끊깁니다.</div>
+  <div class="muted" style="margin-top:6px">${(S.khShow||'screen')==='screen'?'카훗 기본 화면처럼 보기 글자는 위쪽 ‘앞 화면’에만 나오고, 아래 버튼에는 색과 모양만 있습니다. 컴퓨터에서는 숫자 1~4 키로도 누를 수 있습니다.':'보기 글자가 버튼에도 나옵니다.'}${(S.khShort||'mc')==='type'?' 뜻과 음 문제는 직접 씁니다 (20자까지).':' 뜻과 음 문제는 4지선다로 나옵니다.'}</div>
+  <div style="margin-top:8px">이 설정의 최고 점수: <b>${(r.best||0).toLocaleString()}</b>점${r.info?` (${r.info.ok}/${KH_ROUND} 정답)`:''}</div></div>`;
+  $('actions').innerHTML='<button class="b" id="startKh">시작 (Enter)</button>';
+  $('startKh').onclick=()=>{K.started=true;khQuestion()};
+}
+function khQuestion(){
+  khStop();answered=false;khFocus(true);
+  const it=K.list[K.i];K.answered=false;
+  let ch=null;
+  if(it.type==='객관식')ch=shuffle(it.opts.map((o,k)=>({t:o,ok:k===it.answerIndex})));
+  else if((S.khShort||'mc')!=='type')ch=shuffle([{t:it.short,ok:true},...(it.nm||[]).map(x=>({t:x,ok:false}))]);
+  K.choices=ch;
+  $('tag').className='tag t-atk';$('tag').textContent='카훗 연습';
+  $('ref').textContent=`${K.i+1} / ${KH_ROUND} · ${K.score.toLocaleString()}점 · 연속 정답 ${K.streak}`;
+  $('fb').innerHTML='';$('fb').className='';
+  const split=(S.khShow||'screen')==='screen';
+  let h=`<div class="timer"><div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tsec">${KH_T}초</b></div>`;
+  if(ch){
+    if(split){
+      h+=`<div class="kscreen"><div class="muted" style="font-size:12px">앞 화면</div><div class="q" style="margin:4px 0 8px">${qq(it.q)}</div>`+
+         ch.map((c,k)=>`<div class="kopt"><span class="kchip" style="background:${KC[k].c}">${KC[k].s}</span><span>${qh(c.t)}</span></div>`).join('')+`</div>`;
+      h+=`<div class="muted" style="font-size:12px">내 휴대폰</div><div class="kgrid">`+ch.map((c,k)=>`<button class="ktile only" data-k="${k}" style="background:${KC[k].c}" aria-label="${KC[k].n}"><span class="ks">${KC[k].s}</span></button>`).join('')+`</div>`;
+    }else{
+      h+=`<div class="q">${qq(it.q)}</div><div class="kgrid">`+ch.map((c,k)=>`<button class="ktile" data-k="${k}" style="background:${KC[k].c}"><span class="ks">${KC[k].s}</span><span>${qh(c.t)}</span></button>`).join('')+`</div>`;
+    }
+    $('body').innerHTML=h;$('actions').innerHTML='';
+    document.querySelectorAll('.ktile').forEach(b=>b.onclick=()=>khAnswer(ch[+b.dataset.k].ok,+b.dataset.k,false));
+  }else{
+    h+=`<div class="q">${qq(it.q)}</div><input type="text" id="inp" maxlength="20" placeholder="뜻과 음을 쓰고 Enter (예: 따뜻할 난)" autocomplete="off">`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML='<button class="b" id="sub">제출</button>';
+    $('sub').onclick=()=>{const v=$('inp').value;if(!v.trim())return $('inp').focus();K.given=v;khAnswer(khCheck(it,v),-1,false)};
+    setTimeout(()=>$('inp')&&$('inp').focus(),0);
+  }
+  kStart=performance.now();
+  kTick=setInterval(()=>{
+    const left=Math.max(0,KH_T-(performance.now()-kStart)/1000);
+    if($('tbar'))$('tbar').style.width=(left/KH_T*100)+'%';
+    if($('tsec'))$('tsec').textContent=Math.ceil(left)+'초';
+    if(left<=0&&!K.answered)khAnswer(false,-1,true);
+  },100);
+}
+function khAnswer(ok,picked,timeout){
+  if(!K||K.answered)return;K.answered=true;answered=true;khStop();
+  const it=K.list[K.i];
+  const t=Math.min(KH_T,(performance.now()-kStart)/1000);
+  let pts=0,bonus=0;
+  if(ok){pts=t<0.5?1000:Math.round((1-(t/KH_T)/2)*1000);K.streak++;K.ok++;bonus=K.streak>=2?Math.min(500,(K.streak-1)*100):0}
+  else K.streak=0;
+  K.score+=pts+bonus;K.times.push(t);
+  if(K.choices)document.querySelectorAll('.ktile').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(K.choices[k].ok)b.classList.add('right');else b.classList.add('dim')});
+  if($('inp'))$('inp').disabled=true;
+  let ans;
+  if(K.choices){const k=K.choices.findIndex(c=>c.ok);ans=`${KC[k].s} ${KC[k].n} · ${K.choices[k].t}`}
+  else ans=it.answer;
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=ok?`<div class="kpts">+${(pts+bonus).toLocaleString()}점</div>${pts}점 (${t.toFixed(1)}초)${bonus?` + 연속 정답 보너스 ${bonus}점 (${K.streak}연속)`:''}<div class="ex">${qh(it.e)}</div>`
+                   :`<b>${timeout?'시간 초과':'틀렸어요'}</b> · 0점, 연속 정답이 끊겼어요<div class="ex">정답: ${qh(ans)}</div><div class="ex">${qh(it.e)}</div>`;
+  $('ref').textContent=`${K.i+1} / ${KH_ROUND} · ${K.score.toLocaleString()}점 · 연속 정답 ${K.streak}`;
+  $('actions').innerHTML=`<button class="b" id="nx">${K.i+1<KH_ROUND?'다음 문제':'결과 보기'} (Enter)</button>`;
+  $('nx').onclick=()=>{K.i++;if(K.i>=Math.min(KH_ROUND,K.list.length))khFinish();else khQuestion()};
+}
+function khFinish(){
+  khStop();K.done=true;khFocus(false);
+  const r=khRec(),prev=r.best||0,isBest=K.score>prev;
+  const avg=K.times.length?K.times.reduce((a,b)=>a+b,0)/K.times.length:0;
+  if(isBest){r.best=K.score;r.info={ok:K.ok,avg:Math.round(avg*10)/10,at:Date.now()}}
+  r.runs=(r.runs||[]).concat(K.score).slice(-30);save();
+  $('tag').className='tag t-atk';$('tag').textContent='결과';$('ref').textContent=khName();
+  $('fb').innerHTML='';$('fb').className='';
+  $('body').innerHTML=`<div class="res"><div class="muted">이번 점수</div><div class="big">${K.score.toLocaleString()}</div>
+  <div>${KH_ROUND}문제 중 ${K.ok}개 정답 · 문제당 평균 ${avg.toFixed(1)}초 · 만점은 ${KH_MAX.toLocaleString()}점</div>
+  <div style="margin-top:6px;font-weight:700;color:${isBest?'#1f7a4d':'#667085'}">${isBest?(prev?`최고 점수 갱신! (이전 ${prev.toLocaleString()}점)`:'첫 기록입니다!'):`최고 점수 ${prev.toLocaleString()}점까지 ${(prev-K.score).toLocaleString()}점 남았어요`}</div>
+  <div class="muted" style="margin-top:6px">최근 점수: ${r.runs.slice(-5).map(x=>x.toLocaleString()).join(' → ')}</div></div>`;
+  $('actions').innerHTML='<button class="b" id="khAgain">다시 하기 (Enter)</button>';
+  $('khAgain').onclick=()=>{khNewRound();K.started=true;khQuestion()};
+  updateScore();
+}
+
+const TAGS={attack:['t-atk','타임어택'],teach:['t-new','새 한자'],recog:['t-recog','보기 고르기'],recall:['t-recall','직접 떠올리기'],review:['t-review','복습'],prac:['t-prac','실전']};
+function next(){
+  stopTimer();khStop();
+  if(S.mode==='kahoot'){if(!K||K.done)khNewRound();if(!K.started)return khIntro();return khQuestion()}
+  if(S.mode==='attack'){if(!A||A.done)newRun();if(!A.started)return attackIntro();task=nextAttack();if(!task)return finishRun();}
+  else task=S.mode==='learn'?nextLearn():nextPrac();
+  answered=false;save();render();
+}
+
+function syncCatPills(){
+  const c=S.cat||'all';
+  document.querySelectorAll('#catPills button').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));
+}
+document.querySelectorAll('#catPills button').forEach(b=>{
+  b.onclick=()=>{S.cat=b.dataset.cat;syncCatPills();save();if(S.mode==='attack'){newRun();A.started=true}else if(S.mode==='kahoot'){khNewRound();K.started=true}updateScore();next()};
+});
+syncCatPills();
+
+function render(){
+  const {it,kind}=task;
+  $('tag').className='tag '+TAGS[kind][0];$('tag').textContent=TAGS[kind][1];
+  $('ref').textContent=kind==='attack'?`${A.i+1} / ${ROUND} · 정답 ${A.ok} · ${it.ref}`:`${it.ref} · ${it.v===0?'한자 → 뜻과 음':'뜻과 음 → 한자'}`+(task.style==='tricky'&&it.type==='객관식'?' · 모양 비슷한 한자':'');
+  $('fb').innerHTML='';$('fb').className='';
+  let h='';
+  if(kind==='teach'){
+    h+=`<div class="q">${qq(it.q)}</div>`;
+    if(it.opts)h+=it.opts.map((o,k)=>`<div class="choice ${k===it.answerIndex?'right':''}" style="cursor:default">${CIRC[k]} ${qh(o)}</div>`).join('');
+    h+=`<div class="muted" style="margin-top:10px">정답</div><div class="teach-ans">${qh(it.answer)}</div><div style="margin-top:6px">${qh(it.e)}</div>`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML=`<button class="b" id="gotIt">외웠어요, 다음 (Enter)</button>`;
+    $('gotIt').onclick=()=>{S.lv[it.no]=1;S.due[it.no]=S.turn+2;lastNo=it.no;next()};
+    return;
+  }
+  if(kind==='attack')h+=`<div class="timer"><div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tsec">${LIMIT}초</b></div>`;
+  h+=`<div class="q">${qq(task.qtext||it.q)}</div>`;
+  if(task.choices){
+    h+=task.choices.map((c,k)=>`<button class="choice" data-k="${k}">${CIRC[k]} ${qh(c.t)}</button>`).join('');
+    $('body').innerHTML=h;
+    document.querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{if(!answered)submit(task.choices[+b.dataset.k].ok,+b.dataset.k)});
+    $('actions').innerHTML=`<button class="b g" id="dunno">모르겠어요</button><button class="b g" id="skip">건너뛰기</button>`;
+  }else{
+    h+=`<input type="text" id="inp" placeholder="뜻과 음을 쓰고 Enter (예: 따뜻할 난)" autocomplete="off">`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML=`<button class="b" id="sub">제출</button><button class="b g" id="dunno">모르겠어요</button><button class="b g" id="skip">건너뛰기</button>`;
+    $('sub').onclick=()=>{const v=$('inp').value;if(!v.trim())return $('inp').focus();task.given=v;submit(checkShort(it,v))};
+    setTimeout(()=>$('inp')&&$('inp').focus(),0);
+  }
+  $('dunno').onclick=()=>{if(!answered)submit(false,-1)};
+  if($('skip'))$('skip').onclick=()=>{if(!answered){stopTimer();next()}};
+  if(kind==='attack'){
+    qStart=performance.now();
+    tick=setInterval(()=>{
+      const el=(performance.now()-qStart)/1000, left=Math.max(0,LIMIT-el);
+      if($('tbar'))$('tbar').style.width=(left/LIMIT*100)+'%';
+      if($('tsec'))$('tsec').textContent=Math.ceil(left)+'초';
+      if(left<=0&&!answered)submit(false,-1,true);
+    },100);
+  }
+}
+let snap=null;
+function applyResult(ok){
+  const {it,kind}=task;let note='';
+  if(kind==='attack'){if(ok)A.ok++}
+  else if(kind==='prac'){
+    const s=S.prac[it.no]||(S.prac[it.no]={a:0,w:0,last:false});
+    s.a++;if(!ok){s.w++;pBlock[it.no]=pAsked+10}s.last=ok;s.t=Date.now();
+  }else{
+    const l=lv(it.no);
+    if(S.phase===3&&S.scope==='all'){if(ok&&l>=3)S.rv[it.no]=1;if(!ok)delete S.rv[it.no];}
+    if(ok){
+      if(l===1){S.lv[it.no]=2;S.due[it.no]=S.turn+6;note='다음엔 직접 떠올려 봅니다.'}
+      else if(l===2){S.lv[it.no]=3;S.due[it.no]=S.turn+25;note='완전히 외웠어요! +1점'}
+      else{S.due[it.no]=S.turn+60;note='잘 기억하고 있어요.'}
+    }else{
+      S.lv[it.no]=1;S.due[it.no]=S.turn+4;note=l>=3?'외운 문항에서 빠졌어요. 몇 문제 뒤에 다시 나옵니다.':'몇 문제 뒤에 다시 나옵니다.';
+    }
+  }
+  return note;
+}
+function takeSnap(){const no=task.it.no;return{lv:S.lv[no],due:S.due[no],prac:S.prac[no]?JSON.parse(JSON.stringify(S.prac[no])):undefined,rv:S.rv[no],pb:pBlock[no],aok:A?A.ok:0}}
+function restoreSnap(x){const no=task.it.no;const put=(o,k,v)=>{if(v===undefined)delete o[k];else o[k]=v};
+  put(S.lv,no,x.lv);put(S.due,no,x.due);put(S.prac,no,x.prac);put(S.rv,no,x.rv);put(pBlock,no,x.pb);if(A)A.ok=x.aok}
+function submit(ok,picked,timeout){
+  answered=true;
+  const {it,kind}=task;
+  if(kind==='attack'){stopTimer();A.time+=Math.min(LIMIT,(performance.now()-qStart)/1000)}
+  if(task.choices)document.querySelectorAll('.choice[data-k]').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(task.choices[k].ok)b.classList.add('right');else if(k===picked)b.classList.add('wrong')});
+  if($('inp'))$('inp').disabled=true;
+  snap=takeSnap();
+  const note=applyResult(ok);
+  lastNo=it.no;save();
+  showFeedback(ok,kind==='attack'?(timeout?'시간 초과':''):note,false);
+  if(kind==='attack'&&ok)autoNext=setTimeout(()=>{if($('nx'))$('nx').click()},700);
+  updateScore();checkGrad();
+}
+function overrideCorrect(){
+  if(!snap)return;
+  if(autoNext){clearTimeout(autoNext);autoNext=null}
+  restoreSnap(snap);
+  const note=applyResult(true);
+  save();showFeedback(true,task.kind==='attack'?'':note,true);updateScore();checkGrad();
+}
+function showFeedback(ok,note,overridden){
+  const {it,kind}=task;
+  let h=`<b>${ok?(overridden?'정답으로 처리했어요.':'정답!'):'아쉬워요.'}</b> 정답: ${qh(shownAnswer())}`;
+  if(note)h+=` · ${esc(note)}`;
+  h+=`<div class="ex">${qh(it.e)}</div>`;
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=h;
+  let acts=`<button class="b" id="nx">다음 문제 (Enter)</button>`;
+  if(!ok&&task.given&&!task.choices)acts+=`<button class="b g" id="ovr">맞게 썼어요 (정답 처리)</button>`;
+  $('actions').innerHTML=acts;
+  $('nx').onclick=()=>{if(kind==='attack')A.i++;next()};
+  if($('ovr'))$('ovr').onclick=overrideCorrect;
+}
+function shownAnswer(){const c=task.choices;if(!c)return task.it.answer;const k=c.findIndex(x=>x.ok);return CIRC[k]+' '+c[k].t}
+function updateScore(){
+  if(S.mode==='kahoot'){
+    const r=khRec();
+    $('scoreUnit').textContent='점';$('scoreLabel').textContent=`카훗 연습 최고 점수 · ${khName()}`;$('scoreNum').textContent=(r.best||0).toLocaleString();
+    $('scoreSide').innerHTML=`한 판 ${KH_ROUND}문제 · 문제당 ${KH_T}초<br>만점 ${KH_MAX.toLocaleString()}점 (연속 보너스 포함)${r.info?`<br>최고 기록: ${r.info.ok}/${KH_ROUND} 정답 · 평균 ${r.info.avg}초`:''}`;
+    $('scoreBar').style.width=Math.min(100,(r.best||0)/KH_MAX*100)+'%';
+    renderProg();return;
+  }
+  if(S.mode==='attack'){
+    const ab=AB();
+    $('scoreUnit').textContent='점';$('scoreLabel').textContent=`타임어택 최고 기록 · ${rname()}`;$('scoreNum').textContent=ab.best||0;
+    $('scoreSide').innerHTML=`한 라운드 ${ROUND}문제 · 문제당 ${LIMIT}초<br>${ab.info?`최고: ${ab.info.ok}개 정답 / ${ab.info.secs}초 · ${tierOf(ab.best)?tierOf(ab.best).n:'등급 없음'}`:'아직 기록 없음'}<br>목표: A 15점<br>방식별 최고: ${modeBests()}`;
+    $('scoreBar').style.width=Math.min(100,(ab.best||0)/15*100)+'%';
+    renderProg();return;
+  }
+  if(S.mode==='learn'){
+    const m=mastered();const seen=ITEMS.filter(i=>lv(i.no)>=1).length;
+    $('scoreUnit').textContent=` / ${N}`;
+    $('scoreLabel').textContent='학습 점수 (완전히 외운 문항)';$('scoreNum').textContent=m;
+    const ph=S.scope!=='all'?'과별 범위 학습 중':S.phase===1?'1단계: 앞 절반 배우는 중':S.phase===2?'2단계: 뒤 절반 배우는 중':`3단계: 전체 복습 ${rvCount()}/${N} (${S.cycle+1}바퀴째)`;
+    $('scoreSide').innerHTML=`${ph}<br>배운 문항 ${seen}/${N} · 실전 넘어가기: 전체 복습 ${S.thr}개`;
+    $('scoreBar').style.width=(m/N*100)+'%';
+  }else{
+    const RI=rangeItems();const p=pracScore();const tried=RI.filter(i=>S.prac[i.no]).length;
+    $('scoreUnit').textContent=` / ${RI.length}`;
+    $('scoreLabel').textContent=`예상 점수 · ${RNAME[S.prange]} (문항별 가장 최근 결과)`;$('scoreNum').textContent=p;
+    const wrongs=RI.filter(i=>S.prac[i.no]&&!S.prac[i.no].last);
+    const wl=[...new Set(wrongs.map(i=>RAWCH[i.ch]))];
+    $('scoreSide').innerHTML=`실전에서 푼 문항 ${tried}/${RI.length}<br>안 푼 문항은 0점`+(wl.length?`<br>최근에 틀린 한자: <span class="hz">${esc(wl.slice(0,20).join(' '))}</span>${wl.length>20?' 외 '+(wl.length-20)+'자':''}`:'');
+    $('scoreBar').style.width=(RI.length?p/RI.length*100:0)+'%';
+  }
+  renderProg();
+}
+const RAWCH={};ITEMS.forEach(i=>{if(i.v===0)RAWCH[i.ch]=i.q[0]});
+function renderProg(){
+  let h='<table><tr><td></td><td>배움</td><td>외움</td><td>실전 정답</td></tr>';
+  SETS.forEach((n,si)=>{const its=ITEMS.filter(i=>i.set===si),L=its.length;
+    h+=`<tr><td>${esc(n)}</td><td>${its.filter(i=>lv(i.no)>=1).length}/${L}</td><td>${its.filter(i=>lv(i.no)>=3).length}/${L}</td><td>${its.filter(i=>S.prac[i.no]&&S.prac[i.no].last).length}/${L}</td></tr>`});
+  $('prog').innerHTML=h+'</table>';
+}
+function checkGrad(){
+  if(S.mode==='learn'&&!S.grad&&S.phase===3&&rvCount()>=S.thr){
+    S.grad=true;save();
+    $('banner').classList.remove('hidden');
+    $('banner').textContent=`전체 복습에서 ${rvCount()}문항을 맞혔습니다! 기준 ${S.thr}개를 넘어서 3초 뒤 실전 모드로 넘어갑니다.`;
+    setTimeout(()=>{$('banner').textContent='실전 모드입니다. 시험처럼 문항이 무작위로 계속 나옵니다.';setMode('prac')},3000);
+  }
+}
+function setMode(m){
+  stopTimer();
+  khStop();$('scoreCard').classList.remove('hidden');
+  S.mode=(m==='prac'||m==='attack'||m==='kahoot')?m:'learn';save();
+  $('mLearn').classList.toggle('on',S.mode==='learn');$('mPrac').classList.toggle('on',S.mode==='prac');$('mAtk').classList.toggle('on',S.mode==='attack');$('mKh').classList.toggle('on',S.mode==='kahoot');
+  $('rangeCard').classList.toggle('hidden',S.mode==='learn');
+  const kh=S.mode==='kahoot';['lbMc'].forEach(id=>$(id).classList.toggle('hidden',kh));['lbKhShort','lbKhShow'].forEach(id=>$(id).classList.toggle('hidden',!kh));
+  if(kh)K=null;
+  if(S.mode==='attack')newRun();
+  if(S.mode==='learn')$('banner').classList.add('hidden');
+  lastNo=null;updateScore();next();
+}
+$('mLearn').onclick=()=>setMode('learn');
+$('mPrac').onclick=()=>setMode('prac');
+$('mAtk').onclick=()=>setMode('attack');
+$('mKh').onclick=()=>setMode('kahoot');
+$('khShort').value=S.khShort||'mc';$('khShow').value=S.khShow||'screen';
+$('khShort').onchange=()=>{S.khShort=$('khShort').value;save();if(S.mode==='kahoot')setMode('kahoot')};
+$('khShow').onchange=()=>{S.khShow=$('khShow').value;save();if(S.mode==='kahoot')setMode('kahoot')};
+$('startPos').innerHTML=ORDER.map((it,k)=>`<option value="${k}">${k+1}번째 · ${esc(it.ref)} · ${esc(it.v===0?RAWCH[it.ch]+' → 뜻과 음':it.short||it.q.slice(0,14))}</option>`).join('');
+(function(){const k=ORDER.findIndex(i=>lv(i.no)<3);$('startPos').value=String(k<0?0:k)})();
+$('markFrom').onclick=function(){
+  const k=+$('startPos').value;
+  twoStep(this,`${k+1}번째부터 계속`,()=>{
+    ORDER.forEach((it,j)=>{if(j<k){S.lv[it.no]=3;S.due[it.no]=S.turn+60}else{delete S.lv[it.no];delete S.due[it.no]}});
+    S.rv={};S.grad=false;S.phase=k>=H?2:1;S.scope='all';$('scope').value='all';save();setMode('learn');
+  });
+};
+$('prange').value=S.prange||'all';
+$('prange').onchange=()=>{S.prange=$('prange').value;save();lastNo=null;pBlock={};setMode(S.mode)};
+$('qform').value=S.qform||'mix';
+$('qform').onchange=()=>{S.qform=$('qform').value;save();lastNo=null;pBlock={};setMode(S.mode)};
+$('mcMode').value=S.mcMode||'orig';
+$('mcMode').onchange=()=>{S.mcMode=$('mcMode').value;save();lastNo=null;setMode(S.mode)};
+$('mcModeL').value=S.mcModeL||'orig';
+$('mcModeL').onchange=()=>{S.mcModeL=$('mcModeL').value;save();if(S.mode==='learn')next()};
+$('resetAtk').onclick=function(){twoStep(this,'지금 고른 범위의 타임어택 기록을 지울까요?',()=>{const ab=AB();ab.best=0;ab.info=null;ab.runs=[];save();updateScore()})};
+$('scope').value=S.scope;$('thr').value=String(S.thr);
+$('scope').onchange=()=>{S.scope=$('scope').value;save();if(S.mode==='learn')next()};
+$('thr').onchange=()=>{S.thr=+$('thr').value;S.grad=false;save();updateScore();checkGrad()};
+$('resetLearn').onclick=function(){twoStep(this,'학습 기록을 모두 지울까요?',()=>{S.lv={};S.due={};S.turn=0;S.grad=false;S.phase=1;S.rv={};S.cycle=0;save();setMode('learn')})};
+$('resetPrac').onclick=function(){twoStep(this,'실전 기록을 모두 지울까요?',()=>{S.prac={};pBlock={};save();updateScore()})};
+document.addEventListener('keydown',e=>{
+  if(S.mode==='kahoot'&&K&&K.started&&!K.answered&&K.choices&&/^[1-4]$/.test(e.key)&&!(e.target&&e.target.id==='inp')){const k=+e.key-1;e.preventDefault();khAnswer(K.choices[k].ok,k,false);return}
+  if(e.key!=='Enter')return;
+  if(e.target&&e.target.id==='inp'){e.preventDefault();if(!answered)$('sub').click();return}
+  if(e.target&&e.target.tagName==='BUTTON')return;
+  const b=$('nx')||$('gotIt')||$('again')||$('startAtk')||$('startKh')||$('khAgain');if(b){e.preventDefault();b.click()}
+});
+setMode(S.mode==='attack'?'prac':S.mode);
+initCloud();
+}
+</script>
+</body>
+</html>
