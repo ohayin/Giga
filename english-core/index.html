@@ -148,7 +148,7 @@ $('prange').innerHTML=Object.keys(RNAME).map(k=>`<option value="${k}">${esc(RNAM
 $('scope').innerHTML=`<option value="all">전체 ${N}문항</option>`+SETS.map((s,i)=>`<option value="${i}">${esc(s)} (${ITEMS.filter(x=>x.set===i).length}문항)</option>`).join('');
 $('thr').innerHTML=[1,.95,.9,.8].map(r=>Math.round(N*r)).map(v=>`<option value="${v}">${v}개</option>`).join('');
 let mem=null;
-function fresh(){return{lv:{},due:{},turn:0,thr:N,mode:'learn',scope:'all',grad:false,phase:1,prange:'all',qform:'mix',mcMode:'orig',mcModeL:'orig',ab:null,kh:{},khShort:'mc',khShow:'screen',rv:{},cycle:0,prac:{},best:0,bestInfo:null,runs:[]}}
+function fresh(){return{lv:{},due:{},turn:0,thr:N,mode:'prac',scope:'all',grad:false,phase:1,prange:'all',qform:'mix',mcMode:'orig',mcModeL:'orig',ab:null,kh:{},khShort:'mc',khShow:'screen',rv:{},cycle:0,prac:{},best:0,bestInfo:null,runs:[]}}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(fresh(),JSON.parse(r))}catch(e){}return mem||fresh()}
 let S=load();
 const bootStamp=S.savedAt||0;
