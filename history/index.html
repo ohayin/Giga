@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역사 기말 족보 공부방 · 5~7단원</title>
+<meta name="claude:search" content="중학교 역사 기말고사 대비 족보 문제 풀이 공부방입니다. 5~7단원 족보 문제를 원본 그림 그대로 보며 학습 모드, 실전 모드, 타임어택, 카훗 연습으로 풀고 정답과 해설을 확인합니다. 단원과 자료별로 범위를 고르고 오답 노트로 틀린 문제만 다시 풀 수 있는 문제은행 퀴즈 앱입니다.">
+<style>
+:root{--navy:#1F3A5F;--bg:#f5f7fa;--line:#dbe2ea;--ok:#1f7a4d;--bad:#b03a2e;--muted:#667085;--hl:#fff3c4;--new:#7a4bd1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:#1d2939;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:18px}
+.modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.modes button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:18px;padding:5px 14px;cursor:pointer}
+.modes button.on{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.score{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.muted{color:var(--muted);font-size:13px}
+.bar{height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:var(--ok);transition:width .3s}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;font-weight:600;background:#eef3fa;color:var(--navy)}
+.t-new{background:#efe8fb;color:var(--new)}.t-review{background:#e8f5ee;color:var(--ok)}.t-wrong{background:#fbeeec;color:var(--bad)}.t-atk{background:#fde8d7;color:#b4530a}
+.ref{font-size:12px;color:var(--muted)}
+.qimg{display:block;width:100%;max-width:560px;margin:10px auto 4px;border:1px solid #eef1f5;border-radius:6px;background:#fff;min-height:80px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.opt{font:inherit;font-size:22px;padding:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt.sel{border-color:var(--navy);background:#eef3fa;font-weight:700}
+.opt.right{border-color:var(--ok);background:#eaf7ef;font-weight:800;color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fbeeec;color:var(--bad)}
+.opt:disabled{cursor:default}
+textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button.b{font:inherit;font-size:14px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer}
+button.g{background:#fff;color:var(--navy)}
+button.okb{background:var(--ok);border-color:var(--ok)}button.badb{background:var(--bad);border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px}
+.fb.ok{background:#eaf7ef;color:var(--ok)}.fb.bad{background:#fbeeec;color:var(--bad)}.fb.neu{background:#f2f4f7;color:#344054}
+.fb .ans{font-size:17px;font-weight:800;white-space:pre-line}
+.fb .ex{color:#344054;margin-top:8px;white-space:pre-line;font-size:13.5px;line-height:1.7}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px}
+.filters label{font-size:13px;color:var(--muted)}
+.banner{background:#1f7a4d;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;font-weight:600}
+.hidden{display:none!important}
+.timer{display:flex;align-items:center;gap:10px;margin:8px 0}.timer .tb{flex:1;height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden}.timer .tb>div{height:100%;background:#d97706}.timer b{min-width:44px;text-align:right}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ktile{border:0;border-radius:10px;color:#fff;font:inherit;font-size:20px;font-weight:700;min-height:64px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ktile .ks{font-size:26px;line-height:1}
+.ktile.dim{opacity:.3}.ktile.right{outline:4px solid #111;outline-offset:2px}
+.ktile.k5{grid-column:1 / span 2}
+.kpts{font-size:22px;font-weight:800}
+.res{font-size:15px;line-height:1.8}.res .big{font-size:34px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td{padding:5px 3px;border-bottom:1px solid var(--line)}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:10px}
+.zoom img{width:100%;max-width:900px;background:#fff;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>역사 기말 족보 공부방 · 5~7단원</h1>
+  <div class="modes"><button id="mLearn" class="on">학습 모드</button><button id="mPrac">실전 모드</button><button id="mAtk">타임어택</button><button id="mKh">카훗 연습</button></div>
+</header>
+<main>
+  <div id="banner" class="banner hidden"></div>
+  <div class="card" style="padding:12px 16px">
+    <div class="filters">
+      <label>대단원 <select id="fBig"></select></label>
+      <label>중단원 <select id="fMid"></select></label>
+      <label>자료 <select id="fSrc"></select></label>
+      <label>문항 <select id="fKind">
+        <option value="all">전체</option>
+        <option value="mc">객관식만</option>
+        <option value="text">서술형·단답형만</option>
+        <option value="wrong">틀린 문제만 (오답 노트)</option>
+      </select></label>
+      <label id="lbSec" class="hidden">제한 시간 <select id="fSec"><option value="20">20초</option><option value="30" selected>30초</option><option value="45">45초</option><option value="60">60초</option></select></label>
+    </div>
+    <div class="muted" id="rangeInfo" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card score" id="scoreCard">
+    <div>
+      <div class="muted" id="scoreLabel"></div>
+      <div><span class="big" id="scoreNum">0</span><span class="muted" id="scoreUnit"></span></div>
+    </div>
+    <div class="muted" id="scoreSide" style="text-align:right"></div>
+    <div style="flex-basis:100%"><div class="bar"><div id="scoreBar" style="width:0"></div></div></div>
+  </div>
+
+  <div class="card" id="qcard">
+    <div><span class="tag" id="tag"></span><span class="ref" id="ref"></span></div>
+    <div id="body"></div>
+    <div id="fb"></div>
+    <div class="row" id="actions"></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>설명 · 기록 관리</summary>
+      <p class="muted">족보 폴더의 역사 파일 전체(수준별 기본·대표유형·시험에 꼭 나오는 문제·수준별 발전·최상위 공략·Final 모의고사·미리보는 기말고사, 총 <b id="totN"></b>문항)를 원본 문제 그대로 담았습니다. 정답과 해설도 원본 답지에서 가져왔습니다. 문제 그림을 누르면 크게 볼 수 있습니다.</p>
+      <p class="muted">학습 모드는 단원 순서대로 새 문제를 풀고, 틀린 문제는 몇 문제 뒤에 다시 나옵니다. 맞힌 문제도 간격을 넓혀 가며 다시 확인하고, 간격을 두고 두 번 연속 맞히면 '외운 문제'로 1점이 됩니다. 서술형·단답형은 직접 떠올린 뒤 정답을 보고 맞음/틀림을 스스로 고릅니다.</p>
+      <p class="muted">실전 모드는 고른 범위를 무작위로 한 바퀴 돌며, 문항마다 가장 최근 결과로 점수를 매깁니다. 타임어택은 객관식 20문제를 제한 시간 안에 풀고, 점수는 '분당 정답 수 × 정답률'입니다 (D 4 · C 6 · B 10 · A 15 · S 20 · SS 30). 카훗 연습은 카훗처럼 도형 버튼으로 답하고, 빨리 맞힐수록 점수가 높습니다.</p>
+      <p class="muted">틀린 문제는 어느 모드에서든 오답 노트에 들어가고, 다시 맞히면 빠집니다. 기록은 이 브라우저에 저장됩니다.</p>
+      <div id="prog"></div>
+      <div class="row"><button class="b g" id="resetLearn">학습 기록 초기화</button><button class="b g" id="resetPrac">실전 기록 초기화</button><button class="b g" id="resetWrong">오답 노트 비우기</button><button class="b g" id="resetAtk">타임어택·카훗 기록 초기화</button></div>
+    </details>
+  </div>
+</main>
+<div id="zoom" class="zoom hidden"><img id="zoomImg" alt=""></div>
+<script>
+const SRC=['수준별 기본','대표유형','시험에 꼭 나오는 문제','수준별 발전','최상위 공략','Final 모의고사','미리보는 기말고사'];
+const BIG={'5':'5. 제국주의와 국민 국가 건설 운동','6':'6. 세계 대전과 사회 변동','7':'7. 현대 세계의 전개와 과제','M':'전범위 모의고사'};
+const MID={'5-1':'5-1 유럽과 아메리카의 국민 국가 체제','5-2':'5-2 유럽의 산업화와 제국주의','5-3':'5-3 아시아의 국민 국가 건설 운동','6-1':'6-1 세계 대전과 국제 질서의 변화','6-2':'6-2 전쟁 범죄에 맞선 평화 유지 노력','6-3':'6-3 아시아와 아프리카의 민족 운동','7-1':'7-1 냉전 체제와 제3 세계의 형성','7-2':'7-2 민주주의와 인권의 확산','7-3':'7-3 세계화와 지역 세계의 변화'};
+const CIR='①②③④⑤';
+let ITEMS=[],BYID={};
+const $=id=>document.getElementById(id);
+const KEY='histJokbo-v1';
+let S={learn:{},prac:{},wrong:{},atk:[],kh:[],step:0,f:{big:'all',mid:'all',src:'all',kind:'all',sec:'30'},mode:'learn'};
+function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);S=Object.assign(S,o);S.f=Object.assign({big:'all',mid:'all',src:'all',kind:'all',sec:'30'},o.f||{});}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function big(x){return x.u==='전범위'?'M':x.u[0]}
+function mid(x){return x.u.length>=3?x.u.slice(0,3):null}
+function ord(x){const p=x.u==='전범위'?[9,9,9]:x.u.split('-').map(Number);while(p.length<3)p.push(9);return p[0]*1e6+p[1]*1e4+p[2]*100+x.s*10}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function refOf(x){return SRC[x.s]+' · '+(x.u==='전범위'?x.t:x.u+' '+x.t)+' · '+x.n+'번'}
+function rangeItems(forTimed){const f=S.f;return ITEMS.filter(x=>{
+  if(f.big!=='all'&&big(x)!==f.big)return false;
+  if(f.mid!=='all'&&mid(x)!==f.mid)return false;
+  if(f.src!=='all'&&String(x.s)!==f.src)return false;
+  if(f.kind==='mc'&&x.k==='text')return false;
+  if(f.kind==='text'&&x.k!=='text')return false;
+  if(f.kind==='wrong'&&!S.wrong[x.id])return false;
+  if(forTimed&&x.k!=='mc')return false;
+  return true;})}
+function fillFilters(){
+  const fb=$('fBig');fb.innerHTML='<option value="all">전체</option>'+Object.entries(BIG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  fb.value=S.f.big;fillMid();
+  $('fSrc').innerHTML='<option value="all">전체</option>'+SRC.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+  $('fSrc').value=S.f.src;$('fKind').value=S.f.kind;$('fSec').value=S.f.sec;
+}
+function fillMid(){const b=S.f.big;const m=$('fMid');
+  const keys=Object.keys(MID).filter(k=>b==='all'||k[0]===b);
+  m.innerHTML='<option value="all">전체</option>'+keys.map(k=>`<option value="${k}">${MID[k]}</option>`).join('');
+  m.disabled=(b==='M');if(!keys.includes(S.f.mid))S.f.mid='all';m.value=S.f.mid;}
+['fBig','fMid','fSrc','fKind','fSec'].forEach(id=>$(id).addEventListener('change',e=>{
+  const k={fBig:'big',fMid:'mid',fSrc:'src',fKind:'kind',fSec:'sec'}[id];S.f[k]=e.target.value;if(id==='fBig')fillMid();save();restart();}));
+
+/* ---------- 공통 문제 화면 ---------- */
+let cur=null,locked=false,picked=new Set(),tStart=0;
+const IMG={},CH={};
+function chunk(id){const k=Math.floor(+id/20);if(!CH[k])CH[k]=fetch('c/'+k+'.json').then(r=>r.json()).then(d=>{for(const i in d)IMG[i]='data:image/webp;base64,'+d[i]}).catch(()=>{delete CH[k]});return CH[k]}
+function fillImg(x){const set=()=>{document.querySelectorAll('img[data-id="'+x.id+'"]').forEach(im=>{im.src=IMG[x.id]})};if(IMG[x.id])set();else chunk(x.id).then(set)}
+function imgHTML(x){setTimeout(()=>fillImg(x),0);return `<img class="qimg" data-id="${x.id}" alt="${x.n}번 문제 (불러오는 중)" onclick="if(this.src)zoomIt(this.src)">`}
+function zoomIt(src){$('zoomImg').src=src;$('zoom').classList.remove('hidden')}
+$('zoom').onclick=()=>$('zoom').classList.add('hidden');
+function preload(x){if(x&&!IMG[x.id])chunk(x.id)}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function correctSet(x){return new Set([...x.a].filter(c=>CIR.includes(c)))}
+function showQuestion(x,tagText,tagCls,onDone){
+  cur=x;locked=false;picked=new Set();tStart=Date.now();
+  $('tag').textContent=tagText;$('tag').className='tag '+(tagCls||'');
+  $('ref').textContent=refOf(x);$('fb').innerHTML='';$('actions').innerHTML='';
+  let h=imgHTML(x);
+  if(x.k==='text'){
+    h+=`<textarea id="ta" placeholder="답을 떠올리거나 적어 보세요 (채점은 정답을 본 뒤 직접 합니다)"></textarea>`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML='<button class="b" id="show">정답 보기</button>';
+    $('show').onclick=()=>{$('actions').innerHTML='<span class="muted">내 답이 맞았나요?</span><button class="b okb" id="mo">맞았어요</button><button class="b badb" id="mx">틀렸어요</button>';
+      $('fb').innerHTML=`<div class="fb neu"><div>정답</div><div class="ans">${esc(x.a)}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+      $('mo').onclick=()=>finish(true);$('mx').onclick=()=>finish(false);};
+  }else{
+    h+='<div class="opts">'+[...CIR].map((c,i)=>`<button class="opt" data-c="${c}">${c}</button>`).join('')+'</div>';
+    $('body').innerHTML=h;
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(locked)return;const c=b.dataset.c;
+      if(x.k==='multi'){b.classList.toggle('sel');b.classList.contains('sel')?picked.add(c):picked.delete(c);}
+      else{picked=new Set([c]);grade();}});
+    if(x.k==='multi')$('actions').innerHTML='<span class="muted">답이 여러 개인 문제입니다. 모두 고른 뒤 제출하세요.</span><button class="b" id="sub">제출</button>';
+    if($('sub'))$('sub').onclick=()=>{if(picked.size)grade()};
+    if(S.mode==='learn'){const d=document.createElement('button');d.className='b g';d.textContent='모르겠어요 (정답 보기)';d.onclick=()=>{if(!locked){picked=new Set();grade()}};$('actions').appendChild(d);}
+  }
+  function grade(){
+    locked=true;const cs=correctSet(x);
+    const ok=picked.size===cs.size&&[...picked].every(c=>cs.has(c));
+    document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const c=b.dataset.c;
+      if(cs.has(c))b.classList.add('right');else if(picked.has(c))b.classList.add('wrong');});
+    $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="ans">${ok?'정답입니다!':'틀렸습니다. 정답 '+esc(x.a)}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+    finish(ok,true);
+  }
+  function finish(ok,fromMc){
+    if(x.k==='text'){$('fb').querySelector('.fb').className='fb '+(ok?'ok':'bad');}
+    if(ok)delete S.wrong[x.id];else S.wrong[x.id]=1;
+    save();onDone(ok,(Date.now()-tStart)/1000);
+  }
+}
+function nextBtn(fn,label){const b=document.createElement('button');b.className='b';b.textContent=label||'다음 문제';b.onclick=fn;$('actions').innerHTML='';$('actions').appendChild(b);b.focus();}
+function setScore(label,num,unit,side,pct){$('scoreLabel').textContent=label;$('scoreNum').textContent=num;$('scoreUnit').textContent=unit;$('scoreSide').innerHTML=side||'';$('scoreBar').style.width=Math.max(0,Math.min(100,pct))+'%';}
+function emptyRange(){$('tag').textContent='';$('ref').textContent='';$('body').innerHTML='<p class="muted">고른 범위에 문제가 없습니다. 위에서 범위를 바꿔 주세요.</p>';$('fb').innerHTML='';$('actions').innerHTML='';}
+
+/* ---------- 학습 모드 ---------- */
+const GAP=[3,8,20,45];
+function L(id){return S.learn[id]||(S.learn[id]={b:-1,d:0,s:0})}
+function learnScore(r){const m=r.filter(x=>(S.learn[x.id]||{}).b>=2).length;setScore('학습 점수 (외운 문제)',m,' / '+r.length+'문항',`푼 문제 ${r.filter(x=>(S.learn[x.id]||{}).b>=0).length} · 오답 노트 ${Object.keys(S.wrong).length}`,r.length?m/r.length*100:0)}
+function learnNext(){
+  const r=rangeItems(false).sort((a,b)=>ord(a)-ord(b));$('banner').classList.add('hidden');
+  if(!r.length){learnScore(r);return emptyRange();}
+  learnScore(r);S.step++;
+  const due=r.filter(x=>{const s=S.learn[x.id];return s&&s.b>=0&&s.b<4&&s.d<=S.step}).sort((a,b)=>S.learn[a.id].d-S.learn[b.id].d);
+  let x=due[0],tag='복습',cls='t-review';
+  if(!x){x=r.find(x=>!S.learn[x.id]||S.learn[x.id].b<0);tag='새 문제';cls='t-new';}
+  if(!x){const rest=r.filter(x=>S.learn[x.id].b<4).sort((a,b)=>S.learn[a.id].d-S.learn[b.id].d);x=rest[0];tag='복습';cls='t-review';}
+  if(!x){$('banner').textContent='이 범위의 문제를 모두 외웠습니다! 실전 모드나 타임어택으로 확인해 보세요.';$('banner').classList.remove('hidden');x=shuffle(r.slice())[0];tag='전체 복습';}
+  if(S.wrong[x.id]&&cls!=='t-new'){tag='틀렸던 문제';cls='t-wrong';}
+  showQuestion(x,tag,cls,(ok)=>{const s=L(x.id);
+    if(ok){s.b=Math.min(4,s.b+1);s.d=S.step+GAP[Math.min(3,s.b)];}else{s.b=0;s.d=S.step+3;}
+    save();learnScore(r);nextBtn(learnNext);});
+  preload(r[r.indexOf(x)+1]);
+}
+
+/* ---------- 실전 모드 ---------- */
+let pq=[],pi=0;
+function pracScore(r){const ans=r.filter(x=>S.prac[x.id]!==undefined);const ok=ans.filter(x=>S.prac[x.id]===1).length;
+  setScore('실전 점수 (최근 결과 기준 맞힌 문제)',ok,' / '+r.length+'문항',`푼 문제 ${ans.length} · 정답률 ${ans.length?Math.round(ok/ans.length*100):0}%`,r.length?ok/r.length*100:0)}
+function pracStart(){const r=rangeItems(false);pq=shuffle(r.slice());pi=0;pracNext();}
+function pracNext(){const r=rangeItems(false);pracScore(r);if(!r.length)return emptyRange();
+  if(pi>=pq.length){$('banner').textContent='한 바퀴를 다 풀었습니다. 새로 섞어서 다시 시작합니다.';$('banner').classList.remove('hidden');pq=shuffle(r.slice());pi=0;}
+  else $('banner').classList.add('hidden');
+  const x=pq[pi++];preload(pq[pi]);
+  showQuestion(x,'실전 '+pi+' / '+pq.length,'',(ok)=>{S.prac[x.id]=ok?1:0;save();pracScore(r);nextBtn(pracNext);});}
+
+/* ---------- 타임어택 ---------- */
+let aq=[],ai=0,aRes=[],timerId=null,aT0=0;
+const GR=[[30,'SS'],[20,'S'],[15,'A'],[10,'B'],[6,'C'],[4,'D']];
+function grade(v){for(const[t,g]of GR)if(v>=t)return g;return '-'}
+function atkIntro(){clearInterval(timerId);const r=rangeItems(true);
+  const best=S.atk.length?Math.max(...S.atk.map(a=>a.v)):0;
+  setScore('타임어택 최고 점수',best.toFixed(1),' 점',best?'등급 '+grade(best):'',Math.min(100,best/30*100));
+  $('tag').textContent='타임어택';$('tag').className='tag t-atk';$('ref').textContent='';$('fb').innerHTML='';
+  $('body').innerHTML=`<p>고른 범위의 객관식 ${r.length}문제 중 무작위 20문제를 풉니다. 문제마다 ${S.f.sec}초가 주어지고, 시간이 지나면 틀린 것으로 칩니다.</p>`+(S.atk.length?'<table>'+S.atk.slice(-5).reverse().map(a=>`<tr><td>${a.d}</td><td>${a.c}/${a.n} 정답</td><td>${a.v.toFixed(1)}점</td><td>${grade(a.v)}</td></tr>`).join('')+'</table>':'');
+  $('actions').innerHTML='';if(!r.length)return;nextBtn(atkStart,'시작하기');}
+function atkStart(){const r=rangeItems(true);aq=shuffle(r.slice()).slice(0,20);ai=0;aRes=[];aT0=Date.now();atkNext();}
+function atkNext(){if(ai>=aq.length)return atkEnd();const x=aq[ai++];preload(aq[ai]);const T=+S.f.sec;
+  showQuestion(x,'타임어택 '+ai+' / '+aq.length,'t-atk',(ok,sec)=>{clearInterval(timerId);aRes.push({ok,sec:Math.min(sec,T)});
+    if(ok){setTimeout(atkNext,700);$('actions').innerHTML='';}else nextBtn(atkNext);});
+  const tb=document.createElement('div');tb.className='timer';tb.innerHTML='<div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tnum"></b>';$('body').prepend(tb);
+  const t0=Date.now();clearInterval(timerId);timerId=setInterval(()=>{const left=T-(Date.now()-t0)/1000;
+    if($('tbar'))$('tbar').style.width=Math.max(0,left/T*100)+'%';if($('tnum'))$('tnum').textContent=Math.max(0,Math.ceil(left))+'초';
+    if(left<=0&&!locked){clearInterval(timerId);locked=true;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(correctSet(x).has(b.dataset.c))b.classList.add('right')});
+      $('fb').innerHTML=`<div class="fb bad"><div class="ans">시간 초과! 정답 ${esc(x.a)}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+      S.wrong[x.id]=1;save();aRes.push({ok:false,sec:T});nextBtn(atkNext);}},100);}
+function atkEnd(){clearInterval(timerId);const n=aRes.length,c=aRes.filter(a=>a.ok).length,t=aRes.reduce((s,a)=>s+a.sec,0)/60;
+  const v=t?(c/t)*(c/n):0;const d=new Date();S.atk.push({d:(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),n,c,v});save();
+  $('body').innerHTML=`<div class="res"><div>정답 ${c} / ${n} · 푼 시간 ${(t*60).toFixed(0)}초</div><div>점수 <span class="big">${v.toFixed(1)}</span> · 등급 <b>${grade(v)}</b></div></div>`;
+  $('fb').innerHTML='';nextBtn(atkIntro,'처음 화면으로');}
+
+/* ---------- 카훗 연습 ---------- */
+const KC=['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf'],KS=['▲','◆','●','■','★'];
+let kq=[],ki=0,kScore=0,kStreak=0;
+function khIntro(){clearInterval(timerId);const r=rangeItems(true);const best=S.kh.length?Math.max(...S.kh.map(a=>a.p)):0;
+  setScore('카훗 연습 최고 점수',best,' 점','10문제 한 판',Math.min(100,best/10000*100));
+  $('tag').textContent='카훗 연습';$('tag').className='tag';$('ref').textContent='';$('fb').innerHTML='';
+  $('body').innerHTML=`<p>객관식 10문제를 카훗처럼 풉니다. 문제를 보고 ①~⑤에 해당하는 도형 버튼을 누르세요. 빨리 맞힐수록 점수가 높고(최대 1000점), 연속으로 맞히면 보너스가 붙습니다. 제한 시간 ${S.f.sec}초.</p><p class="muted">버튼 순서: ▲①  ◆②  ●③  ■④  ★⑤</p>`;
+  $('actions').innerHTML='';if(r.length)nextBtn(khStart,'시작하기');}
+function khStart(){kq=shuffle(rangeItems(true).slice()).slice(0,10);ki=0;kScore=0;kStreak=0;khNext();}
+function khNext(){if(ki>=kq.length)return khEnd();const x=kq[ki++];preload(kq[ki]);cur=x;locked=false;const T=+S.f.sec;
+  $('tag').textContent=`카훗 ${ki} / ${kq.length}`;$('tag').className='tag';$('ref').textContent=refOf(x);$('fb').innerHTML='';$('actions').innerHTML='';
+  $('body').innerHTML='<div class="timer"><div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tnum"></b></div>'+imgHTML(x)+
+    '<div class="kgrid">'+[0,1,2,3,4].map(i=>`<button class="ktile ${i===4?'k5':''}" data-c="${CIR[i]}" style="background:${KC[i]}"><span class="ks">${KS[i]}</span>${CIR[i]}</button>`).join('')+'</div>';
+  const t0=Date.now();const cs=correctSet(x);
+  const end=(c)=>{if(locked)return;locked=true;clearInterval(timerId);const el=(Date.now()-t0)/1000;const ok=c&&cs.has(c);
+    document.querySelectorAll('.ktile').forEach(b=>{b.disabled=true;if(cs.has(b.dataset.c))b.classList.add('right');else b.classList.add('dim')});
+    let pts=0;if(ok){kStreak++;pts=Math.round(1000*(1-el/T/2))+Math.min(500,(kStreak-1)*100);}else kStreak=0;kScore+=pts;
+    if(ok)delete S.wrong[x.id];else S.wrong[x.id]=1;save();
+    $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="ans">${ok?'정답! +'+pts+'점':(c?'틀렸습니다.':'시간 초과!')+' 정답 '+esc(x.a)}</div><div class="kpts">총점 ${kScore}${kStreak>1?' · 연속 '+kStreak:''}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+    nextBtn(khNext);};
+  document.querySelectorAll('.ktile').forEach(b=>b.onclick=()=>end(b.dataset.c));
+  clearInterval(timerId);timerId=setInterval(()=>{const left=T-(Date.now()-t0)/1000;if($('tbar'))$('tbar').style.width=Math.max(0,left/T*100)+'%';if($('tnum'))$('tnum').textContent=Math.max(0,Math.ceil(left))+'초';if(left<=0)end(null);},100);}
+function khEnd(){clearInterval(timerId);S.kh.push({p:kScore});save();const best=Math.max(...S.kh.map(a=>a.p));
+  setScore('카훗 연습 최고 점수',best,' 점','10문제 한 판',Math.min(100,best/10000*100));
+  $('body').innerHTML=`<div class="res">이번 판 점수 <span class="big">${kScore}</span></div>`;$('fb').innerHTML='';nextBtn(khIntro,'처음 화면으로');}
+
+/* ---------- 모드 전환 ---------- */
+function restart(){clearInterval(timerId);$('banner').classList.add('hidden');
+  const n=rangeItems(false).length;$('rangeInfo').textContent=`고른 범위: ${n}문항 (객관식 ${rangeItems(true).length})`;
+  $('lbSec').classList.toggle('hidden',!(S.mode==='atk'||S.mode==='kh'));
+  ({learn:learnNext,prac:pracStart,atk:atkIntro,kh:khIntro})[S.mode]();renderProg();}
+const MB={learn:'mLearn',prac:'mPrac',atk:'mAtk',kh:'mKh'};
+Object.entries(MB).forEach(([m,id])=>$(id).onclick=()=>{S.mode=m;Object.values(MB).forEach(i=>$(i).classList.toggle('on',i===id));save();restart();});
+function renderProg(){const rows=Object.keys(MID).map(k=>{const r=ITEMS.filter(x=>mid(x)===k||(x.u===k[0]&&false));const m=r.filter(x=>(S.learn[x.id]||{}).b>=2).length;return `<tr><td>${MID[k]}</td><td>${m} / ${r.length}</td></tr>`});
+  const o=ITEMS.filter(x=>mid(x)===null);const om=o.filter(x=>(S.learn[x.id]||{}).b>=2).length;
+  $('prog').innerHTML='<table><tr><td><b>단원별 외운 문제</b></td><td></td></tr>'+rows.join('')+`<tr><td>최상위 공략·모의고사 (대단원 전체)</td><td>${om} / ${o.length}</td></tr></table>`;}
+function twoClick(id,fn){const b=$(id);let armed=false,t;b.onclick=()=>{if(!armed){armed=true;const o=b.textContent;b.textContent='한 번 더 누르면 지워집니다';t=setTimeout(()=>{armed=false;b.textContent=o},3000);return}clearTimeout(t);armed=false;fn();b.textContent='지웠습니다';save();restart();}}
+twoClick('resetLearn',()=>{S.learn={};S.step=0});twoClick('resetPrac',()=>{S.prac={}});twoClick('resetWrong',()=>{S.wrong={}});twoClick('resetAtk',()=>{S.atk=[];S.kh=[]});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const k=e.key;if(/^[1-5]$/.test(k)){const b=document.querySelector(`.opt[data-c="${CIR[k-1]}"]:not(:disabled),.ktile[data-c="${CIR[k-1]}"]:not(:disabled)`);if(b)b.click();}});
+load();
+fetch('items.json').then(r=>r.json()).then(d=>{ITEMS=d;ITEMS.forEach(x=>BYID[x.id]=x);$('totN').textContent=ITEMS.length;fillFilters();
+  Object.values(MB).forEach(i=>$(i).classList.toggle('on',i===MB[S.mode]));restart();}).catch(()=>{$('body').innerHTML='<p>문제 자료를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+</script>
+</body>
+</html>
