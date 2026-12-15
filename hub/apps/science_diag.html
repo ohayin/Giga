@@ -18,7 +18,7 @@ main{max-width:680px;margin:0 auto;padding:14px}
 .btn.g{background:#e7eef8;color:var(--n)}
 .list{display:flex;flex-direction:column;gap:6px}.list button{text-align:left;border:1px solid var(--l);background:#fff;border-radius:8px;padding:10px;font-size:15px;cursor:pointer;color:inherit}
 .small{font-size:13px;color:#6b7785}.chip{display:inline-block;font-size:13px;border-radius:12px;padding:2px 9px;margin:2px;background:#fdecea;color:var(--bad)}
-</style></head><body>
+</style></head><body><a href="../index.html" style="position:fixed;right:12px;bottom:12px;z-index:99;background:#1f3a5f;color:#fff;text-decoration:none;border-radius:22px;padding:9px 14px;font:600 14px -apple-system,sans-serif;box-shadow:0 2px 8px #0003">🏠 통합본</a>
 <header><h1>과학 개념 진단 문제</h1><div class="prog"><i id="pb"></i></div><div class="meta" id="meta"></div></header>
 <main id="m"></main>
 <script>
@@ -39,7 +39,7 @@ function home(){S.ph='home';save();head();
  <button class="btn" onclick="start(null)">${S.q.length?'이어서 풀기':'전체 시작 ('+Q.length+'문항)'}</button></div>
  <div class="card"><h2>단원별</h2><div class="list">${UNITS.map(u=>{const ids=Q.map((q,i)=>[q,i]).filter(([q])=>q[0]===u);return `<button onclick="start('${u}')">${ids.every(([q,i])=>passed(i))?'✅':'⬜'} ${esc(u)} <span class="small">(${ids.length})</span></button>`}).join('')}
  <button onclick="missRev()">🔁 틀렸던 문제만 다시 (${Object.keys(S.miss).filter(k=>!k.startsWith('g')).length})</button>
- ${GEN?`<button onclick="genMode()">🧮 계산 무한 연습 (옴의 법칙·직렬·병렬, 숫자가 매번 바뀜)</button>`:''}</div></div>
+ ${GEN?`<button onclick="genMode()">♾ 무한 심화 문제 (회로 계산·혼합 회로·그래프·대전·검전기·전동기·혈액 순환·배설·호흡·소화 + 개념 섞기)</button><button onclick="genMode('nut')">🧪 영양소 검출 반응·색깔 무한 문제</button><button onclick="genMode('kid')">🫘 배설(여과·재흡수·분비·물질) 무한 문제</button><button onclick="genMode('enz')">🍚 소화 효소 완전 암기 무한 문제</button>`:''}</div></div>
  <div class="card"><h2>몰랐던 개념</h2>${weak().length?weak().map(w=>`<span class="chip">${esc(w)}</span>`).join(''):'<span class="small">아직 없어요.</span>'}
  <button class="btn g" id="rs" onclick="rst()">기록 초기화</button></div>`}
 let armed=false;function rst(){if(!armed){armed=true;$('rs').textContent='한 번 더 누르면 초기화';return}armed=false;S={c:{},miss:{},q:[],ph:'home',n:0,ok:0};save();home()}
@@ -59,21 +59,205 @@ function pick(n){let ok,right,exp;
  save();head();
  $('fb').innerHTML=`<div class="fb ${ok?'o':'x'}"><b>${ok?'정답!':'틀렸어요 — 정답 '+'①②③④⑤'[right]}</b>\n${ok?'':'📝 풀이\n'}${esc(exp)}${!ok&&!G?'\n\n(3문제 뒤에 다시 나와요. 두 번 연속 맞혀야 통과)':''}</div><button class="btn" id="nx" onclick="${G?'genNext()':'next()'}">다음 문제</button><button class="btn g" onclick="home()">처음 화면</button>`;$('nx').focus({preventScroll:true})}
 function done(){save();head();$('m').innerHTML=`<div class="card"><h2>이 범위 확인 끝! 🎉</h2><p>몰랐던 개념:</p>${weak().length?weak().map(w=>`<span class="chip">${esc(w)}</span>`).join(''):'<p>없어요. 완벽!</p>'}<button class="btn" onclick="missRev()">틀렸던 문제 다시 풀기</button><button class="btn g" onclick="home()">처음 화면</button></div>`}
-// 계산 생성기 (과학)
-function genMode(){S.ph='gen';save();genNext()}
-function nice(x){return Math.round(x*100)/100}
-function mk(ans,cands,unit){const set=[ans];for(const c of cands){const v=nice(c);if(v>0&&!set.includes(v))set.push(v);if(set.length===5)break}
- let k=2;while(set.length<5){const v=nice(ans*k);if(!set.includes(v))set.push(v);k++}
- const o=shuf(set);return{o:o.map(v=>v+' '+unit),a:o.indexOf(ans)}}
-function genNext(){head();const t=R(6);let stem,box='',r,e;
- if(t===0){const Rr=[1,2,3,4,5,6,10,20][R(8)],I=[0.5,1,1.5,2,3][R(5)],V=nice(Rr*I);stem=`저항이 ${Rr} Ω인 니크롬선에 ${V} V의 전압을 걸었다. 흐르는 전류의 세기는?`;r=mk(I,[V*Rr,Rr/V,I*2,I/2,V+Rr],'A');e=`옴의 법칙 I = V ÷ R\n= ${V} ÷ ${Rr} = ${I} A`}
- else if(t===1){const Rr=[2,3,4,5,10][R(5)],I=[0.5,1,2,3][R(4)],V=nice(Rr*I);stem=`저항 ${Rr} Ω에 ${I} A의 전류가 흐른다. 저항에 걸린 전압은?`;r=mk(V,[Rr/I,I/Rr,Rr+I,V*2,V/2],'V');e=`V = I × R\n= ${I} × ${Rr} = ${V} V`}
- else if(t===2){const I=[0.5,1,2,4][R(4)],Rr=[2,3,5,6][R(4)],V=nice(I*Rr);stem=`어떤 니크롬선에 ${V} V를 걸었더니 ${I} A가 흘렀다. 이 니크롬선의 저항은?`;r=mk(Rr,[V*I,I/V,Rr*2,Rr/2,V+I],'Ω');e=`R = V ÷ I\n= ${V} ÷ ${I} = ${Rr} Ω`}
- else if(t===3){const a=[1,2,3,4,5][R(5)],b=[2,3,5,6,10][R(5)],V=[6,12,15,30][R(4)],It=nice(V/(a+b));stem=`${a} Ω과 ${b} Ω 저항을 직렬연결하고 전체 ${V} V를 걸었다. 회로에 흐르는 전류는?`;r=mk(It,[V/a,V/b,V/a+V/b,V*(a+b),It*2],'A');e=`직렬: 전체 저항 = ${a} + ${b} = ${a+b} Ω\n전류 = ${V} ÷ ${a+b} = ${It} A\n(직렬은 각 저항에 흐르는 전류가 모두 같아요)`}
- else if(t===4){const a=[1,2,3,4][R(4)],b=[2,5,6,10][R(4)],V=[2,6,10,12][R(4)],Ia=nice(V/a),Ib=nice(V/b);stem=`${a} Ω과 ${b} Ω 저항을 병렬연결하고 전원 전압 ${V} V를 걸었다. 회로 전체에 흐르는 전류는?`;r=mk(nice(Ia+Ib),[Ia,Ib,V/(a+b),Ia*2,(Ia+Ib)/2],'A');e=`병렬: 각 저항에 전체 전압 ${V} V가 그대로 걸려요.\n${a} Ω: ${V} ÷ ${a} = ${Ia} A\n${b} Ω: ${V} ÷ ${b} = ${Ib} A\n전체 전류 = 합 = ${nice(Ia+Ib)} A`}
- else{const a=[1,2][R(2)],b=[3,4,5][R(3)];stem=`${a} Ω과 ${b} Ω 저항을 병렬연결했다. ${a} Ω에 흐르는 전류 : ${b} Ω에 흐르는 전류는?`;
-  const ans=`${b} : ${a}`,set=shuf([ans,`${a} : ${b}`,'1 : 1',`${a+b} : ${a}`,`${b} : ${a+b}`]);r={o:set,a:set.indexOf(ans)};e=`병렬에서는 전압이 같으므로 전류는 저항에 반비례해요.\n${a} Ω : ${b} Ω = ${a} : ${b} → 전류는 ${b} : ${a}\n(최상위: 2Ω·5Ω 병렬 → 5 : 2)`}
- G={a:r.a,e};render('🧮 계산 무한 연습',stem,box,r.o)}
+// ===== 과학 무한 문제 생성기 (심화) =====
+function fx(x){return Math.round(x*1000)/1000}
+function pack(ans,cands,unit){unit=unit||'';const set=[fx(ans)];for(const c of cands){const v=fx(c);if(isFinite(v)&&v>0&&!set.includes(v))set.push(v);if(set.length===5)break}
+ let k=2;while(set.length<5){const v=fx(ans*k+k);if(!set.includes(v))set.push(v);k++}
+ const o=shuf(set);return{o:o.map(v=>v+(unit?' '+unit:'')),a:o.indexOf(fx(ans))}}
+function packS(ans,wrongs){const set=[ans];for(const w of wrongs){if(!set.includes(w))set.push(w);if(set.length===5)break}
+ const o=shuf(set);return{o,a:o.indexOf(ans)}}
+const pickA=a=>a[R(a.length)];
+const GENS=[
+// 1. 직렬 3저항 전압 분배
+()=>{const r=[pickA([1,2,3]),pickA([2,4,5]),pickA([3,6,10])],I=pickA([0.5,1,2]),V=fx(I*(r[0]+r[1]+r[2])),k=R(3),Vk=fx(I*r[k]);
+ const p=pack(Vk,[V,V/3,I*r[(k+1)%3],I*r[(k+2)%3],V-Vk],'V');
+ return{kind:'직렬 · 전압 분배',stem:`${r[0]} Ω, ${r[1]} Ω, ${r[2]} Ω 저항을 직렬연결하고 전원 전압 ${V} V를 걸었다. ${r[k]} Ω 저항에 걸리는 전압은?`,...p,
+ e:`① 직렬 전체 저항 = ${r[0]}+${r[1]}+${r[2]} = ${r[0]+r[1]+r[2]} Ω\n② 전류(모두 같음) = ${V} ÷ ${r[0]+r[1]+r[2]} = ${I} A\n③ ${r[k]} Ω에 걸리는 전압 = ${I} × ${r[k]} = ${Vk} V\n💡 직렬에서는 저항이 클수록 전압이 많이 걸려요(전압 ∝ 저항).`}},
+// 2. 병렬 3저항 (최상위형)
+()=>{const r=pickA([[0.25,0.5,1],[1,2,4],[2,3,6],[1,2,2],[3,6,6]]),V=pickA([1,2,6,12]),I=r.map(x=>fx(V/x)),T=fx(I[0]+I[1]+I[2]),ask=R(2);
+ if(ask===0){const p=pack(T,[I[0],V/(r[0]+r[1]+r[2]),T/2,I[1]+I[2],T*2],'A');
+  return{kind:'병렬 · 전체 전류 (최상위)',stem:`저항 A ${r[0]} Ω, B ${r[1]} Ω, C ${r[2]} Ω을 전압 ${V} V인 전원에 병렬연결했다. 전원에서 나오는 전체 전류는?`,...p,
+  e:`병렬은 각 저항에 전원 전압 ${V} V가 그대로 걸려요.\nA: ${V}÷${r[0]} = ${I[0]} A\nB: ${V}÷${r[1]} = ${I[1]} A\nC: ${V}÷${r[2]} = ${I[2]} A\n전체 전류 = 합 = ${T} A`}}
+ const p=packS(`${I[0]} : ${I[1]} : ${I[2]}`,[`${r[0]} : ${r[1]} : ${r[2]}`,`1 : 1 : 1`,`${I[2]} : ${I[1]} : ${I[0]}`,`${r[2]} : ${r[0]} : ${r[1]}`,`${I[1]} : ${I[0]} : ${I[2]}`]);
+ return{kind:'병렬 · 전류 비',stem:`A ${r[0]} Ω, B ${r[1]} Ω, C ${r[2]} Ω을 ${V} V 전원에 병렬연결했다. A : B : C에 흐르는 전류의 비는?`,...p,
+ e:`병렬 → 전압이 같으니 전류 = 전압 ÷ 저항 (저항에 반비례)\nA ${I[0]} A, B ${I[1]} A, C ${I[2]} A → ${I[0]} : ${I[1]} : ${I[2]}`}},
+// 3. 혼합 (병렬 두 개 + 직렬 하나), 7:5:2형
+()=>{const b=pickA([2,3,6]),c=pickA([3,6,2]).valueOf();const B=b,C=(c===b?b*2:c);const a=pickA([1,2,3]);const Rp=fx(B*C/(B+C));
+ const I=pickA([1,2,3]);const Rt=fx(a+Rp),V=fx(I*Rt),Vp=fx(I*Rp),Ib=fx(Vp/B),Ic=fx(Vp/C),ask=R(3);
+ const box=`전원 —[A ${a} Ω]— (B ${B} Ω ∥ C ${C} Ω) — 전원\n(A는 직렬, B와 C는 서로 병렬)`;
+ const base=`① B∥C 합성 저항 = (${B}×${C})÷(${B}+${C}) = ${Rp} Ω\n② 전체 저항 = ${a} + ${Rp} = ${Rt} Ω\n③ 전체 전류(=A의 전류) = ${V} ÷ ${Rt} = ${I} A\n④ 병렬 부분 전압 = ${I} × ${Rp} = ${Vp} V\n⑤ B: ${Vp}÷${B} = ${Ib} A, C: ${Vp}÷${C} = ${Ic} A (합 ${fx(Ib+Ic)} A = A의 전류 ✔)`;
+ if(ask===0){const p=pack(I,[V/a,Ib,Ic,V/(a+B+C),I*2],'A');return{kind:'혼합 회로 · 직렬 저항의 전류',stem:`그림과 같이 연결하고 전원 전압 ${V} V를 걸었다. A에 흐르는 전류는?`,box,...p,e:base}}
+ if(ask===1){const p=pack(Ib,[Ic,I,V/B,Ib*2,I/2],'A');return{kind:'혼합 회로 · 병렬 가지 전류',stem:`그림과 같이 연결하고 전원 전압 ${V} V를 걸었다. B에 흐르는 전류는?`,box,...p,e:base}}
+ const g=(x,y)=>y?g(y,x%y):x;const m=1000,ia=Math.round(I*m),ib=Math.round(Ib*m),ic=Math.round(Ic*m),d=g(g(ia,ib),ic);
+ const ans=`${ia/d} : ${ib/d} : ${ic/d}`;const p=packS(ans,[`${ib/d} : ${ia/d} : ${ic/d}`,`1 : 1 : 1`,`${a} : ${B} : ${C}`,`${ia/d} : ${ic/d} : ${ib/d}`,`${(ib+ic)/d} : ${ib/d} : ${ib/d}`]);
+ return{kind:'혼합 회로 · 전류 비 (최상위)',stem:`그림과 같이 연결했을 때 A : B : C에 흐르는 전류의 비는?`,box,...p,e:base+`\n→ ${ans}`}},
+// 4. 저항과 길이·단면적
+()=>{const L=pickA([2,3,4]),A=pickA([1,2,3]);const f=fx(L/A);const ans=f;const p=pack(ans,[L*A,A/L,L,1/L,f*2],'배');
+ return{kind:'저항 · 길이와 단면적',stem:`같은 재질의 니크롬선에서 길이를 ${L}배, 단면적을 ${A}배로 하면 저항은 처음의 몇 배가 되는가?`,...p,
+ e:`저항 ∝ 길이, 저항 ∝ 1/단면적\n= ${L} ÷ ${A} = ${f}배\n같은 전압이면 전류는 ${fx(1/f)}배(반비례)가 돼요.`}},
+// 5. 전압-전류 그래프 해석
+()=>{const ra=pickA([2,3,5]),rb=pickA([4,6,10].filter(x=>x!==ra));const V=pickA([6,12,30]);const ia=fx(V/ra),ib=fx(V/rb);const ask=R(2);
+ const box=`전압-전류 그래프 (원점을 지나는 직선)\n니크롬선 A: ${V} V일 때 ${ia} A\n니크롬선 B: ${V} V일 때 ${ib} A\n(같은 재질, 같은 굵기)`;
+ if(ask===0){const p=pack(fx(ra/rb),[rb/ra,ia/ib,1,ra*rb],'');return{kind:'그래프 해석',stem:'A의 저항은 B의 저항의 몇 배인가?',box,...p,e:`저항 = 전압 ÷ 전류\nA: ${V}÷${ia} = ${ra} Ω, B: ${V}÷${ib} = ${rb} Ω\n${ra} ÷ ${rb} = ${fx(ra/rb)}배`}}
+ const longer=ra>rb?'B':'A';const ans=`A의 기울기가 더 크고, ${longer==='B'?'B':'A'}가 더 길다`;
+ const p=packS(`기울기가 큰 쪽(${ia>ib?'A':'B'})이 저항이 작고, 더 긴 것은 ${ra>rb?'A':'B'}`,[`기울기가 큰 쪽(${ia>ib?'A':'B'})이 저항이 크고, 더 긴 것은 ${ia>ib?'A':'B'}`,`두 저항은 같다`,`기울기가 작은 쪽이 저항이 작다`,`더 긴 것은 ${ra>rb?'B':'A'}`]);
+ return{kind:'그래프 해석 (최상위)',stem:'A, B에 대한 설명으로 옳은 것은?',box,...p,e:`기울기 = 전류/전압 = 1/저항 → 기울기가 크면 저항이 작아요.\nA ${ra} Ω, B ${rb} Ω → 저항이 큰 ${ra>rb?'A':'B'}가 더 길어요(저항 ∝ 길이).`}},
+// 6. 전지 직렬
+()=>{const n=pickA([2,3,4]),r=pickA([1,2,3,6]);const V=fx(1.5*n),I=fx(V/r);const p=pack(I,[1.5/r,V*r,I/n,I*n,1.5*r],'A');
+ return{kind:'전지 직렬연결',stem:`1.5 V 전지 ${n}개를 (+)극과 (-)극이 번갈아 이어지도록 직렬연결하고 ${r} Ω 저항을 연결했다. 흐르는 전류는?`,...p,
+ e:`전지 직렬 → 전압이 더해져요: 1.5 × ${n} = ${V} V\n전류 = ${V} ÷ ${r} = ${I} A\n(전지 개수↑ → 전압↑ → 전류↑ → 전구가 더 밝아요)`}},
+// 7. 전구 밝기 비교 (같은 전구)
+()=>{const t=R(4);const S=[
+ {box:'전구 A — 전구 B (직렬)',q:'전구 B를 빼내면 전구 A는?',ans:'꺼진다',w:['더 밝아진다','더 어두워진다','밝기 변화 없다','깜빡인다'],e:'직렬은 전류가 지나는 길이 하나뿐이라 하나를 빼면 회로가 끊겨 모두 꺼져요.'},
+ {box:'전구 A ∥ 전구 B (병렬)',q:'전구 B를 빼내면 전구 A는?',ans:'밝기 변화 없다',w:['꺼진다','더 밝아진다','더 어두워진다','2배 밝아진다'],e:'병렬은 각 전구에 전원 전압이 그대로 걸려 서로 영향이 없어요. (전체 전류는 줄어들어요)'},
+ {box:'전구 A — (전구 B ∥ 전구 C)\nA는 직렬, B와 C는 병렬 (모두 같은 전구)',q:'가장 밝은 전구는?',ans:'A',w:['B','C','B와 C','모두 같다'],e:'A에는 전체 전류가 흐르고, B·C는 그 전류를 반씩 나눠요. → A가 가장 밝고 B = C.'},
+ {box:'전구 A — (전구 B ∥ 전구 C)\nA는 직렬, B와 C는 병렬 (모두 같은 전구)',q:'전구 C를 빼내면 전구 A의 밝기는?',ans:'어두워진다',w:['밝아진다','변화 없다','꺼진다','B도 꺼진다'],e:'C를 빼면 병렬 부분 저항이 커져(R/2 → R) 전체 저항↑ → 전체 전류↓ → A가 어두워져요. (B는 오히려 밝아져요)'}][t];
+ const p=packS(S.ans,S.w);return{kind:'전구 밝기 추론',stem:S.q,box:S.box,...p,e:S.e}},
+// 8. 대전 추론 (대전열 무작위)
+()=>{const M=shuf(['털가죽','유리','명주','고무풍선','플라스틱','에보나이트','나무','종이']).slice(0,4);
+ const box=`전자를 잃기 쉬운 순서: ${M.join(' > ')}`;const i=R(3),j=i+1+R(3-i);const x=M[i],y=M[j];
+ const t=R(2);if(t===0){const ans=`${x} (+), ${y} (-)`;const p=packS(ans,[`${x} (-), ${y} (+)`,`둘 다 (+)`,`둘 다 (-)`,`둘 다 대전되지 않는다`]);
+  return{kind:'대전 추론',stem:`${x}과(와) ${y}을(를) 마찰했을 때 각각 띠는 전하는?`,box,...p,e:`앞쪽일수록 전자를 잘 잃어요. ${x}가 앞 → 전자를 잃어 (+), ${y}는 전자를 얻어 (-).`}}
+ const k=R(4),z=M[k],u=M[(k+1)%4];if(z===x){return GENS[7]()}
+ // x를 z로, y를 z로 문지름
+ const cx=M.indexOf(x)<M.indexOf(z)?'+':'-',cy=M.indexOf(y)<M.indexOf(z)?'+':'-';const same=cx===cy;
+ const ans=same?'서로 밀어낸다':'서로 끌어당긴다';const p=packS(ans,[same?'서로 끌어당긴다':'서로 밀어낸다','힘이 작용하지 않는다','하나만 대전되어 움직이지 않는다','회전한다']);
+ if(z===y) return GENS[7]();
+ return{kind:'대전 추론 (최상위)',stem:`${z}(으)로 문지른 ${x}과(와) ${z}(으)로 문지른 ${y}을(를) 가까이 하면?`,box,...p,e:`${x}와 ${z}: ${cx==='+'?x+'가 앞 → '+x+' (+)':z+'가 앞 → '+x+' (-)'}\n${y}와 ${z}: ${cy==='+'?y+'가 앞 → '+y+' (+)':z+'가 앞 → '+y+' (-)'}\n→ ${same?'같은':'다른'} 종류 전하 → ${ans}`}},
+// 9. 검전기 상황
+()=>{const s=pickA([
+ {q:'대전되지 않은 검전기에 (+)대전체를 가까이 할 때 금속박의 전하와 변화는?',ans:'금속박 (+), 벌어진다',w:['금속박 (-), 벌어진다','금속박 (+), 오므라든다','변화 없다','금속판 (+), 오므라든다'],e:'(+)대전체가 전자를 끌어당겨 전자가 금속판으로 → 금속판 (-), 금속박 (+) → 척력으로 벌어짐.'},
+ {q:'(-)대전체를 가까이 한 검전기의 금속판에 손을 댔다가 손을 먼저 떼고 대전체를 치우면?',ans:'검전기 전체가 (+)로 대전되어 금속박이 벌어진다',w:['원래대로 오므라든다','검전기가 (-)로 대전된다','금속박만 (-)가 된다','금속판만 (+)가 되고 금속박은 중성'],e:'손을 대면 밀려난 전자가 손으로 빠져나감 → 손을 떼고 대전체를 치우면 전자가 부족 → 전체 (+), 금속박 벌어짐.'},
+ {q:'(-)로 대전된 검전기에 (-)대전체를 가까이 하면 금속박은?',ans:'더 벌어진다',w:['오므라든다','변화 없다','오므라들었다가 다시 벌어진다','떨어진다'],e:'(-)대전체가 금속판의 전자를 금속박 쪽으로 더 밀어내 금속박의 (-)가 많아져 더 벌어져요.'},
+ {q:'(-)로 대전된 검전기에 (+)대전체를 가까이 하면 금속박은?',ans:'오므라든다',w:['더 벌어진다','변화 없다','(+)로 바뀌며 더 벌어진다','떨어진다'],e:'(+)대전체가 금속박의 전자를 금속판 쪽으로 끌어당겨 금속박의 (-)가 줄어 오므라들어요.'},
+ {q:'대전체를 검전기에 가까이 했다가 점점 멀리하면 금속박은?',ans:'점점 오므라든다',w:['점점 더 벌어진다','변화 없다','갑자기 떨어진다','대전체 전하에 따라 다르다'],e:'멀어질수록 유도되는 전하의 양이 줄어 척력이 약해져요.'}]);
+ const p=packS(s.ans,s.w);return{kind:'검전기 추론',stem:s.q,...p,e:s.e}},
+// 10. 전동기·코일 조건 조합
+()=>{const flipI=R(2),flipM=R(2),k=pickA([1,2,3]),km=pickA([1,2]);const dirSame=(flipI+flipM)%2===0;const faster=k>1||km>1;
+ const ch=[];if(flipI)ch.push('전류의 방향을 반대로');if(flipM)ch.push('자석의 N극과 S극을 바꿔서');if(k>1)ch.push(`전류의 세기를 ${k}배로`);if(km>1)ch.push('더 센 자석으로');if(!ch.length)ch.push('아무것도 바꾸지 않고');
+ const ans=`${dirSame?'같은 방향':'반대 방향'}, ${faster?'더 빠르게':'같은 빠르기로'}`;const all=['같은 방향, 더 빠르게','같은 방향, 같은 빠르기로','반대 방향, 더 빠르게','반대 방향, 같은 빠르기로','회전하지 않는다'];
+ const p=packS(ans,all.filter(x=>x!==ans));return{kind:'전동기 추론',stem:`회전하던 전동기에서 ${ch.join(', ')} 했다. 코일은?`,...p,
+ e:`방향: 전류·자석 중 하나만 바꾸면 반대, 둘 다 바꾸면 원래 방향 → ${dirSame?'같은':'반대'} 방향\n빠르기: 전류가 세거나 자석이 셀수록 힘↑ → ${faster?'더 빠르게':'같은 빠르기'}`}},
+// 11. 혈액 순환 경로
+()=>{const cyc=['좌심실','대동맥','온몸 모세혈관','대정맥','우심방','우심실','폐동맥','폐 모세혈관','폐정맥','좌심방'];
+ const s=R(10),len=4+R(2),path=[...Array(len)].map((_,i)=>cyc[(s+i)%10]);const ans=path.join(' → ');
+ const w=[shuf(path).join(' → '),[...path].reverse().join(' → '),path.map((x,i)=>i===1?cyc[(s+6)%10]:x).join(' → '),path.map(x=>x.replace('폐','대').replace('대대','대')).join(' → ')];
+ const p=packS(ans,w.filter(x=>x!==ans).concat([cyc.slice(0,len).join(' → ')]));
+ return{kind:'혈액 순환 경로',stem:`${path[0]}에서 출발한 혈액이 ${path[len-1]}에 이르는 경로로 옳은 것은?`,...p,
+ e:`전체 순환: 좌심실 → 대동맥 → 온몸 모세혈관 → 대정맥 → 우심방 → 우심실 → 폐동맥 → 폐 모세혈관 → 폐정맥 → 좌심방 → (좌심실)\n💡 심실에서 나가는 건 동맥, 심방으로 들어오는 건 정맥.`}},
+// 12. 산소 많은 혈액
+()=>{const rich=['폐정맥','좌심방','좌심실','대동맥'],poor=['대정맥','우심방','우심실','폐동맥'];const t=R(2);
+ const ans=t?pickA(rich):pickA(poor);const others=shuf(t?poor:rich).slice(0,4);const p=packS(ans,others);
+ return{kind:'혈액 순환 · 산소',stem:`다음 중 ${t?'산소가 많은':'산소가 적고 이산화 탄소가 많은'} 혈액이 흐르는 곳은?`,...p,
+ e:`산소 많음(폐를 지난 뒤): 폐정맥 → 좌심방 → 좌심실 → 대동맥\n산소 적음(온몸을 지난 뒤): 대정맥 → 우심방 → 우심실 → 폐동맥\n💡 '폐정맥·폐동맥'은 이름과 반대로 기억!`}},
+// 13. 오줌 생성 단계
+()=>{const sub=pickA([['포도당','여과 O, 100% 재흡수 → 오줌에 없음'],['아미노산','여과 O, 100% 재흡수 → 오줌에 없음'],['단백질','크기가 커서 여과되지 않음 → 오줌에 없음'],['혈구','크기가 커서 여과되지 않음 → 오줌에 없음'],['요소','여과 O, 약 50%만 재흡수 → 오줌에 많음'],['물','여과 O, 약 99% 재흡수 → 오줌에 일부']]);
+ const ans=sub[1];const all=['여과 O, 100% 재흡수 → 오줌에 없음','크기가 커서 여과되지 않음 → 오줌에 없음','여과 O, 약 50%만 재흡수 → 오줌에 많음','여과 O, 약 99% 재흡수 → 오줌에 일부','여과 X, 분비만 됨 → 오줌에 많음'];
+ const p=packS(ans,all.filter(x=>x!==ans));return{kind:'오줌 생성',stem:`건강한 사람의 콩팥에서 '${sub[0]}'의 이동으로 옳은 것은?`,...p,
+ e:`여과(토리→보먼주머니): 작은 물질만(물·요소·포도당·아미노산·무기염류), 혈구·단백질 X\n재흡수(세뇨관→모세혈관): 포도당·아미노산 100%, 물 99%, 요소 약 50%\n분비(모세혈관→세뇨관): 남은 노폐물`}},
+// 14. 호흡 운동 조합
+()=>{const st=pickA([['가로막이 내려간다','들숨'],['갈비뼈가 올라간다','들숨'],['흉강의 부피가 작아진다','날숨'],['폐 안의 압력이 대기압보다 낮아진다','들숨'],['가로막이 올라간다','날숨'],['폐 안의 압력이 대기압보다 높아진다','날숨'],['모형의 고무막을 아래로 당긴다','들숨'],['모형의 고무막을 밀어 올린다','날숨']]);
+ const isIn=st[1]==='들숨';const ans=isIn?'공기가 몸 밖에서 폐로 들어온다':'공기가 폐에서 몸 밖으로 나간다';
+ const p=packS(ans,[isIn?'공기가 폐에서 몸 밖으로 나간다':'공기가 몸 밖에서 폐로 들어온다','공기가 이동하지 않는다','폐가 스스로 수축한다','심장이 수축한다']);
+ return{kind:'호흡 운동',stem:`'${st[0]}'일 때 일어나는 일로 옳은 것은?`,...p,e:`${st[0]} → ${st[1]}\n들숨: 가로막↓·갈비뼈↑ → 흉강·폐 부피↑ → 폐 압력↓ → 공기 들어옴\n날숨: 모두 반대`}},
+// 15. 소화 산물/효소
+()=>{const z=pickA([['녹말','침의 아밀레이스','엿당','포도당','입'],['단백질','펩신','폴리펩타이드','아미노산','위'],['지방','라이페이스','(중간 산물 없음)','지방산과 모노글리세리드','작은창자']]);const t=R(2);
+ if(t===0){const ans=z[3];const p=packS(ans,['포도당','아미노산','지방산과 모노글리세리드','엿당','폴리펩타이드'].filter(x=>x!==ans));return{kind:'소화 · 최종 산물',stem:`${z[0]}의 최종 소화 산물은?`,...p,e:`녹말 → 포도당 / 단백질 → 아미노산 / 지방 → 지방산 + 모노글리세리드\n(${z[0]}은 ${z[4]}에서 ${z[1]}의 작용으로 소화가 시작돼요)`}}
+ const ans=z[4];const p=packS(ans,['입','위','작은창자','큰창자','간'].filter(x=>x!==ans));return{kind:'소화 · 시작 위치',stem:`${z[0]}의 소화가 처음 시작되는 곳은?`,...p,e:`녹말: 입(아밀레이스) / 단백질: 위(펩신) / 지방: 작은창자(라이페이스, 쓸개즙 도움)`}},
+// 16. 소비 전력·에너지
+()=>{const P=pickA([10,20,60,100,500,1000]),t=pickA([2,5,10,60]);const E=P*t;const p=pack(E,[P/t,P+t,E/10,E*2],'J');
+ return{kind:'소비 전력',stem:`소비 전력이 ${P} W인 전기 기구를 ${t}초 동안 사용했을 때 사용한 전기 에너지는?`,...p,e:`소비 전력 = 1초 동안 쓰는 전기 에너지(W = J/s)\n${P} W × ${t} 초 = ${E} J`}},
+];
+function genNext(){head();let g;
+ if(Math.random()<0.25){const i=R(Q.length),q=Q[i],o=shuf([0,1,2,3,4]);g={kind:'개념 섞기 · '+q[0],stem:q[2],box:q[3],o:o.map(j=>q[4][j]),a:o.indexOf(q[5]-1),e:q[6]}}
+ else{let t=0;do{g=GENS[R(GENS.length)]();t++}while((!g||g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20)}
+ G={a:g.a,e:g.e};render('♾ 무한 심화 · '+g.kind,g.stem,g.box||'',g.o)}
+// ===== 영양소 검출 전용 =====
+const NUT=[['녹말','아이오딘-아이오딘화 칼륨 용액','청람색','가열 X'],['단백질','뷰렛 용액','보라색','가열 X'],['지방','수단 Ⅲ 용액','선홍색','가열 X'],['당','베네딕트 용액','황적색','가열 O (80~90℃ 물)']];
+const NUTE='녹말 → 아이오딘-아이오딘화 칼륨 용액 → 청람색\n단백질 → 뷰렛 용액(5% 수산화 나트륨 + 1% 황산 구리) → 보라색\n지방 → 수단 Ⅲ 용액 → 선홍색\n당 → 베네딕트 용액 + 가열 → 황적색\n💡 외우기: 녹아청 · 단뷰보 · 지수선 · 당베황(가열!)';
+const FOODS=[['쌀 음료수',['녹말','당']],['두유',['단백질','지방']],['식용유',['지방']],['증류수',[]],['우유',['단백질','지방','당']],['달걀흰자',['단백질']],['감자즙',['녹말']],['포도 주스',['당']],['밥',['녹말']],['사이다',['당']],['콩',['단백질','지방']]];
+const NGENS=[
+()=>{const n=pickA(NUT),t=R(6),names=NUT.map(x=>x[0]),sols=NUT.map(x=>x[1]),cols=NUT.map(x=>x[2]).concat(['붉은색']);
+ if(t===0){const p=packS(n[1],sols.filter(x=>x!==n[1]).concat(['석회수']));return{kind:'영양소 검출 · 용액',stem:`${n[0]}을(를) 검출하는 용액은?`,...p,e:NUTE}}
+ if(t===1){const p=packS(n[2],cols.filter(x=>x!==n[2]));return{kind:'영양소 검출 · 색',stem:`${n[1]}이(가) ${n[0]}과(와) 반응했을 때 나타나는 색은?`,...p,e:NUTE}}
+ if(t===2){const p=packS(n[0],names.filter(x=>x!==n[0]).concat(['물']));return{kind:'영양소 검출 · 색 → 영양소',stem:`검출 용액을 떨어뜨렸더니 ${n[2]}이 나타났다. 들어 있는 영양소는?`,...p,e:NUTE}}
+ if(t===3){const p=packS('당',['녹말','단백질','지방','모두 가열 필요']);return{kind:'영양소 검출 · 가열',stem:'검출 과정에서 반드시 가열해야 하는 영양소는?',...p,e:NUTE}}
+ if(t===4){const ans=`${n[0]} – ${n[1]} – ${n[2]}`;const w=[];NUT.forEach((x,i)=>{const y=NUT[(i+1)%4];w.push(`${x[0]} – ${y[1]} – ${x[2]}`);w.push(`${x[0]} – ${x[1]} – ${y[2]}`)});
+  const p=packS(ans,shuf(w));return{kind:'영양소 검출 · 연결',stem:'영양소 – 검출 용액 – 색 변화의 연결이 옳은 것은?',...p,e:NUTE}}
+ const p=packS('5% 수산화 나트륨 수용액과 1% 황산 구리 수용액',['아이오딘과 아이오딘화 칼륨','베네딕트 용액과 증류수','수단 Ⅲ와 에탄올','석회수와 증류수']);return{kind:'영양소 검출 · 뷰렛',stem:'단백질 검출 용액(뷰렛 반응)에 사용하는 두 용액은?',...p,e:NUTE}},
+()=>{const f=pickA(FOODS);const t=R(2);
+ if(t===0){const all=NUT.map(x=>x[0]);const has=f[1];const res=NUT.map(x=>`${x[1].split(' ')[0].replace('아이오딘-아이오딘화','아이오딘')} ${has.includes(x[0])?'O':'X'}`).join(', ');
+  const ans=has.length?has.join(', '):'없음';const cand=['녹말','단백질','지방','당','녹말, 당','단백질, 지방','단백질, 지방, 당','없음','녹말, 단백질'];
+  const p=packS(ans,shuf(cand.filter(x=>x!==ans)));
+  return{kind:'영양소 검출 · 결과 해석',stem:`어떤 음식물의 검출 결과가 다음과 같았다. 들어 있는 영양소는?`,box:NUT.map(x=>`${x[1]}: ${has.includes(x[0])?x[2]+'으로 변함':'변화 없음'}`).join('\n'),...p,e:NUTE+`\n→ 색이 변한 용액의 영양소만 들어 있어요. (예: ${f[0]})`}}
+ const sol=NUT.filter(x=>f[1].includes(x[0])).map(x=>x[1].split(' ')[0]);const ans=sol.length?sol.join(', ')+' 용액':'색이 변하는 용액 없음';
+ const W=['아이오딘-아이오딘화 칼륨 용액','뷰렛 용액','수단 Ⅲ 용액','베네딕트 용액','뷰렛, 수단 Ⅲ 용액','아이오딘-아이오딘화, 베네딕트 용액','색이 변하는 용액 없음','아이오딘-아이오딘화, 뷰렛 용액'];
+ const p=packS(ans,shuf(W.filter(x=>x!==ans)));return{kind:'영양소 검출 · 음식',stem:`${f[0]}에 들어 있는 영양소가 [${f[1].join(', ')||'없음'}]일 때 색이 변하는 검출 용액을 모두 고르면?`,...p,e:NUTE}},
+];
+let ONLY=null;
+function genMode(m){ONLY=m||null;S.ph='gen';save();genNext()}
+const _gn=genNext;
+genNext=function(){if(ONLY==='nut'){head();let g,t=0;do{g=NGENS[R(NGENS.length)]();t++}while((g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20);G={a:g.a,e:g.e};render('🧪 영양소 검출 무한 · '+g.kind,g.stem,g.box||'',g.o);return}
+ if(Math.random()<0.12){let g,t=0;do{g=NGENS[R(NGENS.length)]();t++}while((g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20);head();G={a:g.a,e:g.e};render('♾ 무한 심화 · '+g.kind,g.stem,g.box||'',g.o);return}
+ _gn()}
+
+// ===== 배설(여과·재흡수·분비) 전용 =====
+const KIDE='여과: 토리 → 보먼주머니 (크기가 작은 물·요소·포도당·아미노산·무기염류만, 혈구·단백질 X)\n재흡수: 세뇨관 → 모세혈관 (포도당·아미노산 100%, 물 약 99%, 무기염류 일부, 요소 약 50%)\n분비: 모세혈관 → 세뇨관 (여과되지 않고 혈액에 남은 노폐물)\n오줌 경로: 토리 → 보먼주머니 → 세뇨관 → 콩팥깔때기 → 오줌관 → 방광 → 요도\n💡 외우기: 여(토→보) · 재(세→모) · 분(모→세)';
+const SUBS={'포도당':['O','100%','없음'],'아미노산':['O','100%','없음'],'물':['O','약 99%','일부 있음'],'요소':['O','약 50%','많음'],'무기염류':['O','일부','일부 있음'],'단백질':['X','—','없음'],'혈구':['X','—','없음']};
+const KGENS=[
+()=>{const P=[['여과','토리 → 보먼주머니'],['재흡수','세뇨관 → 모세혈관'],['분비','모세혈관 → 세뇨관']];const x=pickA(P),t=R(2);
+ const dirs=['토리 → 보먼주머니','세뇨관 → 모세혈관','모세혈관 → 세뇨관','보먼주머니 → 토리','세뇨관 → 콩팥깔때기','방광 → 오줌관'];
+ if(t===0){const p=packS(x[1],shuf(dirs.filter(d=>d!==x[1])));return{kind:'배설 · 과정의 방향',stem:`'${x[0]}'에서 물질이 이동하는 방향은?`,...p,e:KIDE}}
+ const p=packS(x[0],['여과','재흡수','분비','배출','흡수'].filter(d=>d!==x[0]));return{kind:'배설 · 방향 → 과정',stem:`물질이 '${x[1]}'(으)로 이동하는 과정은?`,...p,e:KIDE}},
+()=>{const names=Object.keys(SUBS),s=pickA(names),v=SUBS[s],t=R(3);
+ if(t===0){const ans=v[0]==='O'?'여과된다':'여과되지 않는다';const p=packS(ans,['여과되지 않는다','여과된다','분비만 된다','재흡수만 된다','보먼주머니에서 만들어진다'].filter(d=>d!==ans));
+  return{kind:'배설 · 여과 여부',stem:`'${s}'은(는) 토리에서 보먼주머니로 여과되는가?`,...p,e:KIDE}}
+ if(t===1){if(v[0]==='X')return KGENS[1]();const ans=v[1];const p=packS(ans,['100%','약 99%','약 50%','일부','0%'].filter(d=>d!==ans));
+  return{kind:'배설 · 재흡수 비율',stem:`여과된 '${s}'이(가) 세뇨관에서 재흡수되는 정도는?`,...p,e:KIDE}}
+ const ans=v[2];const p=packS(ans,['없음','일부 있음','많음','혈액보다 훨씬 많음','항상 0'].filter(d=>d!==ans));return{kind:'배설 · 오줌 속',stem:`건강한 사람의 오줌 속 '${s}'은(는)?`,...p,e:KIDE}},
+()=>{const c=pickA([['포도당','재흡수'],['아미노산','재흡수'],['단백질','여과'],['혈구','여과']]);const p=packS(c[1],['여과','재흡수','분비','배출','소화'].filter(d=>d!==c[1]));
+ return{kind:'배설 · 이상 추론',stem:`어떤 사람의 오줌에서 '${c[0]}'이(가) 검출되었다. 이상이 생긴 과정은?`,...p,e:KIDE+`\n→ ${c[0]}은(는) ${c[1]==='여과'?'원래 크기가 커서 여과되지 않아야 하므로 여과(토리)에 문제':'원래 100% 재흡수되어야 하므로 재흡수에 문제'}`}},
+()=>{const t=R(3);
+ if(t===0){const ans='토리 → 보먼주머니 → 세뇨관 → 콩팥깔때기 → 오줌관 → 방광 → 요도';const p=packS(ans,['토리 → 세뇨관 → 보먼주머니 → 콩팥깔때기 → 방광 → 오줌관 → 요도','보먼주머니 → 토리 → 세뇨관 → 콩팥깔때기 → 오줌관 → 방광 → 요도','토리 → 보먼주머니 → 세뇨관 → 오줌관 → 콩팥깔때기 → 방광 → 요도','토리 → 보먼주머니 → 콩팥깔때기 → 세뇨관 → 오줌관 → 요도 → 방광']);return{kind:'배설 · 오줌 경로',stem:'오줌이 만들어져 몸 밖으로 나가는 경로로 옳은 것은?',...p,e:KIDE}}
+ if(t===1){const P=[['토리','모세혈관이 실뭉치처럼 뭉친 부분'],['보먼주머니','토리를 둘러싼 주머니'],['세뇨관','보먼주머니와 연결된 가늘고 긴 관'],['콩팥깔때기','콩팥 가장 안쪽의 빈 공간(오줌이 모임)'],['방광','오줌을 모아 두는 곳']];const x=pickA(P);
+  const p=packS(x[0],P.map(y=>y[0]).filter(y=>y!==x[0]));return{kind:'배설 · 구조',stem:`'${x[1]}'은(는)?`,...p,e:'네프론(오줌을 만드는 단위) = 토리 + 보먼주머니 + 세뇨관\n콩팥 = 겉질·속질·콩팥깔때기\n배설계 = 콩팥·오줌관·방광·요도'}}
+ const p=packS('토리, 보먼주머니, 세뇨관',['토리, 보먼주머니, 방광','콩팥겉질, 콩팥속질, 콩팥깔때기','오줌관, 방광, 요도','토리, 세뇨관, 오줌관']);return{kind:'배설 · 네프론',stem:'오줌을 만드는 단위인 네프론을 이루는 것은?',...p,e:'네프론 = 토리 + 보먼주머니 + 세뇨관'}},
+()=>{const t=R(2);
+ if(t===0){const p=packS('간',['콩팥','폐','이자','쓸개']);return{kind:'배설 · 요소',stem:'단백질이 분해될 때 생긴 암모니아를 독성이 약한 요소로 바꾸는 기관은?',...p,e:'암모니아(독성 강) → 간에서 요소로 → 콩팥에서 물과 함께 오줌으로 배설'}}
+ const p=packS('여과',['재흡수','분비','흡수','배출']);return{kind:'배설 · 비유',stem:'갯벌에서 캔 조개를 채반에 담아 물속에서 흔들면 흙은 빠지고 조개만 남는다. 오줌 생성의 어느 과정과 비슷한가?',...p,e:'크기에 따라 작은 것(흙)만 빠져나감 = 여과(작은 물질만 보먼주머니로).'}},
+];
+const _gn2=genNext;
+genNext=function(){if(ONLY==='kid'){head();let g,t=0;do{g=KGENS[R(KGENS.length)]();t++}while((g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20);G={a:g.a,e:g.e};render('🫘 배설 무한 · '+g.kind,g.stem,g.box||'',g.o);return}
+ if(!ONLY&&Math.random()<0.1){let g,t=0;do{g=KGENS[R(KGENS.length)]();t++}while((g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20);head();G={a:g.a,e:g.e};render('♾ 무한 심화 · '+g.kind,g.stem,g.box||'',g.o);return}
+ _gn2()}
+
+// ===== 소화 효소 전용 =====
+const ENZE='입: 침 속 아밀레이스 → 녹말을 엿당으로\n위: 위액 속 펩신 → 단백질을 중간 산물로 (염산: 펩신 작용 돕고 살균)\n이자액(작은창자로 분비): 아밀레이스(녹말→엿당), 트립신(단백질→중간 산물), 라이페이스(지방→지방산+모노글리세리드)\n쓸개즙: 간에서 만들고 쓸개에 저장, 소화 효소 없음! 지방을 작은 알갱이로(지방 소화 도움)\n작은창자 소화 효소: 엿당 → 포도당, 중간 산물 → 아미노산\n흡수(융털): 포도당·아미노산 → 모세혈관 / 지방산·모노글리세리드 → 암죽관\n💡 외우기: 입아(녹) · 위펩(단) · 이자 아트라(녹단지) · 쓸개즙은 효소 X';
+const ENZ=[['아밀레이스(침)','입','녹말','엿당'],['펩신','위','단백질','중간 산물'],['아밀레이스(이자액)','이자액(작은창자)','녹말','엿당'],['트립신','이자액(작은창자)','단백질','중간 산물'],['라이페이스','이자액(작은창자)','지방','지방산과 모노글리세리드'],['작은창자의 탄수화물 소화 효소','작은창자','엿당','포도당'],['작은창자의 단백질 소화 효소','작은창자','중간 산물','아미노산']];
+const EGENS=[
+()=>{const z=pickA(ENZ),t=R(4);const nm=z[0].replace(/\(.*\)/,'');
+ if(t===0){const p=packS(z[2],['녹말','단백질','지방','엿당','중간 산물'].filter(x=>x!==z[2]));return{kind:'소화 효소 · 분해하는 영양소',stem:`'${z[0]}'이(가) 분해하는 물질은?`,...p,e:ENZE}}
+ if(t===1){const p=packS(z[3],['엿당','중간 산물','포도당','아미노산','지방산과 모노글리세리드'].filter(x=>x!==z[3]));return{kind:'소화 효소 · 분해 산물',stem:`'${z[0]}'이(가) ${z[2]}을(를) 분해하여 만드는 것은?`,...p,e:ENZE}}
+ if(t===2){const pl=z[1];const p=packS(pl,['입','위','이자액(작은창자)','작은창자','쓸개즙(간)'].filter(x=>x!==pl));return{kind:'소화 효소 · 작용 장소',stem:`'${z[0]}'이(가) 작용하는(분비되는) 곳은?`,...p,e:ENZE}}
+ const right=ENZ.filter(x=>x[2]===z[2]).map(x=>x[0].replace(/\(.*\)/,''));const ans=nm;
+ const wrong=['펩신','트립신','라이페이스','아밀레이스','쓸개즙'].filter(x=>!right.includes(x));if(wrong.length<4)return EGENS[0]();
+ const p=packS(ans,shuf(wrong));return{kind:'소화 효소 · 영양소 → 효소',stem:`${z[2]}을(를) 분해하는 소화 효소는?`,...p,e:ENZE}},
+()=>{const t=R(5);
+ if(t===0){const p=packS('간에서 만들어져 쓸개에 저장되고, 소화 효소는 없지만 지방 소화를 돕는다',['쓸개에서 만들어지고 지방을 분해하는 효소가 있다','이자에서 만들어져 단백질을 분해한다','간에서 만들어지고 녹말을 엿당으로 분해한다','위에서 분비되어 살균 작용을 한다']);return{kind:'소화 · 쓸개즙',stem:'쓸개즙에 대한 설명으로 옳은 것은?',...p,e:ENZE}}
+ if(t===1){const p=packS('이자액',['침','위액','쓸개즙','장액만']);return{kind:'소화 · 3대 영양소',stem:'녹말·단백질·지방을 모두 분해하는 효소가 들어 있는 소화액은?',...p,e:ENZE}}
+ if(t===2){const p=packS('염산',['펩신','쓸개즙','아밀레이스','트립신']);return{kind:'소화 · 위',stem:'위액 속에 들어 있으며 펩신의 작용을 돕고 음식물 속 세균을 죽이는 물질은?',...p,e:ENZE}}
+ if(t===3){const a=pickA([['포도당','모세혈관'],['아미노산','모세혈관'],['지방산','암죽관'],['모노글리세리드','암죽관']]);const p=packS(a[1],['모세혈관','암죽관','큰창자','대정맥','쓸개'].filter(x=>x!==a[1]));return{kind:'소화 · 흡수',stem:`작은창자 융털에서 '${a[0]}'은(는) 어디로 흡수되는가?`,...p,e:ENZE+'\n💡 수용성 → 모세혈관, 지용성 → 암죽관'}}
+ const a=pickA([['녹말','입 → 작은창자'],['단백질','위 → 작은창자'],['지방','작은창자']]);const p=packS(a[1],['입 → 작은창자','위 → 작은창자','작은창자','입 → 위 → 작은창자','위 → 큰창자'].filter(x=>x!==a[1]));
+ return{kind:'소화 · 소화 장소',stem:`${a[0]}이(가) 소화되는 곳을 순서대로 모두 나타낸 것은?`,...p,e:ENZE}},
+()=>{const S=[['녹말','아밀레이스','엿당 → (작은창자 효소) → 포도당'],['단백질','펩신·트립신','중간 산물 → (작은창자 효소) → 아미노산'],['지방','라이페이스','지방산 + 모노글리세리드']];const x=pickA(S);
+ const ans=`${x[0]} → ${x[1]} → ${x[2]}`;const w=S.filter(y=>y!==x).flatMap(y=>[`${x[0]} → ${y[1]} → ${x[2]}`,`${x[0]} → ${x[1]} → ${y[2]}`]);
+ const p=packS(ans,shuf(w));return{kind:'소화 · 전 과정 연결',stem:`${x[0]}의 소화 과정을 옳게 나타낸 것은?`,...p,e:ENZE}},
+];
+const _gn3=genNext;
+genNext=function(){if(ONLY==='enz'){head();let g,t=0;do{g=EGENS[R(EGENS.length)]();t++}while((g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20);G={a:g.a,e:g.e};render('🍚 소화 효소 무한 · '+g.kind,g.stem,g.box||'',g.o);return}
+ if(!ONLY&&Math.random()<0.1){let g,t=0;do{g=EGENS[R(EGENS.length)]();t++}while((g.o.length!==5||new Set(g.o).size!==5||g.a<0)&&t<20);head();G={a:g.a,e:g.e};render('♾ 무한 심화 · '+g.kind,g.stem,g.box||'',g.o);return}
+ _gn3()}
+
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx'))$('nx').click()});
 home();
-</script><a href="../index.html" style="position:fixed;right:12px;bottom:12px;z-index:99;background:#1f3a5f;color:#fff;text-decoration:none;border-radius:22px;padding:9px 14px;font:600 14px -apple-system,sans-serif;box-shadow:0 2px 8px #0003">🏠 통합본</a></body></html>
+</script></body></html>
