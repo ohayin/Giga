@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역사 기말 공부방 · 156~204쪽</title>
+<meta name="claude:search" content="중학교 역사 기말고사 대비 족보 문제 풀이 공부방입니다. 5~7단원 족보 문제를 원본 그림 그대로 보며 학습 모드, 실전 모드, 타임어택, 카훗 연습으로 풀고 정답과 해설을 확인합니다. 단원과 자료별로 범위를 고르고 오답 노트로 틀린 문제만 다시 풀 수 있는 문제은행 퀴즈 앱입니다.">
+<style>
+:root{--navy:#1F3A5F;--bg:#f5f7fa;--line:#dbe2ea;--ok:#1f7a4d;--bad:#b03a2e;--muted:#667085;--hl:#fff3c4;--new:#7a4bd1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:#1d2939;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:18px}
+.modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.modes button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:18px;padding:5px 14px;cursor:pointer}
+.modes button.on{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.score{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.muted{color:var(--muted);font-size:13px}
+.bar{height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:var(--ok);transition:width .3s}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;font-weight:600;background:#eef3fa;color:var(--navy)}
+.t-new{background:#efe8fb;color:var(--new)}.t-review{background:#e8f5ee;color:var(--ok)}.t-wrong{background:#fbeeec;color:var(--bad)}.t-atk{background:#fde8d7;color:#b4530a}
+.ref{font-size:12px;color:var(--muted)}
+.qimg{display:block;width:100%;max-width:560px;margin:10px auto 4px;border:1px solid #eef1f5;border-radius:6px;background:#fff;min-height:80px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.opt{font:inherit;font-size:22px;padding:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt.sel{border-color:var(--navy);background:#eef3fa;font-weight:700}
+.opt.right{border-color:var(--ok);background:#eaf7ef;font-weight:800;color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fbeeec;color:var(--bad)}
+.opt:disabled{cursor:default}
+.choice{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#fff;color:inherit;cursor:pointer}
+.choice:hover{border-color:var(--navy)}.choice.right{border-color:var(--ok);background:#eaf7ef;font-weight:700}.choice.wrong{border-color:var(--bad);background:#fbeeec}.choice:disabled{cursor:default}
+textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button.b{font:inherit;font-size:14px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer}
+button.g{background:#fff;color:var(--navy)}
+button.okb{background:var(--ok);border-color:var(--ok)}button.badb{background:var(--bad);border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px}
+.fb.ok{background:#eaf7ef;color:var(--ok)}.fb.bad{background:#fbeeec;color:var(--bad)}.fb.neu{background:#f2f4f7;color:#344054}
+.fb .ans{font-size:17px;font-weight:800;white-space:pre-line}
+.fb .ex{color:#344054;margin-top:8px;white-space:pre-line;font-size:13.5px;line-height:1.7}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px}
+.filters label{font-size:13px;color:var(--muted)}
+.banner{background:#1f7a4d;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;font-weight:600}
+.hidden{display:none!important}
+.timer{display:flex;align-items:center;gap:10px;margin:8px 0}.timer .tb{flex:1;height:8px;background:#e4e9f0;border-radius:4px;overflow:hidden}.timer .tb>div{height:100%;background:#d97706}.timer b{min-width:44px;text-align:right}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ktile{border:0;border-radius:10px;color:#fff;font:inherit;font-size:20px;font-weight:700;min-height:64px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ktile .ks{font-size:26px;line-height:1}
+.ktile.dim{opacity:.3}.ktile.right{outline:4px solid #111;outline-offset:2px}
+.ktile.k5{grid-column:1 / span 2}
+.kpts{font-size:22px;font-weight:800}
+.res{font-size:15px;line-height:1.8}.res .big{font-size:34px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td{padding:5px 3px;border-bottom:1px solid var(--line)}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:10px}
+.zoom img{width:100%;max-width:900px;background:#fff;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>역사 기말 공부방 · 156~204쪽</h1>
+  <div class="modes"><button id="mEx">15분 시험지</button><button id="mSpr">30분 완성</button><button id="mLearn" class="on">학습 모드</button><button id="mPrac">실전 모드</button><button id="mAtk">타임어택</button><button id="mKh">카훗 연습</button></div>
+</header>
+<main>
+  <div id="banner" class="banner hidden"></div>
+  <div class="card" style="padding:12px 16px">
+    <div class="filters">
+      <label>대단원 <select id="fBig"></select></label>
+      <label>중단원 <select id="fMid"></select></label>
+      <label>자료 <select id="fSrc"></select></label>
+      <label>문항 <select id="fKind">
+        <option value="all">전체</option>
+        <option value="mc">객관식만</option>
+        <option value="text">서술형·단답형만</option>
+        <option value="wrong">틀린 문제만 (오답 노트)</option>
+      </select></label>
+      <label id="lbSec" class="hidden">제한 시간 <select id="fSec"><option value="20">20초</option><option value="30" selected>30초</option><option value="45">45초</option><option value="60">60초</option></select></label>
+    </div>
+    <div class="muted" id="rangeInfo" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card score" id="scoreCard">
+    <div>
+      <div class="muted" id="scoreLabel"></div>
+      <div><span class="big" id="scoreNum">0</span><span class="muted" id="scoreUnit"></span></div>
+    </div>
+    <div class="muted" id="scoreSide" style="text-align:right"></div>
+    <div style="flex-basis:100%"><div class="bar"><div id="scoreBar" style="width:0"></div></div></div>
+  </div>
+
+  <div class="card" id="qcard">
+    <div><span class="tag" id="tag"></span><span class="ref" id="ref"></span></div>
+    <div id="body"></div>
+    <div id="fb"></div>
+    <div class="row" id="actions"></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>설명 · 기록 관리</summary>
+      <p class="muted">족보 폴더의 역사 파일 전체(수준별 기본·대표유형·시험에 꼭 나오는 문제·수준별 발전·최상위 공략·Final 모의고사·미리보는 기말고사, 총 <b id="totN"></b>문항)를 원본 문제 그대로 담았습니다. 정답과 해설도 원본 답지에서 가져왔습니다. 문제 그림을 누르면 크게 볼 수 있습니다.</p>
+      <p class="muted">학습 모드는 단원 순서대로 새 문제를 풀고, 틀린 문제는 몇 문제 뒤에 다시 나옵니다. 맞힌 문제도 간격을 넓혀 가며 다시 확인하고, 간격을 두고 두 번 연속 맞히면 '외운 문제'로 1점이 됩니다. 서술형·단답형은 직접 떠올린 뒤 정답을 보고 맞음/틀림을 스스로 고릅니다.</p>
+      <p class="muted">실전 모드는 고른 범위를 무작위로 한 바퀴 돌며, 문항마다 가장 최근 결과로 점수를 매깁니다. 타임어택은 객관식 20문제를 제한 시간 안에 풀고, 점수는 '분당 정답 수 × 정답률'입니다 (D 4 · C 6 · B 10 · A 15 · S 20 · SS 30). 카훗 연습은 카훗처럼 도형 버튼으로 답하고, 빨리 맞힐수록 점수가 높습니다.</p>
+      <p class="muted">틀린 문제는 어느 모드에서든 오답 노트에 들어가고, 다시 맞히면 빠집니다. 기록은 이 브라우저에 저장됩니다.</p>
+      <div id="prog"></div>
+      <div class="row"><button class="b g" id="resetLearn">학습 기록 초기화</button><button class="b g" id="resetPrac">실전 기록 초기화</button><button class="b g" id="resetWrong">오답 노트 비우기</button><button class="b g" id="resetAtk">타임어택·카훗 기록 초기화</button></div>
+    </details>
+  </div>
+</main>
+<div id="zoom" class="zoom hidden"><img id="zoomImg" alt=""></div>
+<script>
+const SRC=['수준별 기본','대표유형','시험에 꼭 나오는 문제','수준별 발전','최상위 공략','Final 모의고사','미리보는 기말고사'];
+const BIG={'5':'5. 제국주의와 국민 국가 건설 운동','6':'6. 세계 대전과 사회 변동','7':'7. 현대 세계의 전개와 과제','M':'전범위 모의고사'};
+const MID={'5-1':'5-1 유럽과 아메리카의 국민 국가 체제','5-2':'5-2 유럽의 산업화와 제국주의','5-3':'5-3 아시아의 국민 국가 건설 운동','6-1':'6-1 세계 대전과 국제 질서의 변화','6-2':'6-2 전쟁 범죄에 맞선 평화 유지 노력','6-3':'6-3 아시아와 아프리카의 민족 운동','7-1':'7-1 냉전 체제와 제3 세계의 형성','7-2':'7-2 민주주의와 인권의 확산','7-3':'7-3 세계화와 지역 세계의 변화'};
+const CIR='①②③④⑤';
+let ITEMS=[],BYID={};
+const $=id=>document.getElementById(id);
+const KEY='histJokbo-v1';
+let S={learn:{},prac:{},wrong:{},atk:[],kh:[],step:0,f:{big:'all',mid:'all',src:'all',kind:'all',sec:'30'},mode:'ex'};
+function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);S=Object.assign(S,o);S.f=Object.assign({big:'all',mid:'all',src:'all',kind:'all',sec:'30'},o.f||{});}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function big(x){return x.u==='전범위'?'M':x.u[0]}
+function mid(x){return x.u.length>=3?x.u.slice(0,3):null}
+function ord(x){const p=x.u==='전범위'?[9,9,9]:x.u.split('-').map(Number);while(p.length<3)p.push(9);return p[0]*1e6+p[1]*1e4+p[2]*100+x.s*10}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function refOf(x){return SRC[x.s]+' · '+(x.u==='전범위'?x.t:x.u+' '+x.t)+' · '+x.n+'번'}
+function rangeItems(forTimed){const f=S.f;return ITEMS.filter(x=>{
+  if(f.big!=='all'&&big(x)!==f.big)return false;
+  if(f.mid!=='all'&&mid(x)!==f.mid)return false;
+  if(f.src!=='all'&&String(x.s)!==f.src)return false;
+  if(f.kind==='mc'&&x.k==='text')return false;
+  if(f.kind==='text'&&x.k!=='text')return false;
+  if(f.kind==='wrong'&&!S.wrong[x.id])return false;
+  if(forTimed&&x.k!=='mc')return false;
+  return true;})}
+function fillFilters(){
+  const fb=$('fBig');fb.innerHTML='<option value="all">전체</option>'+Object.entries(BIG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  fb.value=S.f.big;fillMid();
+  $('fSrc').innerHTML='<option value="all">전체</option>'+SRC.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+  $('fSrc').value=S.f.src;$('fKind').value=S.f.kind;$('fSec').value=S.f.sec;
+}
+function fillMid(){const b=S.f.big;const m=$('fMid');
+  const keys=Object.keys(MID).filter(k=>b==='all'||k[0]===b);
+  m.innerHTML='<option value="all">전체</option>'+keys.map(k=>`<option value="${k}">${MID[k]}</option>`).join('');
+  m.disabled=(b==='M');if(!keys.includes(S.f.mid))S.f.mid='all';m.value=S.f.mid;}
+['fBig','fMid','fSrc','fKind','fSec'].forEach(id=>$(id).addEventListener('change',e=>{
+  const k={fBig:'big',fMid:'mid',fSrc:'src',fKind:'kind',fSec:'sec'}[id];S.f[k]=e.target.value;if(id==='fBig')fillMid();save();restart();}));
+
+/* ---------- 공통 문제 화면 ---------- */
+let cur=null,locked=false,picked=new Set(),tStart=0;
+const IMG={},CH={};
+function chunk(id){const k=Math.floor(+id/20);if(!CH[k])CH[k]=fetch('c/'+k+'.json').then(r=>r.json()).then(d=>{for(const i in d)IMG[i]='data:image/webp;base64,'+d[i]}).catch(()=>{delete CH[k]});return CH[k]}
+function fillImg(x){const set=()=>{document.querySelectorAll('img[data-id="'+x.id+'"]').forEach(im=>{im.src=IMG[x.id]})};if(IMG[x.id])set();else chunk(x.id).then(set)}
+function imgHTML(x){setTimeout(()=>fillImg(x),0);return `<img class="qimg" data-id="${x.id}" alt="${x.n}번 문제 (불러오는 중)" onclick="if(this.src)zoomIt(this.src)">`}
+function zoomIt(src){$('zoomImg').src=src;$('zoom').classList.remove('hidden')}
+$('zoom').onclick=()=>$('zoom').classList.add('hidden');
+function preload(x){if(x&&!IMG[x.id])chunk(x.id)}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function correctSet(x){return new Set([...x.a].filter(c=>CIR.includes(c)))}
+function showQuestion(x,tagText,tagCls,onDone){
+  cur=x;locked=false;picked=new Set();tStart=Date.now();
+  $('tag').textContent=tagText;$('tag').className='tag '+(tagCls||'');
+  $('ref').textContent=refOf(x);$('fb').innerHTML='';$('actions').innerHTML='';
+  let h=imgHTML(x);
+  if(x.k==='text'){
+    h+=`<textarea id="ta" placeholder="답을 떠올리거나 적어 보세요 (채점은 정답을 본 뒤 직접 합니다)"></textarea>`;
+    $('body').innerHTML=h;
+    $('actions').innerHTML='<button class="b" id="show">정답 보기</button>';
+    $('show').onclick=()=>{$('actions').innerHTML='<span class="muted">내 답이 맞았나요?</span><button class="b okb" id="mo">맞았어요</button><button class="b badb" id="mx">틀렸어요</button>';
+      $('fb').innerHTML=`<div class="fb neu"><div>정답</div><div class="ans">${esc(x.a)}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+      $('mo').onclick=()=>finish(true);$('mx').onclick=()=>finish(false);};
+  }else{
+    h+='<div class="opts">'+[...CIR].map((c,i)=>`<button class="opt" data-c="${c}">${c}</button>`).join('')+'</div>';
+    $('body').innerHTML=h;
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(locked)return;const c=b.dataset.c;
+      if(x.k==='multi'){b.classList.toggle('sel');b.classList.contains('sel')?picked.add(c):picked.delete(c);}
+      else{picked=new Set([c]);grade();}});
+    if(x.k==='multi')$('actions').innerHTML='<span class="muted">답이 여러 개인 문제입니다. 모두 고른 뒤 제출하세요.</span><button class="b" id="sub">제출</button>';
+    if($('sub'))$('sub').onclick=()=>{if(picked.size)grade()};
+    if(S.mode==='learn'||S.mode==='spr'){const d=document.createElement('button');d.className='b g';d.textContent='모르겠어요 (정답 보기)';d.onclick=()=>{if(!locked){picked=new Set();grade()}};$('actions').appendChild(d);}
+  }
+  function grade(){
+    locked=true;const cs=correctSet(x);
+    const ok=picked.size===cs.size&&[...picked].every(c=>cs.has(c));
+    document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const c=b.dataset.c;
+      if(cs.has(c))b.classList.add('right');else if(picked.has(c))b.classList.add('wrong');});
+    $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="ans">${ok?'정답입니다!':'틀렸습니다. 정답 '+esc(x.a)}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+    finish(ok,true);
+  }
+  function finish(ok,fromMc){
+    if(x.k==='text'){$('fb').querySelector('.fb').className='fb '+(ok?'ok':'bad');}
+    if(ok)delete S.wrong[x.id];else S.wrong[x.id]=1;
+    save();onDone(ok,(Date.now()-tStart)/1000);
+  }
+}
+function nextBtn(fn,label){const b=document.createElement('button');b.className='b';b.textContent=label||'다음 문제';b.onclick=fn;$('actions').innerHTML='';$('actions').appendChild(b);b.focus();}
+function setScore(label,num,unit,side,pct){$('scoreLabel').textContent=label;$('scoreNum').textContent=num;$('scoreUnit').textContent=unit;$('scoreSide').innerHTML=side||'';$('scoreBar').style.width=Math.max(0,Math.min(100,pct))+'%';}
+function emptyRange(){$('tag').textContent='';$('ref').textContent='';$('body').innerHTML='<p class="muted">고른 범위에 문제가 없습니다. 위에서 범위를 바꿔 주세요.</p>';$('fb').innerHTML='';$('actions').innerHTML='';}
+
+/* ---------- 학습 모드 ---------- */
+const GAP=[3,8,20,45];
+function L(id){return S.learn[id]||(S.learn[id]={b:-1,d:0,s:0})}
+function learnScore(r){const m=r.filter(x=>(S.learn[x.id]||{}).b>=2).length;setScore('학습 점수 (외운 문제)',m,' / '+r.length+'문항',`푼 문제 ${r.filter(x=>(S.learn[x.id]||{}).b>=0).length} · 오답 노트 ${Object.keys(S.wrong).length}`,r.length?m/r.length*100:0)}
+function learnNext(){
+  const r=rangeItems(false).sort((a,b)=>ord(a)-ord(b));$('banner').classList.add('hidden');
+  if(!r.length){learnScore(r);return emptyRange();}
+  learnScore(r);S.step++;
+  const due=r.filter(x=>{const s=S.learn[x.id];return s&&s.b>=0&&s.b<4&&s.d<=S.step}).sort((a,b)=>S.learn[a.id].d-S.learn[b.id].d);
+  let x=due[0],tag='복습',cls='t-review';
+  if(!x){x=r.find(x=>!S.learn[x.id]||S.learn[x.id].b<0);tag='새 문제';cls='t-new';}
+  if(!x){const rest=r.filter(x=>S.learn[x.id].b<4).sort((a,b)=>S.learn[a.id].d-S.learn[b.id].d);x=rest[0];tag='복습';cls='t-review';}
+  if(!x){$('banner').textContent='이 범위의 문제를 모두 외웠습니다! 실전 모드나 타임어택으로 확인해 보세요.';$('banner').classList.remove('hidden');x=shuffle(r.slice())[0];tag='전체 복습';}
+  if(S.wrong[x.id]&&cls!=='t-new'){tag='틀렸던 문제';cls='t-wrong';}
+  showQuestion(x,tag,cls,(ok)=>{const s=L(x.id);
+    if(ok){s.b=Math.min(4,s.b+1);s.d=S.step+GAP[Math.min(3,s.b)];}else{s.b=0;s.d=S.step+3;}
+    save();learnScore(r);nextBtn(learnNext);});
+  preload(r[r.indexOf(x)+1]);
+}
+
+/* ---------- 실전 모드 ---------- */
+let pq=[],pi=0;
+function pracScore(r){const ans=r.filter(x=>S.prac[x.id]!==undefined);const ok=ans.filter(x=>S.prac[x.id]===1).length;
+  setScore('실전 점수 (최근 결과 기준 맞힌 문제)',ok,' / '+r.length+'문항',`푼 문제 ${ans.length} · 정답률 ${ans.length?Math.round(ok/ans.length*100):0}%`,r.length?ok/r.length*100:0)}
+function pracStart(){const r=rangeItems(false);pq=shuffle(r.slice());pi=0;pracNext();}
+function pracNext(){const r=rangeItems(false);pracScore(r);if(!r.length)return emptyRange();
+  if(pi>=pq.length){$('banner').textContent='한 바퀴를 다 풀었습니다. 새로 섞어서 다시 시작합니다.';$('banner').classList.remove('hidden');pq=shuffle(r.slice());pi=0;}
+  else $('banner').classList.add('hidden');
+  const x=pq[pi++];preload(pq[pi]);
+  showQuestion(x,'실전 '+pi+' / '+pq.length,'',(ok)=>{S.prac[x.id]=ok?1:0;save();pracScore(r);nextBtn(pracNext);});}
+
+/* ---------- 타임어택 ---------- */
+let aq=[],ai=0,aRes=[],timerId=null,aT0=0;
+const GR=[[30,'SS'],[20,'S'],[15,'A'],[10,'B'],[6,'C'],[4,'D']];
+function grade(v){for(const[t,g]of GR)if(v>=t)return g;return '-'}
+function atkIntro(){clearInterval(timerId);const r=rangeItems(true);
+  const best=S.atk.length?Math.max(...S.atk.map(a=>a.v)):0;
+  setScore('타임어택 최고 점수',best.toFixed(1),' 점',best?'등급 '+grade(best):'',Math.min(100,best/30*100));
+  $('tag').textContent='타임어택';$('tag').className='tag t-atk';$('ref').textContent='';$('fb').innerHTML='';
+  $('body').innerHTML=`<p>고른 범위의 객관식 ${r.length}문제 중 무작위 20문제를 풉니다. 문제마다 ${S.f.sec}초가 주어지고, 시간이 지나면 틀린 것으로 칩니다.</p>`+(S.atk.length?'<table>'+S.atk.slice(-5).reverse().map(a=>`<tr><td>${a.d}</td><td>${a.c}/${a.n} 정답</td><td>${a.v.toFixed(1)}점</td><td>${grade(a.v)}</td></tr>`).join('')+'</table>':'');
+  $('actions').innerHTML='';if(!r.length)return;nextBtn(atkStart,'시작하기');}
+function atkStart(){const r=rangeItems(true);aq=shuffle(r.slice()).slice(0,20);ai=0;aRes=[];aT0=Date.now();atkNext();}
+function atkNext(){if(ai>=aq.length)return atkEnd();const x=aq[ai++];preload(aq[ai]);const T=+S.f.sec;
+  showQuestion(x,'타임어택 '+ai+' / '+aq.length,'t-atk',(ok,sec)=>{clearInterval(timerId);aRes.push({ok,sec:Math.min(sec,T)});
+    if(ok){setTimeout(atkNext,700);$('actions').innerHTML='';}else nextBtn(atkNext);});
+  const tb=document.createElement('div');tb.className='timer';tb.innerHTML='<div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tnum"></b>';$('body').prepend(tb);
+  const t0=Date.now();clearInterval(timerId);timerId=setInterval(()=>{const left=T-(Date.now()-t0)/1000;
+    if($('tbar'))$('tbar').style.width=Math.max(0,left/T*100)+'%';if($('tnum'))$('tnum').textContent=Math.max(0,Math.ceil(left))+'초';
+    if(left<=0&&!locked){clearInterval(timerId);locked=true;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(correctSet(x).has(b.dataset.c))b.classList.add('right')});
+      $('fb').innerHTML=`<div class="fb bad"><div class="ans">시간 초과! 정답 ${esc(x.a)}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+      S.wrong[x.id]=1;save();aRes.push({ok:false,sec:T});nextBtn(atkNext);}},100);}
+function atkEnd(){clearInterval(timerId);const n=aRes.length,c=aRes.filter(a=>a.ok).length,t=aRes.reduce((s,a)=>s+a.sec,0)/60;
+  const v=t?(c/t)*(c/n):0;const d=new Date();S.atk.push({d:(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),n,c,v});save();
+  $('body').innerHTML=`<div class="res"><div>정답 ${c} / ${n} · 푼 시간 ${(t*60).toFixed(0)}초</div><div>점수 <span class="big">${v.toFixed(1)}</span> · 등급 <b>${grade(v)}</b></div></div>`;
+  $('fb').innerHTML='';nextBtn(atkIntro,'처음 화면으로');}
+
+/* ---------- 카훗 연습 ---------- */
+const KC=['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf'],KS=['▲','◆','●','■','★'];
+let kq=[],ki=0,kScore=0,kStreak=0;
+function khIntro(){clearInterval(timerId);const r=rangeItems(true);const best=S.kh.length?Math.max(...S.kh.map(a=>a.p)):0;
+  setScore('카훗 연습 최고 점수',best,' 점','10문제 한 판',Math.min(100,best/10000*100));
+  $('tag').textContent='카훗 연습';$('tag').className='tag';$('ref').textContent='';$('fb').innerHTML='';
+  $('body').innerHTML=`<p>객관식 10문제를 카훗처럼 풉니다. 문제를 보고 ①~⑤에 해당하는 도형 버튼을 누르세요. 빨리 맞힐수록 점수가 높고(최대 1000점), 연속으로 맞히면 보너스가 붙습니다. 제한 시간 ${S.f.sec}초.</p><p class="muted">버튼 순서: ▲①  ◆②  ●③  ■④  ★⑤</p>`;
+  $('actions').innerHTML='';if(r.length)nextBtn(khStart,'시작하기');}
+function khStart(){kq=shuffle(rangeItems(true).slice()).slice(0,10);ki=0;kScore=0;kStreak=0;khNext();}
+function khNext(){if(ki>=kq.length)return khEnd();const x=kq[ki++];preload(kq[ki]);cur=x;locked=false;const T=+S.f.sec;
+  $('tag').textContent=`카훗 ${ki} / ${kq.length}`;$('tag').className='tag';$('ref').textContent=refOf(x);$('fb').innerHTML='';$('actions').innerHTML='';
+  $('body').innerHTML='<div class="timer"><div class="tb"><div id="tbar" style="width:100%"></div></div><b id="tnum"></b></div>'+imgHTML(x)+
+    '<div class="kgrid">'+[0,1,2,3,4].map(i=>`<button class="ktile ${i===4?'k5':''}" data-c="${CIR[i]}" style="background:${KC[i]}"><span class="ks">${KS[i]}</span>${CIR[i]}</button>`).join('')+'</div>';
+  const t0=Date.now();const cs=correctSet(x);
+  const end=(c)=>{if(locked)return;locked=true;clearInterval(timerId);const el=(Date.now()-t0)/1000;const ok=c&&cs.has(c);
+    document.querySelectorAll('.ktile').forEach(b=>{b.disabled=true;if(cs.has(b.dataset.c))b.classList.add('right');else b.classList.add('dim')});
+    let pts=0;if(ok){kStreak++;pts=Math.round(1000*(1-el/T/2))+Math.min(500,(kStreak-1)*100);}else kStreak=0;kScore+=pts;
+    if(ok)delete S.wrong[x.id];else S.wrong[x.id]=1;save();
+    $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="ans">${ok?'정답! +'+pts+'점':(c?'틀렸습니다.':'시간 초과!')+' 정답 '+esc(x.a)}</div><div class="kpts">총점 ${kScore}${kStreak>1?' · 연속 '+kStreak:''}</div>${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div>`;
+    nextBtn(khNext);};
+  document.querySelectorAll('.ktile').forEach(b=>b.onclick=()=>end(b.dataset.c));
+  clearInterval(timerId);timerId=setInterval(()=>{const left=T-(Date.now()-t0)/1000;if($('tbar'))$('tbar').style.width=Math.max(0,left/T*100)+'%';if($('tnum'))$('tnum').textContent=Math.max(0,Math.ceil(left))+'초';if(left<=0)end(null);},100);}
+function khEnd(){clearInterval(timerId);S.kh.push({p:kScore});save();const best=Math.max(...S.kh.map(a=>a.p));
+  setScore('카훗 연습 최고 점수',best,' 점','10문제 한 판',Math.min(100,best/10000*100));
+  $('body').innerHTML=`<div class="res">이번 판 점수 <span class="big">${kScore}</span></div>`;$('fb').innerHTML='';nextBtn(khIntro,'처음 화면으로');}
+
+/* ---------- 30분 완성 ---------- */
+const CQ=[["5-1-4", "라틴 아메리카에서 가장 먼저 독립한 나라는?", "아이티", ["멕시코", "브라질", "아르헨티나"], "투생 루베르튀르가 이끈 흑인 노예들의 봉기로 프랑스에서 독립했다(1804)."], ["5-1-4", "라틴 아메리카 독립운동을 주도한, 식민지에서 태어난 백인은?", "크리오요", ["메스티소", "물라토", "원주민(인디오)"], "크리오요가 본국의 차별에 반발해 독립운동을 이끌었다."], ["5-2-1", "영국에서 산업 혁명이 가장 먼저 일어난 배경이 아닌 것은?", "길드가 수공업을 엄격히 보호했다", ["명예혁명 이후 정치가 안정되었다", "석탄·철 같은 지하자원이 풍부했다", "넓은 식민지를 원료 공급지·상품 시장으로 썼다"], "인클로저 운동으로 도시에 노동력이 풍부했던 것도 배경이다."], ["5-2-1", "산업 혁명이 가장 먼저 시작된 산업과 핵심 발명이 바르게 짝지어진 것은?", "면직물 공업 - 와트가 개량한 증기 기관", ["철강 공업 - 스티븐슨의 전화기", "모직물 공업 - 풀턴의 전구", "조선 공업 - 에디슨의 증기선"], "증기 기관이 동력이 되면서 공장제 기계 공업이 자리 잡았다. 교통에서는 스티븐슨의 증기 기관차, 풀턴의 증기선."], ["5-2-1", "자본주의의 문제를 비판하며 생산 수단을 함께 소유하는 평등한 사회를 주장한 사상은?", "사회주의", ["사회 진화론", "자유방임주의", "제국주의"], "산업 혁명으로 자본가와 노동자의 빈부 격차가 커지자 등장했다."], ["5-2-2", "제국주의 침략을 정당화한 사상으로 옳은 것은?", "사회 진화론과 인종주의", ["민족 자결주의와 사회주의", "평화 10원칙", "삼민주의"], "강한 민족이 약한 민족을 지배하는 것이 당연하고, 백인이 우월하다고 주장했다."], ["5-2-2", "아프리카 횡단 정책을 펼친 프랑스가 영국과 충돌한 사건은?", "파쇼다 사건", ["모로코 사건", "사라예보 사건", "운요호 사건"], "1898년 수단의 파쇼다에서 충돌했고, 프랑스가 물러났다."], ["5-3-1", "오스만 제국에서 무장봉기로 정권을 잡고 입헌 정치를 되살렸지만, 튀르크 민족주의로 다른 민족의 반발을 산 세력은?", "청년 튀르크당", ["와프드당", "국민 회의", "동맹회"], "1908년 혁명으로 헌법을 부활시켰다."], ["5-3-2", "영국 동인도 회사가 프랑스와 벵골 연합군을 이기고 인도 지배의 발판을 마련한 전투는?", "플라시 전투", ["파쇼다 사건", "사라예보 사건", "미드웨이 해전"], "1757년 승리 후 벵골 지역을 다스리게 되었다."], ["5-3-2", "동인도 회사에 고용된 인도인 용병들이 영국의 침략과 수탈에 맞서 일으킨 최초의 대규모 민족 운동은?", "세포이의 항쟁", ["의화단 운동", "태평천국 운동", "소금 행진"], "1857년. 진압 후 무굴 제국이 멸망하고, 영국 정부가 직접 다스렸으며 1877년 영국 국왕이 인도 황제를 겸해 인도 제국이 세워졌다."], ["5-3-2", "영국이 힌두교도와 이슬람교도를 갈라놓으려고 벵골 지역을 동서로 나눈 법령은?", "벵골 분할령", ["롤럿법", "민권법", "대서양 헌장"], "1905년. 이를 계기로 인도 국민 회의가 반영 운동에 앞장섰다(처음엔 영국에 협조적)."], ["5-3-2", "인도 국민 회의가 콜카타 대회에서 채택한 4대 강령이 아닌 것은?", "비폭력·불복종", ["영국 상품 불매", "스와라지(자치 획득)", "스와데시(국산품 애용)"], "4대 강령은 영국 상품 불매, 스와라지, 스와데시, 민족 교육. 비폭력·불복종은 뒤에 간디가 이끈 운동."], ["5-3-3", "제1차 아편 전쟁 결과 맺은 난징 조약의 내용으로 옳은 것은?", "홍콩을 영국에 넘기고 5개 항구를 열었다", ["크리스트교 포교를 처음 허용했다", "외국 공사가 베이징에 머물게 했다", "랴오둥반도와 타이완을 넘겼다"], "제2차 아편 전쟁(애로호 사건) 뒤 톈진·베이징 조약으로 크리스트교 포교 허용, 외국 공사 베이징 상주, 연해주를 러시아에 넘김."], ["5-3-3", "홍수전이 크리스트교 영향을 받아 일으키고 '멸만흥한'과 토지 균등 분배(천조전무 제도), 남녀평등을 내세운 운동은?", "태평천국 운동", ["의화단 운동", "양무운동", "변법자강 운동"], "한인 관료들의 의용군과 외국 군대에 진압되었다."], ["5-3-3", "캉유웨이·량치차오가 일본의 메이지 유신을 본받아 입헌 군주제를 추진한 개혁은?", "변법자강 운동", ["양무운동", "태평천국 운동", "대약진 운동"], "서태후 등 보수파의 반대로 약 100일 만에 실패했다."], ["5-3-3", "신해혁명에 대한 설명으로 옳은 것은?", "쑨원의 삼민주의(민족·민권·민생)를 바탕으로 우창 봉기에서 시작되어 중화민국을 세웠다", ["홍수전이 토지 균등 분배를 내세워 일으켰다", "캉유웨이가 입헌 군주제를 목표로 일으켰다", "이홍장이 서양 기술을 받아들이려 일으켰다"], "1911년. 뒤에 위안스카이가 대총통이 되어 황제가 되려 했고, 그가 죽은 뒤 군벌이 나라를 나눠 다스렸다."], ["5-3-3", "중국의 근대화 운동을 일어난 순서대로 나열한 것은?", "태평천국 운동 → 양무운동 → 변법자강 운동 → 의화단 운동 → 신해혁명", ["양무운동 → 태평천국 운동 → 의화단 운동 → 변법자강 운동 → 신해혁명", "태평천국 운동 → 변법자강 운동 → 양무운동 → 신해혁명 → 의화단 운동", "의화단 운동 → 양무운동 → 태평천국 운동 → 변법자강 운동 → 신해혁명"], "농민 운동 → 기술 도입 → 제도 개혁 → 반외세 → 공화정 혁명."], ["5-3-4", "미국 페리 함대의 압력으로 일본이 문을 연 조약은?", "미·일 화친 조약", ["강화도 조약", "시모노세키 조약", "포츠머스 조약"], "1854년 개항, 1858년 미·일 수호 통상 조약은 불평등 조약이었다."], ["5-3-4", "메이지 유신에 대한 설명으로 옳은 것은?", "막부를 무너뜨리고 천황 중심 정부를 세워 신분제 폐지, 징병제, 근대 교육을 실시했다", ["막부가 천황을 몰아내고 쇄국 정책을 강화했다", "중체서용을 내세워 서양 기술만 들여왔다", "농민들이 토지 균등 분배를 요구하며 일으켰다"], "1868년. 이와쿠라 사절단을 서양에 보내 제도를 배웠다."], ["5-3-4", "일본 제국 헌법(1889)의 특징으로 옳은 것은?", "천황에게 절대적인 권한을 주었다", ["국민 주권과 남녀 보통 선거를 규정했다", "의회가 천황을 뽑도록 했다", "자유 민권 운동의 요구를 모두 받아들였다"], "자유 민권 운동으로 헌법과 의회는 생겼지만 권한은 천황에게 있었다."], ["5-3-4", "청일 전쟁 결과 맺은 시모노세키 조약으로 일본이 얻은 것은?", "랴오둥반도, 타이완, 막대한 배상금", ["한반도 지배권 인정, 사할린 남부", "홍콩, 5개 항구 개항", "산둥반도, 만주 철도"], "러시아·독일·프랑스의 삼국 간섭으로 랴오둥반도는 돌려주었다. 일본은 배상금으로 공업과 군사력을 키웠다."], ["5-3-4", "러일 전쟁 후 맺은 포츠머스 조약으로 일본이 인정받은 것은?", "한반도에 대한 지배권", ["타이완 영유권", "랴오둥반도 반환", "류큐 독립"], "일본은 1910년 대한 제국의 국권을 빼앗았다. 그 전에 류큐(오키나와)를 병합하고 운요호 사건으로 조선을 개항시켰다."], ["5-3-5", "운요호 사건을 구실로 맺은 우리나라 최초의 근대적 조약이자 불평등 조약은?", "강화도 조약", ["시모노세키 조약", "미·일 화친 조약", "난징 조약"], "1876년. 치외 법권, 해안 측량권 등을 인정한 불평등 조약."], ["5-3-5", "1894년 전봉준이 이끌고 신분제 폐지 등 폐정 개혁을 요구한 반봉건·반외세 운동은?", "동학 농민 운동", ["갑신정변", "독립 협회 운동", "의병 운동"], "이 운동을 계기로 청과 일본이 군대를 보내 청일 전쟁이 일어났다."], ["5-3-5", "서재필 등이 만들고 만민 공동회를 열어 자주 국권과 의회 설립을 주장한 단체는?", "독립 협회", ["신민회", "동맹회", "국민 회의"], "이후 국권을 지키기 위해 애국 계몽 운동과 의병 운동이 일어났다."], ["6-1-1", "제1차 세계 대전 전 유럽의 대립 구도로 옳은 것은?", "3국 동맹(독일·오스트리아·이탈리아) vs 3국 협상(영국·프랑스·러시아)", ["3국 동맹(영국·프랑스·러시아) vs 3국 협상(독일·오스트리아·이탈리아)", "추축국(독일·이탈리아·일본) vs 연합국", "NATO vs 바르샤바 조약 기구"], "발칸반도에서는 범게르만주의와 범슬라브주의가 맞서 '유럽의 화약고'가 되었다."], ["6-1-1", "제1차 세계 대전이 시작된 계기는?", "사라예보 사건 - 오스트리아 황태자 부부가 세르비아 청년에게 암살됨", ["독일의 폴란드 침공", "일본의 진주만 기습", "파쇼다 사건"], "1914년 보스니아의 사라예보에서 일어났다."], ["6-1-1", "미국이 제1차 세계 대전에 참전한 계기는?", "독일의 무제한 잠수함 작전", ["일본의 진주만 기습", "사라예보 사건", "러시아 혁명"], "영국 배 루시타니아호가 침몰해 미국인이 희생되었다. 러시아는 혁명 뒤 독일과 단독 강화를 맺고 전쟁에서 빠졌다."], ["6-1-1", "제1차 세계 대전의 양상으로 옳지 않은 것은?", "원자 폭탄이 처음 사용되었다", ["참호전으로 전쟁이 길어졌다", "탱크·비행기·독가스 같은 신무기가 등장했다", "온 국민과 자원을 동원한 총력전이었다"], "원자 폭탄은 제2차 세계 대전 막바지(1945)에 사용되었다."], ["6-1-1", "베르사유 조약과 국제 연맹에 대한 설명으로 옳은 것은?", "독일은 식민지를 잃고 막대한 배상금과 군비 축소를 떠안았고, 국제 연맹은 군사적 제재 수단이 없었다", ["독일은 영토를 넓히고 배상금을 받았다", "국제 연맹에는 미국이 중심이 되어 참여했다", "국제 연맹은 안전 보장 이사회를 통해 군대를 보낼 수 있었다"], "국제 연맹(1920)은 미국이 불참하고 강대국이 탈퇴해 힘이 약했다."], ["6-1-2", "러일 전쟁 중 평화 시위대에 군대가 총을 쏜 사건은?", "피의 일요일 사건", ["사라예보 사건", "톈안먼 사건", "난징 대학살"], "1905년. 차르(니콜라이 2세)는 의회 설립을 약속했지만 전제 정치를 계속했다."], ["6-1-2", "러시아 3월 혁명(1917)의 결과는?", "차르 정부가 무너지고 임시 정부가 세워졌다", ["레닌이 소비에트 정부를 세웠다", "소련이 해체되었다", "스탈린이 5개년 계획을 실시했다"], "임시 정부가 전쟁을 계속하자 불만이 커졌다."], ["6-1-2", "러시아 11월 혁명에 대한 설명으로 옳은 것은?", "레닌이 이끈 볼셰비키가 임시 정부를 무너뜨리고 소비에트 정부를 세웠다", ["차르 정부가 무너지고 임시 정부가 세워졌다", "고르바초프가 개혁·개방을 추진했다", "전쟁을 계속하겠다고 선언했다"], "소비에트 정부는 독일과 강화를 맺어 전쟁에서 빠졌다."], ["6-1-2", "레닌이 내전 뒤 경제를 살리려고 일부 자본주의 요소(소규모 개인 기업·상업)를 허용한 정책은?", "신경제 정책(NEP)", ["뉴딜 정책", "5개년 계획", "대약진 운동"], "1922년 소련(소비에트 사회주의 공화국 연방) 수립, 1919년 코민테른을 만들어 혁명을 퍼뜨리려 했다."], ["6-1-2", "레닌 사후 5개년 계획으로 공업화를 밀어붙이고 독재를 한 인물은?", "스탈린", ["트로츠키", "고르바초프", "옐친"], "반대파를 숙청하며 독재 체제를 굳혔다."], ["6-1-3", "제1차 세계 대전 이후 여성 참정권이 크게 확대된 배경은?", "총력전으로 여성의 사회적 역할이 커졌다", ["유럽 통합 운동으로 EU가 생겼다", "대공황으로 실업자가 늘었다", "냉전으로 이념 대립이 심해졌다"], "영국에서는 에멀린 팽크허스트 등 서프러제트가 참정권 운동을 벌였다. 최초로 여성 참정권을 준 나라는 뉴질랜드(1893)."], ["6-1-3", "제1차 세계 대전 이후의 변화로 옳지 않은 것은?", "독일·오스트리아에서 황제권이 더 강해졌다", ["독일·오스트리아·터키에 공화정이 세워졌다", "동유럽에서 여러 나라가 독립했다", "보통 선거가 확대되었다"], "패전국의 제정이 무너지고 공화정이 세워졌다."], ["6-1-4", "대공황이 시작된 계기는?", "1929년 미국 뉴욕 증권 거래소의 주가 대폭락", ["석유 파동", "독일의 폴란드 침공", "사라예보 사건"], "생산은 많은데 사람들의 구매력이 부족했다. 기업·은행이 망하고 실업자가 크게 늘었다."], ["6-1-4", "전체주의에 대한 설명으로 옳은 것은?", "국가와 민족의 이익을 위해 개인의 자유와 권리를 희생시켰다", ["개인의 자유와 인권을 가장 중시했다", "국제 협력과 평화를 앞세웠다", "노동자의 권리를 넓히려 했다"], "이탈리아 무솔리니(파시스트당), 독일 히틀러(나치당), 일본 군국주의."], ["6-1-4", "전체주의 국가와 그 활동이 바르게 짝지어진 것은?", "독일 - 히틀러의 나치당이 유대인을 박해했다", ["이탈리아 - 히틀러가 로마로 진군했다", "일본 - 무솔리니가 만주를 침략했다", "독일 - 파시스트당이 에티오피아를 침략했다"], "이탈리아 무솔리니(파시스트당, 에티오피아 침략), 일본은 만주 사변(1931)·중일 전쟁(1937)."], ["6-1-5", "제2차 세계 대전이 시작된 계기는?", "독일이 독·소 불가침 조약을 맺은 뒤 폴란드를 침공했다", ["사라예보 사건", "일본의 진주만 기습", "독일의 소련 침공"], "1939년. 앞서 독일은 오스트리아를 병합하고 체코슬로바키아를 차지했다."], ["6-1-5", "미국이 제2차 세계 대전에 참전하게 된 사건은?", "일본의 진주만(하와이) 기습", ["독일의 무제한 잠수함 작전", "독일의 폴란드 침공", "미드웨이 해전"], "1941년. 이로써 태평양 전쟁이 시작되었다."], ["6-1-5", "제2차 세계 대전에서 연합국이 전세를 뒤집은 전투가 아닌 것은?", "사라예보 전투", ["미드웨이 해전", "스탈린그라드 전투", "노르망디 상륙 작전"], "미드웨이 해전(태평양), 스탈린그라드 전투(소련), 노르망디 상륙 작전(1944, 파리 해방)."], ["6-1-5", "제2차 세계 대전이 끝나는 순서로 옳은 것은?", "이탈리아 항복 → 독일 항복 → 원자 폭탄 투하 → 일본 항복", ["독일 항복 → 이탈리아 항복 → 일본 항복 → 원자 폭탄 투하", "일본 항복 → 독일 항복 → 이탈리아 항복", "원자 폭탄 투하 → 이탈리아 항복 → 독일 항복 → 일본 항복"], "1945년 히로시마·나가사키에 원자 폭탄이 떨어지고 일본이 항복했다. 추축국은 독일·이탈리아·일본."], ["6-1-5", "한국의 독립을 처음으로 약속한 회담은?", "카이로 회담", ["얄타 회담", "포츠담 회담", "워싱턴 회의"], "카이로 회담(1943, 미·영·중), 얄타 회담(1945, 소련의 대일전 참전), 포츠담 선언(1945, 일본 무조건 항복 요구·한국 독립 재확인)."], ["6-2-1", "나치 독일이 유대인 약 600만 명을 학살한 일은?", "홀로코스트", ["난징 대학살", "드레스덴 폭격", "731부대 실험"], "아우슈비츠 같은 강제 수용소에서 학살했다. 『안네의 일기』에 박해가 기록되어 있다."], ["6-2-1", "일본군이 저지른 전쟁 범죄가 아닌 것은?", "홀로코스트", ["난징 대학살", "731부대의 생체 실험", "일본군 '위안부' 강제 동원"], "강제 징용(하시마섬 등)도 일본의 범죄다."], ["6-2-1", "연합국 쪽에서도 민간인 피해가 컸던 사례로 옳은 것은?", "드레스덴 폭격, 원자 폭탄 투하", ["난징 대학살, 홀로코스트", "731부대, 위안부", "파쇼다 사건, 사라예보 사건"], "전쟁에서는 어느 편이든 민간인이 큰 피해를 입었다."], ["6-2-2", "1941년 루스벨트와 처칠이 발표한 전후 평화의 원칙으로, 국제 연합 창설의 바탕이 된 것은?", "대서양 헌장", ["트루먼 독트린", "평화 10원칙", "14개조 평화 원칙"], "이후 샌프란시스코 회의(1945)에서 국제 연합(UN)이 창설되었다."], ["6-2-2", "국제 연합(UN)이 국제 연맹과 다른 점은?", "안전 보장 이사회를 두어 군사적 제재를 할 수 있다", ["미국이 참여하지 않았다", "패전국만 참여했다", "군사적 제재 수단이 없었다"], "1945년 창설, 1948년 세계 인권 선언 채택."], ["6-2-2", "전쟁 범죄자를 처벌한 재판이 바르게 짝지어진 것은?", "뉘른베르크 재판 - 독일, 도쿄 재판(극동 국제 군사 재판) - 일본", ["도쿄 재판 - 독일, 뉘른베르크 재판 - 일본", "뉘른베르크 재판 - 이탈리아, 도쿄 재판 - 중국", "두 재판 모두 일본 전범만 다루었다"], "도쿄 재판은 일왕을 처벌하지 않았고 731부대·위안부 문제를 제대로 다루지 않은 한계가 있다."], ["6-2-2", "전쟁 범죄를 반성하고 피해를 기억하려는 노력으로 옳지 않은 것은?", "일본 정부가 위안부 문제를 모두 인정하고 배상을 끝냈다", ["독일 총리 브란트가 바르샤바 게토 기념비 앞에서 무릎 꿇고 사죄했다", "위안부 피해자들이 수요 집회를 이어 왔다", "평화의 소녀상을 세워 피해를 기억하고 있다"], "일본은 아직 충분히 사과·배상하지 않았다."]];
+const SPR=["0003", "0010", "0051", "0041", "0565", "0071", "0088", "0581", "0586", "0119", "0144", "0600", "0171", "0613", "0626", "0622", "0632", "0218", "0649", "0653", "0659", "0264", "0669", "0677", "0687", "0685", "0695", "0693", "0704", "0712", "0404", "0396", "0418", "0410", "0746", "0749", "0470", "0752", "0769", "0488", "0776", "0777"];
+const SUBN={'5-1-4':'미국의 발전과 라틴 아메리카의 독립','5-2-1':'산업 혁명','5-2-2':'제국주의','5-3-1':'서아시아의 국민 국가 건설 운동','5-3-2':'인도의 국민 국가 건설 운동','5-3-3':'중국의 국민 국가 건설 운동','5-3-4':'일본의 국민 국가 건설과 제국주의 침략','5-3-5':'조선의 국민 국가 건설 운동','6-1-1':'제1차 세계 대전','6-1-2':'러시아 혁명','6-1-3':'민주주의의 확산','6-1-4':'대공황과 전체주의의 등장','6-1-5':'제2차 세계 대전','6-2-1':'전쟁 범죄와 인권 유린','6-2-2':'인권 회복과 평화 실현','6-3-1':'아시아와 아프리카의 민족 운동','7-1-1':'냉전 체제의 형성','7-1-2':'제3 세계와 냉전 체제의 완화','7-1-3':'냉전 체제의 붕괴','7-2-1':'탈권위주의 운동과 사회 운동','7-3-1':'신자유주의와 현대 세계'};
+const SLIM=30*60;
+function sp(){if(!S.sp3)S.sp3={phase:'intro',i:0,res:{},retry:[],ri:0,t0:0,ji:0,jres:{}};return S.sp3}
+function spLeft(){const p=sp();return p.t0?SLIM-(Date.now()-p.t0)/1000:SLIM}
+function fmt(t){const a=Math.abs(Math.round(t));return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')}
+function spScore(){const p=sp();
+  if(p.phase==='jb'||p.phase==='jdone'){const d=Object.keys(p.jres).length,ok=Object.values(p.jres).filter(v=>v).length;
+    setScore('족보 실전 확인 · '+SPR.length+'문제',ok,' / '+SPR.length+' 정답','푼 문제 '+d,d/SPR.length*100);return;}
+  const done=Object.keys(p.res).length,ok=Object.values(p.res).filter(v=>v===true).length,goal=Math.round(Math.max(0,SLIM-spLeft())/SLIM*CQ.length);
+  setScore('30분 완성 · 핵심 개념 '+CQ.length+'문제',ok,' / '+CQ.length+' 정답',`푼 문제 ${done} · 남은 시간 <b id="spT">${fmt(spLeft())}</b>`+(p.t0&&p.phase==='main'?`<br><span id="spP">${done>=goal?'페이스 좋아요':'목표보다 '+(goal-done)+'문제 늦어요'}</span>`:''),done/CQ.length*100);}
+function spTick(){clearInterval(timerId);timerId=setInterval(()=>{const e=$('spT');if(!e)return;const l=spLeft();e.textContent=l>=0?fmt(l):'시간 초과 +'+fmt(l);e.style.color=l<0?'var(--bad)':(l<300?'#b4530a':'')},500)}
+function showConcept(k,tag,cls,onDone){const q=CQ[k];locked=false;
+  $('tag').textContent=tag;$('tag').className='tag '+cls;$('ref').textContent=q[0]+' '+SUBN[q[0]];$('fb').innerHTML='';$('actions').innerHTML='';
+  const opts=shuffle([q[2],...q[3]]);
+  $('body').innerHTML=`<div class="q" style="font-size:17px;font-weight:700;margin:12px 0 6px">${esc(q[1])}</div>`+opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o)}</button>`).join('');
+  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const ok=opts[+b.dataset.i]===q[2];
+    document.querySelectorAll('.choice').forEach(c=>{c.disabled=true;if(opts[+c.dataset.i]===q[2])c.classList.add('right');else if(c===b)c.classList.add('wrong')});
+    $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="ans">${ok?'정답!':'정답: '+esc(q[2])}</div><div class="ex">${esc(q[4])}</div></div>`;
+    onDone(ok);});}
+function sprIntro(){const p=sp();$('banner').classList.add('hidden');spScore();spTick();
+  $('tag').textContent='30분 완성';$('tag').className='tag t-atk';$('ref').textContent='';$('fb').innerHTML='';
+  const going=p.phase==='main'||p.phase==='retry'||p.phase==='jb';
+  $('body').innerHTML=`<p><b>시험 범위(비상교육 156~204쪽) 전체를 ${CQ.length}문제로 정리했습니다.</b> 족보 1,335문항의 해설에 나오는 핵심 개념(사건, 인물, 조약, 정책, 순서, 헷갈리는 짝)을 하나도 빠짐없이 묻도록 새로 만든 문제입니다. 교과서 순서대로 나옵니다.</p>
+  <p>보기를 읽고 바로 고르는 짧은 문제라서 한 문제에 15초 정도면 됩니다. 맞혀도 틀려도 한 줄 해설을 꼭 읽으세요. 해설에 함께 외울 내용을 묶어 두었습니다. 다 풀면 틀린 문제를 한 번 더 풀고, 약한 소단원을 알려 줍니다. 시간이 남으면 그다음에 족보 원본 문제 ${SPR.length}개로 실전 확인을 합니다.</p>
+  <p class="muted">위의 범위 선택은 이 모드에 적용되지 않습니다. 중간에 나가도 이어서 풀 수 있습니다. 1~4 키로도 답할 수 있습니다.</p>`;
+  $('actions').innerHTML='';
+  if(going){nextBtn(sprNext,'이어서 풀기');const r=document.createElement('button');r.className='b g';r.textContent='처음부터 다시';r.onclick=sprStart;$('actions').appendChild(r);}
+  else nextBtn(sprStart,p.phase==='intro'?'30분 시작하기':'다시 도전하기');}
+function sprStart(){S.sp3={phase:'main',i:0,res:{},retry:[],ri:0,t0:Date.now(),ji:0,jres:{}};save();sprNext();}
+function sprNext(){const p=sp();spTick();$('banner').classList.add('hidden');
+  if(p.phase==='main'){if(p.i>=CQ.length){p.phase='retry';p.retry=CQ.map((q,k)=>k).filter(k=>p.res[k]!==true);p.ri=0;save();
+      if(p.retry.length){spScore();$('banner').textContent=`${CQ.length}문제 끝! 틀린 ${p.retry.length}문제를 한 번 더 풉니다.`;$('banner').classList.remove('hidden');}}
+    else{const k=p.i;spScore();return showConcept(k,`${k+1} / ${CQ.length}`,'t-atk',ok=>{p.res[k]=ok;p.i++;save();spScore();nextBtn(sprNext);});}}
+  if(p.phase==='retry'){if(p.ri>=p.retry.length){p.phase='cdone';save();return sprMid();}
+    const k=p.retry[p.ri];spScore();const keep=!$('banner').classList.contains('hidden');
+    showConcept(k,`오답 다시 ${p.ri+1} / ${p.retry.length}`,'t-wrong',ok=>{if(ok)p.res[k]='r';p.ri++;save();spScore();nextBtn(sprNext);});return;}
+  if(p.phase==='cdone')return sprMid();
+  if(p.phase==='jb'){if(p.ji>=SPR.length){p.phase='jdone';save();return sprMid();}
+    const id=SPR[p.ji],x=BYID[id];spScore();preload(BYID[SPR[p.ji+1]]);
+    showQuestion(x,`족보 실전 ${p.ji+1} / ${SPR.length}`,'t-review',ok=>{p.jres[id]=ok;p.ji++;save();spScore();nextBtn(sprNext);});
+    $('ref').textContent=x.u+' '+SUBN[x.u]+' · '+SRC[x.s]+' '+x.n+'번';return;}
+  return sprMid();}
+function sprMid(){const p=sp();clearInterval(timerId);
+  const first=CQ.filter((q,k)=>p.res[k]===true).length;const used=(Date.now()-p.t0)/1000;
+  const weak={};CQ.forEach((q,k)=>{if(p.res[k]!==true)weak[q[0]]=(weak[q[0]]||0)+1});
+  const jd=p.phase==='jdone';const jok=Object.values(p.jres).filter(v=>v).length;
+  const jweak={};if(jd)SPR.forEach(id=>{if(!p.jres[id]){const u=BYID[id].u;jweak[u]=(jweak[u]||0)+1}});
+  const all=new Set([...Object.keys(weak),...Object.keys(jweak)]);const wl=Object.keys(SUBN).filter(u=>all.has(u));
+  setScore('30분 완성 결과 (핵심 개념, 처음에 맞힌 문제)',first,' / '+CQ.length,'걸린 시간 '+fmt(used),first/CQ.length*100);
+  $('tag').textContent='30분 완성 끝';$('tag').className='tag t-atk';$('ref').textContent='';$('fb').innerHTML='';
+  $('body').innerHTML=`<div class="res"><div>핵심 개념 처음에 맞힌 문제 <span class="big">${first}</span> / ${CQ.length} · 걸린 시간 ${fmt(used)}</div>${jd?`<div>족보 실전 확인 ${jok} / ${SPR.length}</div>`:''}</div>`+
+   (wl.length?`<p style="margin-top:10px"><b>다시 볼 소단원</b> · 학습 모드에서 이 중단원을 골라 족보 문제를 더 풀어 보세요.</p><table>${wl.map(u=>`<tr><td>${u} ${SUBN[u]}</td><td>${[weak[u]?'개념 '+weak[u]+'개':'',jweak[u]?'족보 '+jweak[u]+'개':''].filter(Boolean).join(' · ')} 틀림</td></tr>`).join('')}</table>`:'<p>모든 소단원을 처음에 다 맞혔습니다. 완벽합니다!</p>');
+  $('actions').innerHTML='';
+  if(!jd){nextBtn(()=>{p.phase='jb';p.ji=0;p.jres={};save();sprNext()},'족보 실전 확인 '+SPR.length+'문제 풀기');}
+  const r=document.createElement('button');r.className='b g';r.textContent='처음부터 다시';r.onclick=sprStart;$('actions').appendChild(r);}
+
+/* ---------- 15분 시험지 ---------- */
+const EX=[{"p": 0, "u": "라틴 아메리카", "q": "라틴 아메리카는 16세기부터 에스파냐와 포르투갈의 식민 지배를 받았다.", "b": "", "o": ["O", "X"], "a": 1, "e": "미국 독립과 프랑스 혁명의 영향으로 민족 운동이 퍼졌다."}, {"p": 0, "u": "라틴 아메리카", "q": "라틴 아메리카 식민지인들은 나폴레옹 전쟁으로 에스파냐의 간섭이 약해진 틈을 타 독립운동을 벌였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "배경: 미국 독립·프랑스 혁명의 영향 + 나폴레옹 전쟁."}, {"p": 0, "u": "라틴 아메리카", "q": "라틴 아메리카에서 가장 먼저 독립한 나라는 멕시코이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "아이티(1804). 원래 에스파냐 식민지였다가 18세기 말부터 프랑스 지배 → 흑인 노예들이 프랑스에 저항해 라틴 아메리카 최초의 독립국."}, {"p": 0, "u": "라틴 아메리카", "q": "볼리바르는 베네수엘라·콜롬비아·에콰도르를 합한 콜롬비아 공화국을 세우고, 페루를 해방해 볼리비아 공화국을 세웠다.", "b": "", "o": ["O", "X"], "a": 1, "e": "볼리바르=북쪽. 콜롬비아 지폐 속 인물."}, {"p": 0, "u": "라틴 아메리카", "q": "산마르틴은 아르헨티나의 독립운동을 이끌고 칠레를 해방한 뒤 페루의 독립에도 기여하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "아르헨티나 지폐 속 인물."}, {"p": 0, "u": "라틴 아메리카", "q": "멕시코의 이달고 신부는 민중 봉기를 지휘하였고 '멕시코 독립의 아버지'라 불린다.", "b": "", "o": ["O", "X"], "a": 1, "e": "멕시코는 1821년 에스파냐로부터 독립하여 공화정 수립."}, {"p": 0, "u": "라틴 아메리카", "q": "브라질은 1822년 에스파냐로부터 독립하여 공화정을 세웠다.", "b": "", "o": ["O", "X"], "a": 2, "e": "브라질은 포르투갈로부터 독립(1822), 이후 황제가 헌법을 발표."}, {"p": 0, "u": "라틴 아메리카", "q": "영국은 라틴 아메리카를 새로운 시장으로 이용하려고 독립을 지지하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "다른 유럽 나라들은 다시 식민지로 되돌리려 했다."}, {"p": 0, "u": "라틴 아메리카", "q": "먼로주의는 유럽이 아메리카 대륙에 간섭하는 것을 허용하지 않겠다는 미국의 선언이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "라틴 아메리카 독립에 힘을 실어 줌."}, {"p": 0, "u": "라틴 아메리카", "q": "크리오요는 라틴 아메리카로 이주한 에스파냐인의 후손으로, 독립 이후 정권을 장악하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "대다수 사람은 가난, 군부 세력의 정변으로 혼란 계속."}, {"p": 0, "u": "라틴 아메리카", "q": "독립 이후 라틴 아메리카는 공업 제품을 수출하고 식료품과 원료를 수입하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "거꾸로. 식료품·원료를 팔고 공업 제품·자본을 수입 → 농업·공업 불균형, 미국·유럽에 의존."}, {"p": 0, "u": "라틴 아메리카", "q": "독립 후 영국은 철도와 광산 등의 이권을 차지하였고, 미국은 쿠바를 보호국으로 삼았다.", "b": "", "o": ["O", "X"], "a": 1, "e": "라틴 아메리카에서 영향력을 키움."}, {"p": 0, "u": "산업 혁명", "q": "산업 혁명은 18세기 후반 영국에서 시작되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "기계 발명과 기술 혁신으로 경제·사회 구조가 크게 변함."}, {"p": 0, "u": "산업 혁명", "q": "영국은 일찍부터 정치적 안정을 이루고 국민의 자유로운 경제 활동을 보장하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "+ 석탄·철 풍부, 식민지(원료 공급지·상품 판매처), 인클로저 운동."}, {"p": 0, "u": "산업 혁명", "q": "2차 인클로저 운동으로 땅을 잃은 농민들이 도시로 몰려들어 값싼 노동력을 제공하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "대규모 상업적 농업을 위해 농토에 울타리."}, {"p": 0, "u": "산업 혁명", "q": "영국의 산업 혁명은 모직물 공업에서 시작되었다.", "b": "", "o": ["O", "X"], "a": 2, "e": "면직물 공업. 방적기(실)·방직기(옷감)."}, {"p": 0, "u": "산업 혁명", "q": "제니 방적기, 수력 방적기, 뮬 방적기는 실을 뽑는 기계이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "제니(1764) → 수력(1769, 물의 힘) → 뮬(1779, 둘의 장점)."}, {"p": 0, "u": "산업 혁명", "q": "제임스 와트가 개량한 증기 기관이 기계를 움직이면서 면직물의 대량 생산이 가능해졌다.", "b": "", "o": ["O", "X"], "a": 1, "e": "가내 수공업 쇠퇴, 공장제 기계 공업 확대."}, {"p": 0, "u": "산업 혁명", "q": "산업 혁명은 19세기 초반 미국으로, 19세기 중반 벨기에·프랑스로 퍼졌다.", "b": "", "o": ["O", "X"], "a": 2, "e": "초반 벨기에·프랑스 → 중반 미국 → 후반 독일·러시아·일본(철강·석유 등 중화학 공업)."}, {"p": 0, "u": "산업 혁명", "q": "풀턴은 증기선을 만들었고, 벨은 전화를 시험하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "증기 기관차·증기선(교통), 전신·전화(통신)."}, {"p": 0, "u": "산업 혁명", "q": "산업화로 빈부 격차가 커지고, 주택·화장실 부족과 전염병 같은 도시 문제가 생겼다.", "b": "", "o": ["O", "X"], "a": 1, "e": "상하수도 부족, 아동 노동, 낮은 임금·긴 노동 시간. 디킨스 『어려운 시절』, 『올리버 트위스트』."}, {"p": 0, "u": "산업 혁명", "q": "러다이트 운동은 노동자들이 일자리를 줄인다며 기계를 부순 운동이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "기계 파괴 운동."}, {"p": 0, "u": "산업 혁명", "q": "애덤 스미스는 국가가 경제에 적극적으로 간섭해야 한다고 주장하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "자유방임주의: 국가 간섭 최소화, 개인의 자유로운 경제 활동 → 자본주의를 이론적으로 뒷받침."}, {"p": 0, "u": "산업 혁명", "q": "산업화로 자본가와 노동자라는 새로운 계급이 등장하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "자본가는 참정권을 얻고 의회로 진출."}, {"p": 0, "u": "산업 혁명", "q": "사회주의자들은 토지나 공장 같은 생산 수단을 공동으로 소유하면 빈부 격차를 없앨 수 있다고 주장하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "자본주의 체제를 비판."}, {"p": 0, "u": "산업 혁명", "q": "오언은 협동을 강조하는 작업 공동체(뉴 래너크)를 만들었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "아동 노동 금지, 교육·주택 보급."}, {"p": 0, "u": "산업 혁명", "q": "마르크스는 자본가와 노동자가 힘을 합쳐 이상적인 사회를 만들 수 있다고 보았다.", "b": "", "o": ["O", "X"], "a": 2, "e": "그건 초기 사회주의자(오언 등). 마르크스는 노동자가 단결해 자본가를 무너뜨리고 새 사회를 만들어야 한다고 주장(『자본론』)."}, {"p": 0, "u": "제국주의", "q": "제국주의는 서구 열강이 군사력을 앞세워 약소국을 식민지로 삼은 대외 팽창 정책이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "배경: 값싼 원료 공급지·상품 판매 시장 확보, 남아도는 국내 자본의 투자처."}, {"p": 0, "u": "제국주의", "q": "사회 진화론은 백인종이 유색 인종보다 우월하다는 논리이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "사회 진화론=약소국이 강대국의 지배를 받는 것이 당연. 백인 우월=인종주의. '백인의 짐'(식민지 문명화가 의무)."}, {"p": 0, "u": "제국주의", "q": "베를린 회의는 벨기에의 콩고 사유지 선언을 계기로 열렸다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1884년. '먼저 점령한 나라가 선점권(지배권)을 갖는다'는 분할 원칙에 합의."}, {"p": 0, "u": "제국주의", "q": "영국은 카이로와 케이프타운을 잇는 종단 정책, 프랑스는 알제리에서 마다가스카르까지 잇는 횡단 정책을 폈다.", "b": "", "o": ["O", "X"], "a": 1, "e": "세실 로즈 풍자화(영국 종단)."}, {"p": 0, "u": "제국주의", "q": "파쇼다 사건은 영국과 독일이 충돌한 사건이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "영국과 프랑스(1898). 독일은 모로코를 둘러싸고 프랑스와 대립."}, {"p": 0, "u": "제국주의", "q": "라이베리아와 에티오피아를 제외한 아프리카 대부분이 식민지가 되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "벨기에 레오폴드 2세는 콩고를 사유지로 삼아 착취."}, {"p": 0, "u": "제국주의", "q": "프랑스는 베트남·캄보디아 등 인도차이나반도를, 네덜란드는 인도네시아를 차지하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "영국은 인도(17세기 진출, 19세기 후반 총독 파견해 직접 통치)·미얀마."}, {"p": 0, "u": "제국주의", "q": "하와이를 병합하고 필리핀과 괌을 차지한 나라는 영국이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "미국. 영국=오스트레일리아·뉴질랜드, 독일=마셜 제도·캐롤라인 제도."}, {"p": 0, "u": "제국주의", "q": "중국은 영토가 넓고 인구가 많아 영국·프랑스·독일 등이 이권을 빼앗고 정치에 간섭하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "20세기 초 아시아·태평양 대부분이 열강 지배."}, {"p": 0, "u": "세계적 영향", "q": "19세기 말부터 서양 여러 나라는 영국의 그리니치 천문대를 기준으로 하는 표준시를 사용하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "20세기에는 전 세계가 사용. 경도 15°마다 1시간 차이."}, {"p": 0, "u": "세계적 영향", "q": "산업화와 제국주의의 확산으로 서양의 의식주, 민주주의, 자유주의·민족주의가 세계로 퍼졌다.", "b": "", "o": ["O", "X"], "a": 1, "e": "서구 문물의 확산."}, {"p": 0, "u": "세계적 영향", "q": "식민지 국가는 다른 나라와 자유롭게 교역하며 경제적으로 자립하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "열강이 요구하는 특정 품목만 교역 → 서양 열강에 의존."}, {"p": 0, "u": "세계적 영향", "q": "20세기 초까지 1억 명에 가까운 사람들이 유럽을 떠나 아메리카, 오스트레일리아, 뉴질랜드 등으로 이주하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "도시 인구도 폭발적으로 증가(수도·공업 도시)."}, {"p": 0, "u": "세계적 영향", "q": "제국주의 열강의 자원 착취로 식민지의 산림이 파괴되고, 유럽의 생태환경이 전 세계로 퍼졌다.", "b": "", "o": ["O", "X"], "a": 1, "e": "예: 오스트레일리아에 퍼진 토끼."}, {"p": 0, "u": "오스만 제국", "q": "오스만 제국은 1839년부터 탄지마트라는 근대적 개혁을 추진하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "민족·종교 차별 폐지, 서양식 교육 제도, 징병제 → 성과 미흡."}, {"p": 0, "u": "오스만 제국", "q": "미드하트 파샤 등 혁신 관료들은 근대적 헌법을 마련하고 서양식 의회를 구성하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "보수 세력의 반발과 유럽 열강의 간섭으로 큰 성과 없이 끝남."}, {"p": 0, "u": "오스만 제국", "q": "오스만 제국은 영국과의 전쟁에서 패해 많은 영토를 잃었다.", "b": "", "o": ["O", "X"], "a": 2, "e": "러시아와의 전쟁에서 패배 → 술탄이 헌법 폐지·의회 해산, 절대 권력."}, {"p": 0, "u": "오스만 제국", "q": "청년 튀르크당은 젊은 관리와 지식인들이 결성하여 무력으로 정권을 잡고 헌법과 의회를 부활시켰다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1908년. 여성 차별 금지, 언론 자유, 보통 선거, 산업 육성, 세금 경감."}, {"p": 0, "u": "오스만 제국", "q": "청년 튀르크당은 아랍어 사용을 장려하며 여러 민족을 평등하게 대하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "아랍어 사용 금지 등 극단적 튀르크 민족주의 → 민족 갈등."}, {"p": 0, "u": "인도", "q": "영국은 플라시 전투에서 프랑스를 물리치고 벵골 지역을 다스릴 권리를 얻었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1757년. 19세기 중반 인도 대부분을 식민지로."}, {"p": 0, "u": "인도", "q": "영국은 값싼 면직물을 인도에 수출하여 인도의 면직업이 몰락하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "아편·면화 재배 강요, 힌두교도와 이슬람교도의 종교 갈등을 부추김."}, {"p": 0, "u": "인도", "q": "세포이는 영국 동인도 회사에 고용된 인도인 용병으로, 대부분 힌두교도와 이슬람교도였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "탄약 주머니에 소·돼지의 기름이 칠해져 있다는 소문 → 종교 탄압으로 받아들임."}, {"p": 0, "u": "인도", "q": "세포이의 항쟁은 대규모 민족 운동으로 발전하여 영국을 몰아내는 데 성공하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "델리까지 장악했지만 내부 분열과 영국군 반격으로 실패. 무굴 황제 폐위 → 인도 제국 수립(1877, 영국 왕이 직접 통치)."}, {"p": 0, "u": "인도", "q": "인도 국민 회의는 영국이 인도인의 불만을 가라앉히려고 만든 단체이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1885년. 초기에는 영국에 협조적."}, {"p": 0, "u": "인도", "q": "벵골 분할령은 힌두교도가 많은 동벵골과 이슬람교도가 많은 서벵골로 나눈 것이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "거꾸로. 서벵골=힌두교도, 동벵골=이슬람교도(1905)."}, {"p": 0, "u": "인도", "q": "인도 국민 회의는 영국 상품 배척, 스와라지(자치), 스와데시(국산품 애용), 국민 교육을 주장하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "계층·종교를 넘어 대규모 민족 운동으로."}, {"p": 0, "u": "인도", "q": "인도인의 저항으로 영국은 벵골 분할령을 취소하고 형식적으로 자치를 인정하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "반영 운동의 결과."}, {"p": 0, "u": "중국", "q": "18세기 중반 이후 청은 광저우에서만 서양과 무역을 허락하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "영국은 차·비단·도자기 수입으로 은 유출 → 인도산 아편을 몰래 팔기 시작."}, {"p": 0, "u": "중국", "q": "제1차 아편 전쟁은 청이 아편을 몰수하고 단속하자 영국이 일으켰다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1840~1842년."}, {"p": 0, "u": "중국", "q": "난징 조약으로 홍콩을 넘기고 상하이 등 5개 항구를 열었으며, 공행 제도를 폐지하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "외국인은 외국 법으로 처벌(영사 재판권), 배상금 1,200만 달러."}, {"p": 0, "u": "중국", "q": "제2차 아편 전쟁은 애로호 사건을 구실로 영국과 미국이 일으켰다.", "b": "", "o": ["O", "X"], "a": 2, "e": "영국과 프랑스 연합(1856~1860). 톈진·베이징 조약: 추가 개항, 크리스트교 포교, 외국 공사 베이징 주재."}, {"p": 0, "u": "중국", "q": "태평천국 운동은 홍수전이 만주족을 몰아내고 한족의 국가를 세우자며 일으켰다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1851년. 크리스트교 영향, 토지 균등 분배·남녀평등. 아편 전쟁 배상금 때문에 세금이 늘어 농민 불만."}, {"p": 0, "u": "중국", "q": "태평천국 운동은 신사층이 모집한 의용군과 외국 군대에 진압되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1864년. 내부 분열로 약화."}, {"p": 0, "u": "중국", "q": "양무운동은 이홍장 등 한인 관료들이 중국의 사상과 제도는 유지하고 서양의 기술만 받아들이려 한 운동이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1861년 시작, 부국강병 → 청일 전쟁 패배로 한계."}, {"p": 0, "u": "중국", "q": "변법자강 운동은 캉유웨이 등이 메이지 유신을 본받아 의회 설립, 입헌 군주제를 추진한 운동이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1898년. 상공업 육성도. 보수 세력의 반대로 실패. 량치차오도 주장."}, {"p": 0, "u": "중국", "q": "의화단은 '청을 도와 서양 세력을 쫓아내자'라는 구호를 내걸고 선교사, 교회, 철도를 공격하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1899년. 영국·일본 등 8개국 연합군에 진압 → 신축 조약, 배상금."}, {"p": 0, "u": "중국", "q": "쑨원은 미국에서 중국 동맹회를 결성하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "일본(도쿄)에서 결성(1905). 삼민주의를 내세워 혁명 운동 주도."}, {"p": 0, "u": "중국", "q": "삼민주의의 민족주의는 공화제 국가를 세우는 것이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "민족주의=만주족의 청을 몰아내고 한족 국가, 민권주의=공화제 국가, 민생주의=토지 균등 분배로 생활 안정."}, {"p": 0, "u": "중국", "q": "청 정부가 민간 철도를 국유화하고 외국 자본을 빌리려 하자 반대 운동이 일어났다.", "b": "", "o": ["O", "X"], "a": 1, "e": "철도 보호 운동 → 우창 신식 군대 봉기 → 신해혁명(1911)."}, {"p": 0, "u": "중국", "q": "신해혁명 이듬해 쑨원이 임시 대총통이 되고 중화민국이 수립되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1912년. 위안스카이가 혁명 세력과 타협해 청 황제를 몰아내고 대총통 → 스스로 황제라 칭함 → 사망 후 군벌 등장."}, {"p": 0, "u": "일본", "q": "미일 화친 조약(1854)으로 일본은 항구를 열고 미국에 최혜국 대우를 인정하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "최혜국 대우=가장 유리한 조항이 이미 조약을 맺은 나라에도 부여됨."}, {"p": 0, "u": "일본", "q": "미일 수호 통상 조약(1858)으로 미국의 영사 재판권이 인정되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "영사 재판권=영사가 자국 법으로 자국민을 재판."}, {"p": 0, "u": "일본", "q": "메이지 유신은 지방의 하급 무사들이 에도 막부를 무너뜨리고 천황 중심의 정권을 세운 것이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1868년. 배경: 막부의 굴욕 외교, 외국 상품·물가 상승."}, {"p": 0, "u": "일본", "q": "메이지 정부는 다이묘의 영지를 없애고 현을 설치하여 중앙 집권을 강화하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "유학생·사절단(이와쿠라 사절단) 파견, 서양식 교육, 과학 기술 도입."}, {"p": 0, "u": "일본", "q": "일본 제국 헌법(1889)은 국민 주권을 규정하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "천황의 절대적인 권력을 인정. 의회를 세워 입헌 군주국의 모습."}, {"p": 0, "u": "일본", "q": "일본은 류큐를 차지하여 오키나와현으로 만들었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "조선도 압박해 개항시킴."}, {"p": 0, "u": "일본", "q": "시모노세키 조약으로 일본은 랴오둥반도와 타이완, 막대한 배상금을 얻었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "청은 조선이 자주국임을 확인. 배상금으로 군비 확장·산업화(야하타 제철소)."}, {"p": 0, "u": "일본", "q": "삼국 간섭은 영국·프랑스·독일이 일본을 압박한 사건이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "러시아·프랑스·독일(1895) → 랴오둥반도를 청에 반환."}, {"p": 0, "u": "일본", "q": "일본은 영국과 동맹을 맺고 러일 전쟁을 일으켰으며, 영국과 미국의 지원을 받았다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1904년 → 포츠머스 조약으로 한반도 지배권 인정."}, {"p": 0, "u": "조선", "q": "조선은 운요호 사건을 계기로 일본과 강화도 조약을 맺었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1876년. 부산 포함 3곳 개항. 최초의 근대적 조약이자 불평등 조약. 이후 미국 등 서양과도 조약."}, {"p": 0, "u": "조선", "q": "갑신정변은 전봉준 등 농민들이 일으켰다.", "b": "", "o": ["O", "X"], "a": 2, "e": "김옥균 등 급진 개화파(1884). 개화 정책 vs 유생 반발 → 입장 대립."}, {"p": 0, "u": "조선", "q": "동학 농민 운동은 탐관오리의 횡포와 외국 세력의 침입에 저항하여 일어났다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1894년, 전봉준. 일본이 진압을 명분으로 군대를 보내 정치 간섭."}, {"p": 0, "u": "조선", "q": "갑오개혁은 김홍집을 중심으로 한 정부가 신분제와 과거제를 폐지한 개혁이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "일본의 개혁 강요 속에 추진. 군국기무처 중심."}, {"p": 0, "u": "조선", "q": "고종은 을미사변 이후 일본의 감시를 피해 러시아 공사관으로 옮겼다(아관 파천).", "b": "", "o": ["O", "X"], "a": 1, "e": "1896년."}, {"p": 0, "u": "조선", "q": "독립 협회는 서재필 등이 만들어 독립문을 세우고 만민 공동회를 열었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "독립신문 발간, 자주 국권 운동, 의회 설립 주장."}, {"p": 0, "u": "조선", "q": "고종은 경운궁(덕수궁)으로 돌아와 황제에 즉위하고 대한 제국을 선포하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1897년. 군사 제도 개혁, 근대적 교육 시설."}, {"p": 0, "u": "조선", "q": "일본은 을사늑약으로 대한 제국의 외교권을 빼앗고, 1910년 강제로 병합하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "을사늑약 1905년."}, {"p": 0, "u": "조선", "q": "의병들은 일본의 탄압을 피해 만주와 연해주 등지로 이동하여 독립군으로 활약하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "을사늑약 이후 전국으로 확산."}, {"p": 0, "u": "조선", "q": "애국 계몽 운동은 무장 투쟁으로 국권을 되찾으려 하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "지식인·관료가 개화사상과 독립 협회를 계승해 학교 설립, 신문·잡지 발간 등 실력 양성으로 국권 회복."}, {"p": 0, "u": "제1차 세계 대전", "q": "독일은 프랑스를 견제하려고 오스트리아·헝가리 제국, 이탈리아와 3국 동맹을 맺었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1882년. 이에 맞서 영국이 프랑스·러시아와 3국 협상(1907)."}, {"p": 0, "u": "제1차 세계 대전", "q": "3국 협상은 영국·프랑스·이탈리아가 맺었다.", "b": "", "o": ["O", "X"], "a": 2, "e": "영국·프랑스·러시아(1907)."}, {"p": 0, "u": "제1차 세계 대전", "q": "오스트리아·헝가리 제국은 범슬라브주의를 내세워 보스니아 헤르체고비나를 병합하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "범게르만주의를 내세움. 세르비아 등은 범슬라브주의."}, {"p": 0, "u": "제1차 세계 대전", "q": "사라예보 사건은 오스트리아·헝가리 제국의 황태자 부부가 세르비아계 청년에게 암살된 사건이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1914년 → 오헝이 세르비아에 선전 포고 → 러시아는 세르비아, 독일은 오헝 지지."}, {"p": 0, "u": "제1차 세계 대전", "q": "전쟁이 시작되자 이탈리아는 동맹국 편으로 참전하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "동맹국 일원이던 이탈리아는 연합국(협상국) 편으로 돌아섬. 오스만 제국·불가리아는 동맹국 편."}, {"p": 0, "u": "제1차 세계 대전", "q": "서부 전선에서는 구덩이를 파고 대치하는 참호전이 벌어져 전쟁이 길어졌다.", "b": "", "o": ["O", "X"], "a": 1, "e": "마른 전투(1914) 이후 4년 동안 참호전. 베르됭 전투(1916, 303일)='군인들의 공동묘지'."}, {"p": 0, "u": "제1차 세계 대전", "q": "영국이 바닷길을 막자 독일은 무제한 잠수함 작전을 펼쳤고, 이를 계기로 미국이 참전하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "루시타니아호 침몰(1915)로 많은 미국인 사망."}, {"p": 0, "u": "제1차 세계 대전", "q": "러시아는 국내에서 혁명이 일어나자 독일과 단독으로 조약을 맺고 전쟁에서 물러났다.", "b": "", "o": ["O", "X"], "a": 1, "e": "이후 독일의 서부 총공격 실패, 동맹국 항복."}, {"p": 0, "u": "제1차 세계 대전", "q": "제1차 세계 대전은 독일 황제가 항복을 선언하면서 끝났다.", "b": "", "o": ["O", "X"], "a": 2, "e": "독일에서 혁명으로 들어선 새 정부가 항복 선언(1918)."}, {"p": 0, "u": "제1차 세계 대전", "q": "제1차 세계 대전에서는 탱크, 전투기, 잠수함, 독가스, 기관총 등 신무기가 등장하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "국가의 모든 힘과 자원을 투입한 총력전. 여성은 간호병·공장, 식민지인도 동원."}, {"p": 0, "u": "제1차 세계 대전", "q": "윌슨의 14개조 평화 원칙에 담긴 민족 자결주의는 모든 식민지에 적용되었다.", "b": "", "o": ["O", "X"], "a": 2, "e": "패전국 식민지 일부에만 적용."}, {"p": 0, "u": "제1차 세계 대전", "q": "베르사유 조약으로 독일은 군비를 축소하고 막대한 배상금을 지불하게 되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "전쟁 책임이 독일에 있음을 명시, 해외 식민지 포기, 자르 탄광 채굴권 프랑스로. 다른 패전국과도 조약 → 베르사유 체제."}, {"p": 0, "u": "제1차 세계 대전", "q": "국제 연맹은 미국 등 강대국이 참여하지 않았고 군사적 수단이 없어 영향력이 약했다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1920년 창설. 미국·소련 불참."}, {"p": 0, "u": "러시아 혁명", "q": "러일 전쟁으로 생활이 어려워진 노동자들의 시위에 정부군이 발포한 사건이 피의 일요일 사건이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1905년. 차르 니콜라이 2세가 개혁을 약속했지만 성과 없음."}, {"p": 0, "u": "러시아 혁명", "q": "3월 혁명으로 레닌이 이끄는 소비에트 정부가 세워졌다.", "b": "", "o": ["O", "X"], "a": 2, "e": "3월 혁명(1917): 식량 배급·전쟁 중지·차르 타도 → 소비에트 결성, 차르 몰아내고 임시 정부. 11월 혁명: 레닌의 볼셰비키가 임시 정부를 무너뜨리고 소비에트 정부."}, {"p": 0, "u": "러시아 혁명", "q": "소비에트는 노동자와 군인들로 이루어진 대표자 회의이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "볼셰비키=러시아 사회주의 노동당의 급진파(다수파)."}, {"p": 0, "u": "러시아 혁명", "q": "소비에트 정부는 토지와 산업을 국가가 직접 소유하는 개혁을 추진하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "독일과 조약을 맺어 전쟁 중단."}, {"p": 0, "u": "러시아 혁명", "q": "신경제 정책(NEP)은 레닌이 경제난이 심해지자 자본주의 요소를 일부 도입한 정책이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1922년 소비에트 사회주의 공화국 연방(소련) 수립."}, {"p": 0, "u": "러시아 혁명", "q": "스탈린은 농업의 집단화와 중공업 중심의 5개년 계획을 추진하고 공산당 독재를 강화하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "반대파 탄압."}, {"p": 0, "u": "러시아 혁명", "q": "레닌은 코민테른을 만들어 사회주의 혁명을 전 세계로 확산하고자 하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "식민지 해방 운동 지원 → 여러 나라에서 공산당 조직."}, {"p": 0, "u": "민주주의", "q": "제1차 세계 대전이 끝나기 직전 독일에서 혁명이 일어나 독일 제국이 무너지고 바이마르 공화국이 수립되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1919년 바이마르 헌법: 노동자의 권리, 여성 참정권 보장."}, {"p": 0, "u": "민주주의", "q": "오스트리아·헝가리 제국이 해체된 뒤 여러 민주 공화국이 탄생하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "패전국 식민지였던 폴란드·체코슬로바키아(·유고슬라비아) 등이 민족 자결주의로 독립, 대부분 민주주의 헌법."}, {"p": 0, "u": "민주주의", "q": "제1차 세계 대전 후 재산이나 성별에 따른 선거권 제한이 사라지고 보통 선거가 자리를 잡았다.", "b": "", "o": ["O", "X"], "a": 1, "e": "보통 선거=일정 연령이면 누구나 선거 참여."}, {"p": 0, "u": "민주주의", "q": "여성 참정권을 가장 먼저 인정한 나라는 영국이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "뉴질랜드(1893). 영국은 1918년 30세 이상, 1928년 21세 이상."}, {"p": 0, "u": "민주주의", "q": "전쟁에서 여성의 사회적·경제적 역할이 커지면서 여성 참정권 요구가 힘을 얻었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "간호사·무기 공장. 영국 서프러제트, 팽크허스트."}, {"p": 0, "u": "대공황·2차 대전", "q": "대공황은 1929년 뉴욕 증권 거래소의 주가 폭락으로 시작되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "생산을 소비가 따라가지 못해 재고 → 실업 → 소비 감소 악순환. 미국에 의존하던 나라로 확산."}, {"p": 0, "u": "대공황·2차 대전", "q": "루스벨트의 뉴딜 정책은 정부가 기업의 생산량을 조절하고 대규모 공공사업을 실시한 정책이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "정부가 경제 활동에 적극 개입, 실업자에게 일자리."}, {"p": 0, "u": "대공황·2차 대전", "q": "영국과 프랑스는 식민지를 이용하고, 수입품에 높은 관세를 매기는 보호 무역 정책을 펼쳤다.", "b": "", "o": ["O", "X"], "a": 1, "e": "본국 상품을 식민지에 판매."}, {"p": 0, "u": "대공황·2차 대전", "q": "전체주의는 개인의 자유를 국가보다 우선시하는 사상이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "민족이나 국가 전체의 이익을 최우선, 개인의 희생 강요."}, {"p": 0, "u": "대공황·2차 대전", "q": "이탈리아에서는 무솔리니가 이끄는 나치스가 정권을 잡았다.", "b": "", "o": ["O", "X"], "a": 2, "e": "무솔리니=파시스트당(1922), 히틀러=나치스(인종주의, 유대인 탄압). 일본=군부의 군국주의."}, {"p": 0, "u": "대공황·2차 대전", "q": "일본은 국제 연맹을 탈퇴하고 중일 전쟁을 일으켰다.", "b": "", "o": ["O", "X"], "a": 1, "e": "중일 전쟁 1937~1945. 이탈리아는 에티오피아 침략, 독일은 오스트리아 병합·체코슬로바키아 점령."}, {"p": 0, "u": "대공황·2차 대전", "q": "이탈리아·독일·일본은 군사 동맹을 맺어 추축국 진영을 형성하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "독일은 소련과 독소 불가침 조약 → 폴란드 공격 → 영국·프랑스가 선전 포고(1939)."}, {"p": 0, "u": "대공황·2차 대전", "q": "독일은 독소 불가침 조약을 끝까지 지켰다.", "b": "", "o": ["O", "X"], "a": 2, "e": "1941년 조약을 어기고 소련을 공격."}, {"p": 0, "u": "대공황·2차 대전", "q": "미국이 석유 수출을 금지하자 일본은 하와이 진주만을 기습 공격하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1941년, 아시아 태평양 전쟁 시작. 일본은 전쟁 물자를 위해 동남아시아 침략."}, {"p": 0, "u": "대공황·2차 대전", "q": "1942년 미국은 미드웨이 해전에서, 소련은 스탈린그라드 전투에서 승리하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "연합국 전세 유리 → 이탈리아 진격, 무솔리니 정권 무너뜨림."}, {"p": 0, "u": "대공황·2차 대전", "q": "연합국은 노르망디 상륙 작전으로 파리를 해방하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1944년."}, {"p": 0, "u": "대공황·2차 대전", "q": "제2차 세계 대전은 일본이 먼저 항복하고 이어 독일이 항복하면서 끝났다.", "b": "", "o": ["O", "X"], "a": 2, "e": "독일 항복(1945.5.) → 원자 폭탄 → 일본 무조건 항복(1945.8.) → 국제 연합 창설(1945.10.)."}, {"p": 0, "u": "대공황·2차 대전", "q": "제2차 세계 대전 중 개발된 페니실린은 많은 병사의 목숨을 살렸다.", "b": "", "o": ["O", "X"], "a": 1, "e": "플레밍(1928) 발견, 1943년 대량 생산. 핵무기는 오펜하이머 등 → 히로시마·나가사키."}, {"p": 0, "u": "전쟁 범죄", "q": "제2차 세계 대전에서는 민간인을 포함해 약 5,000만 명이 목숨을 잃었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "대량 살상 무기, 도시 폭격(런던·베를린 폐허)."}, {"p": 0, "u": "전쟁 범죄", "q": "식민지 주민들은 전쟁터의 총알받이나 군수 공장의 노동에 강제로 동원되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "독일과 일본은 살아 있는 사람을 상대로 생체 실험."}, {"p": 0, "u": "전쟁 범죄", "q": "난징 대학살은 일본군이 중화민국의 수도 난징을 점령하여 포로와 민간인을 살해한 사건이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1937년, 희생자 약 30만 명. 미니 보트린의 일기."}, {"p": 0, "u": "전쟁 범죄", "q": "홀로코스트로 희생된 유대인은 약 6만 명이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "약 600만 명. 유대인 차별법 → 격리 → 수용소(강제 노동, 생체 실험, 가스실). 아우슈비츠(폴란드)."}, {"p": 0, "u": "전쟁 범죄", "q": "일본은 1930년대 초부터 점령지와 전투 지역에 군대 위안소를 설치하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "한국·중국·필리핀·인도네시아 등에서 여성을 끌고 가 '위안부'의 삶 강요."}, {"p": 0, "u": "전쟁 범죄", "q": "일본은 패전 직후 '위안부' 운영 사실을 숨기려고 여성들을 학살하기도 하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "김학순의 공개 증언(1991). 일본 정부는 아직 공식 사죄·보상을 하지 않음."}, {"p": 0, "u": "전쟁 범죄", "q": "『안네의 일기』는 나치스를 피해 숨어 살던 유대인 소녀가 쓴 일기이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "엘리 위젤의 『나이트』(수용소 경험 소설), 드레스덴 폭격 목격담도 교과서 자료."}, {"p": 0, "u": "평화 노력", "q": "대서양 헌장(1941)은 미국과 영국의 대표가 발표한 전후 평화 원칙이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "루스벨트·처칠, 영토 확대 안 함·민족 자결 등 8개 원칙."}, {"p": 0, "u": "평화 노력", "q": "카이로 회담에서 소련의 대일전 참전이 결정되었다.", "b": "", "o": ["O", "X"], "a": 2, "e": "카이로(1943)=한국 독립과 일본의 무조건 항복 문제. 얄타(1945)=미·영·프·소의 독일 분할 점령, 소련의 대일전 참전. 포츠담(1945)=전후 처리 결정."}, {"p": 0, "u": "평화 노력", "q": "국제 연합(UN)은 대서양 헌장의 정신에 따라 1945년에 창설되었다.", "b": "", "o": ["O", "X"], "a": 1, "e": "미국·소련 등 강대국 참여, 분쟁 시 군사적 수단 동원 가능(국제 연맹과의 차이)."}, {"p": 0, "u": "평화 노력", "q": "국제 연합 안전 보장 이사회의 상임 이사국은 미국, 소련, 영국, 중국, 프랑스이다.", "b": "", "o": ["O", "X"], "a": 1, "e": "총회, 안전 보장 이사회, 유네스코, 세계 보건 기구 등. 평화 유지군 파견."}, {"p": 0, "u": "평화 노력", "q": "뉘른베르크 재판은 일본의 전쟁 범죄자를 재판하였다.", "b": "", "o": ["O", "X"], "a": 2, "e": "독일 전범(12명 사형), '반인륜적 범죄' 개념 최초 적용. 일본은 도쿄의 극동 국제 군사 재판(총리 포함 7명 사형)."}, {"p": 0, "u": "평화 노력", "q": "극동 국제 군사 재판에서 일본 천황과 731 부대 책임자는 처벌받지 않았다.", "b": "", "o": ["O", "X"], "a": 1, "e": "처벌이 제대로 이루어지지 않음."}, {"p": 0, "u": "평화 노력", "q": "아이히만은 유대인을 수용소로 보내는 일을 맡았던 인물로, 전쟁이 끝나고 17년 만에 교수형을 선고받았다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1961년 재판. '명령에 따랐을 뿐'이라고 주장."}, {"p": 0, "u": "평화 노력", "q": "로카르노 조약은 전쟁 배상금 문제와 외교 관계를 논의한 회의이다.", "b": "", "o": ["O", "X"], "a": 2, "e": "그건 제노바 회의(1922). 로카르노 조약(1925)=유럽의 국경선 문제 처리."}, {"p": 0, "u": "평화 노력", "q": "켈로그·브리앙 조약은 국제 분쟁을 해결하고자 전쟁을 일으키는 행위를 불법으로 정하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1928년."}, {"p": 0, "u": "평화 노력", "q": "서독의 빌리 브란트 총리는 유대인 위령탑에 무릎을 꿇고 나치스의 죄를 인정하였다.", "b": "", "o": ["O", "X"], "a": 1, "e": "1970년. 유럽 여러 나라가 공동 역사 교과서 편찬, 박물관·추모관(야드바셈 등) 건립."}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["아이티 독립", "멕시코 독립"], "a": 1, "e": "아이티 독립 → 멕시코 독립 (1804 → 1821)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["브라질 독립", "멕시코 독립"], "a": 2, "e": "멕시코 독립 → 브라질 독립 (1821 → 1822)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["플라시 전투", "세포이의 항쟁"], "a": 1, "e": "플라시 전투 → 세포이의 항쟁 (1757 → 1857)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["세포이의 항쟁", "인도 제국 수립"], "a": 1, "e": "세포이의 항쟁 → 인도 제국 수립 (1857 → 1877)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["인도 국민 회의 결성", "벵골 분할령"], "a": 1, "e": "인도 국민 회의 결성 → 벵골 분할령 (1885 → 1905)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["태평천국 운동", "제1차 아편 전쟁"], "a": 2, "e": "제1차 아편 전쟁 → 태평천국 운동 (1840 → 1851)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["양무운동 시작", "제2차 아편 전쟁"], "a": 2, "e": "제2차 아편 전쟁 → 양무운동 시작 (1856 → 1861)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["의화단 운동", "변법자강 운동"], "a": 2, "e": "변법자강 운동 → 의화단 운동 (1898 → 1899)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["중국 동맹회 결성", "신해혁명"], "a": 1, "e": "중국 동맹회 결성 → 신해혁명 (1905 → 1911)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["미일 수호 통상 조약", "미일 화친 조약"], "a": 2, "e": "미일 화친 조약 → 미일 수호 통상 조약 (1854 → 1858)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["메이지 유신", "일본 제국 헌법"], "a": 1, "e": "메이지 유신 → 일본 제국 헌법 (1868 → 1889)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["삼국 간섭", "청일 전쟁"], "a": 2, "e": "청일 전쟁 → 삼국 간섭 (1894 → 1895)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["러일 전쟁", "삼국 간섭"], "a": 2, "e": "삼국 간섭 → 러일 전쟁 (1895 → 1904)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["갑신정변", "강화도 조약"], "a": 2, "e": "강화도 조약 → 갑신정변 (1876 → 1884)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["동학 농민 운동", "아관 파천"], "a": 1, "e": "동학 농민 운동 → 아관 파천 (1894 → 1896)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["독립 협회 설립", "대한 제국 선포"], "a": 1, "e": "독립 협회 설립 → 대한 제국 선포 (1896 → 1897)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["한국 병합", "을사늑약"], "a": 2, "e": "을사늑약 → 한국 병합 (1905 → 1910)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["탄지마트 시작", "청년 튀르크당 혁명"], "a": 1, "e": "탄지마트 시작 → 청년 튀르크당 혁명 (1839 → 1908)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["베를린 회의", "파쇼다 사건"], "a": 1, "e": "베를린 회의 → 파쇼다 사건 (1884 → 1898)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["3국 동맹", "3국 협상"], "a": 1, "e": "3국 동맹 → 3국 협상 (1882 → 1907)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["루시타니아호 침몰", "사라예보 사건"], "a": 2, "e": "사라예보 사건 → 루시타니아호 침몰 (1914 → 1915)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["러시아 3월 혁명", "피의 일요일 사건"], "a": 2, "e": "피의 일요일 사건 → 러시아 3월 혁명 (1905 → 1917)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["파리 강화 회의", "러시아 11월 혁명"], "a": 2, "e": "러시아 11월 혁명 → 파리 강화 회의 (1917 → 1919)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["국제 연맹 창설", "소련 수립"], "a": 1, "e": "국제 연맹 창설 → 소련 수립 (1920 → 1922)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["파시스트당 집권", "대공황"], "a": 1, "e": "파시스트당 집권 → 대공황 (1922 → 1929)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["제노바 회의", "로카르노 조약"], "a": 1, "e": "제노바 회의 → 로카르노 조약 (1922 → 1925)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["대공황", "켈로그·브리앙 조약"], "a": 2, "e": "켈로그·브리앙 조약 → 대공황 (1928 → 1929)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["중일 전쟁", "독일의 폴란드 공격"], "a": 1, "e": "중일 전쟁 → 독일의 폴란드 공격 (1937 → 1939)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["대서양 헌장", "카이로 회담"], "a": 1, "e": "대서양 헌장 → 카이로 회담 (1941 → 1943)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["노르망디 상륙 작전", "미드웨이 해전"], "a": 2, "e": "미드웨이 해전 → 노르망디 상륙 작전 (1942 → 1944)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["얄타 회담", "국제 연합 창설"], "a": 1, "e": "얄타 회담 → 국제 연합 창설 (1945년 초 → 1945.10.)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["일본 항복", "독일 항복"], "a": 2, "e": "독일 항복 → 일본 항복 (1945.5. → 1945.8.)"}, {"p": 1, "u": "", "q": "먼저 일어난 것은?", "b": "", "o": ["아이히만 재판", "뉘른베르크 재판"], "a": 2, "e": "뉘른베르크 재판 → 아이히만 재판 (1945~1946 → 1961)"}, {"p": 2, "u": "5단원 01·02", "q": "<보기>에서 옳은 것은 모두 몇 개인가?", "b": "ㄱ. 볼리바르는 콜롬비아 공화국과 볼리비아 공화국을 세웠다.\nㄴ. 브라질은 포르투갈로부터 독립한 뒤 황제가 헌법을 발표하였다.\nㄷ. 산업 혁명 이후 가내 수공업이 크게 확대되었다.\nㄹ. 제국주의 국가들은 모든 인종이 평등하다고 생각하였다.\nㅁ. 프랑스와 영국은 아프리카를 침략하는 과정에서 파쇼다 지역에서 충돌하였다.", "o": ["1개", "2개", "3개", "4개", "5개"], "a": 3, "e": "틀린 것: ㄷ, ㄹ. 가내 수공업은 쇠퇴(공장제 기계 공업 확대). 제국주의는 인종주의(백인 우월)."}, {"p": 2, "u": "5단원 03 (오스만·인도·중국)", "q": "<보기>에서 옳은 것은 모두 몇 개인가?", "b": "ㄱ. 탄지마트로 민족·종교에 따른 차별을 없애고 징병제를 실시하였다.\nㄴ. 인도 국민 회의는 처음부터 영국에 맞서 무장 투쟁을 하였다.\nㄷ. 세포이의 항쟁이 진압된 뒤 무굴 제국 황제가 폐위되었다.\nㄹ. 양무운동은 청일 전쟁의 패배로 한계가 드러났다.\nㅁ. 위안스카이는 공화정을 끝까지 지키다 사망하였다.", "o": ["1개", "2개", "3개", "4개", "5개"], "a": 3, "e": "틀린 것: ㄴ, ㅁ. 인도 국민 회의는 초기 영국에 협조적. 위안스카이는 스스로 황제라 칭함 → 사망 후 군벌."}, {"p": 2, "u": "5단원 03 (일본·조선)", "q": "<보기>에서 옳은 것은 모두 몇 개인가?", "b": "ㄱ. 일본은 메이지 유신 이후 서양에 유학생과 사절단을 파견하였다.\nㄴ. 일본은 청일 전쟁 배상금으로 군사 시설을 늘리고 산업화를 추진하였다.\nㄷ. 포츠머스 조약으로 일본은 랴오둥반도를 넘겨받았다.\nㄹ. 강화도 조약은 조선이 외국과 맺은 최초의 근대적 조약이다.\nㅁ. 동학 농민 운동을 계기로 일본이 조선에 군대를 보내 정치에 간섭하였다.", "o": ["1개", "2개", "3개", "4개", "5개"], "a": 4, "e": "틀린 것: ㄷ. 랴오둥반도는 시모노세키 조약(그 뒤 삼국 간섭으로 반환). 포츠머스 조약=한반도 지배권."}, {"p": 2, "u": "6단원 01 (1차 대전·러시아·민주주의)", "q": "<보기>에서 옳은 것은 모두 몇 개인가?", "b": "ㄱ. 범게르만주의는 독일의 주도 아래 게르만족을 통합하려 한 사상이다.\nㄴ. 베르사유 조약으로 독일은 해외 식민지를 그대로 유지하였다.\nㄷ. 볼셰비키는 러시아 사회주의 노동당의 급진파이다.\nㄹ. 바이마르 헌법은 노동자의 권리와 여성의 참정권을 보장하였다.\nㅁ. 영국은 1918년에 21세 이상 여성에게 참정권을 주었다.", "o": ["1개", "2개", "3개", "4개", "5개"], "a": 3, "e": "틀린 것: ㄴ, ㅁ. 독일은 해외 식민지에 관한 모든 권리를 연합국에 넘김. 영국 1918년=30세 이상, 1928년=21세 이상."}, {"p": 2, "u": "6단원 01 (대공황·2차 대전)", "q": "<보기>에서 옳은 것은 모두 몇 개인가?", "b": "ㄱ. 대공황은 미국 경제에 의존하던 여러 나라로 퍼져 나갔다.\nㄴ. 히틀러가 이끄는 나치스는 국민의 지지를 받아 정권을 장악하였다.\nㄷ. 이탈리아는 에티오피아를 침략하였다.\nㄹ. 제2차 세계 대전 후 국제 연맹이 창설되었다.\nㅁ. 독일은 소련을 공격하기 전에 덴마크와 노르웨이, 프랑스 파리를 점령하였다.", "o": ["1개", "2개", "3개", "4개", "5개"], "a": 4, "e": "틀린 것: ㄹ. 2차 대전 후 창설된 것은 국제 연합(UN, 1945.10.). 국제 연맹은 1차 대전 후(1920)."}, {"p": 2, "u": "6단원 02 (전쟁 범죄·평화)", "q": "<보기>에서 옳은 것은 모두 몇 개인가?", "b": "ㄱ. 제2차 세계 대전에 참가한 국가는 모두 민간인을 공격하지 않았다.\nㄴ. 일본은 한국, 중국 등의 점령지에서 수만 명의 여성을 끌고 가 '위안부'의 삶을 강요하였다.\nㄷ. 미국과 소련은 모두 국제 연합에 참여하였다.\nㄹ. 제2차 세계 대전이 끝난 후 일본 천황은 전쟁 범죄의 책임을 물어 재판을 받았다.\nㅁ. 뉘른베르크 재판에서 '반인륜적 범죄'라는 개념이 최초로 법 집행에 적용되었다.", "o": ["1개", "2개", "3개", "4개", "5개"], "a": 3, "e": "틀린 것: ㄱ, ㄹ. 도시 폭격 등으로 민간인 피해 큼. 일본 천황은 재판을 받지 않음."}, {"p": 3, "u": "라틴 아메리카", "q": "라틴 아메리카의 독립운동에 대한 설명으로 옳지 않은 것은?", "b": "", "o": ["영국이 설탕과 차 등에 세금을 부과하자 일어났다.", "크리오요가 독립운동을 주도하였다.", "나폴레옹 전쟁으로 에스파냐의 간섭이 약해진 틈을 타 전개되었다.", "볼리바르와 산마르틴이 라틴 아메리카 각지에서 독립운동을 이끌었다.", "미국의 먼로주의가 독립운동에 힘을 실어 주었다."], "a": 1, "e": "설탕·차 세금은 미국 독립 혁명의 배경. 라틴 아메리카는 미국 독립·프랑스 혁명의 영향 + 나폴레옹 전쟁."}, {"p": 3, "u": "세계적 영향", "q": "산업화와 제국주의 팽창의 영향에 대한 설명으로 옳은 것만 <보기>에서 고른 것은?", "b": "ㄱ. 구제도의 모순이 일어났다.\nㄴ. 유럽의 생태환경이 전 세계로 퍼졌다.\nㄷ. 보수적인 질서를 지키려는 빈 체제가 형성되었다.\nㄹ. 식민지 국가의 경제는 서양 열강에 의존하게 되었다.", "o": ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄴ, ㄹ", "ㄷ, ㄹ"], "a": 4, "e": "구제도 모순·빈 체제는 범위 밖(프랑스 혁명 시기). 표준시·민주주의 확산, 인구 이동, 산림 파괴도 영향."}, {"p": 3, "u": "제국주의", "q": "다음 나라에 대한 설명으로 옳은 것은?", "b": "뒤늦게 식민지 경쟁에 뛰어들어 프랑스와 모로코에서 충돌하였다.", "o": ["콩고를 사유지로 삼았다.", "파쇼다에서 영국과 충돌하였다.", "아프리카를 동서로 점령하였다.", "마셜 제도, 캐롤라인 제도 등을 차지하였다.", "하와이를 병합하고, 필리핀과 괌을 차지하였다."], "a": 4, "e": "독일. 콩고=벨기에, 파쇼다·횡단=프랑스, 하와이·필리핀·괌=미국."}, {"p": 3, "u": "오스만 제국", "q": "오스만 제국의 국민 국가 건설 과정을 일어난 순서대로 옳게 나열한 것은?", "b": "㉠ 오스만 제국이 탄지마트를 실시하였다.\n㉡ 청년 튀르크당이 보통 선거를 실시하였다.\n㉢ 술탄이 헌법을 폐지하고 의회를 해산하였다.\n㉣ 미드하트 파샤 등이 근대적 헌법을 제정하였다.", "o": ["㉠-㉡-㉢-㉣", "㉠-㉣-㉢-㉡", "㉢-㉠-㉣-㉡", "㉢-㉡-㉠-㉣", "㉣-㉡-㉢-㉠"], "a": 2, "e": "탄지마트(1839) → 미드하트 헌법·의회 → 러시아와의 전쟁 패배, 술탄의 헌법 폐지 → 청년 튀르크당 혁명(1908)."}, {"p": 3, "u": "인도", "q": "다음을 일어난 순서대로 바르게 나열한 것은?", "b": "㉠ 세포이의 항쟁\n㉡ 인도 제국 수립\n㉢ 벵골 분할령 발표\n㉣ 인도 국민 회의 결성", "o": ["㉠-㉡-㉢-㉣", "㉠-㉡-㉣-㉢", "㉠-㉣-㉡-㉢", "㉡-㉠-㉣-㉢", "㉣-㉠-㉡-㉢"], "a": 2, "e": "세포이(1857) → 인도 제국(1877) → 인도 국민 회의(1885) → 벵골 분할령(1905)."}, {"p": 3, "u": "중국", "q": "(가)~(마) 운동을 일어난 순서대로 나열한 것은?", "b": "(가) 이홍장 등이 서양의 기술만 받아들여 부국강병을 이루고자 하였다.\n(나) 우창 신식 군대의 봉기가 혁명으로 이어졌다.\n(다) 홍수전이 토지 균등 분배, 남녀평등을 주장하였다.\n(라) '청을 도와 서양 세력을 쫓아내자'며 선교사·교회·철도를 공격하였다.\n(마) 캉유웨이 등이 의회 설립, 입헌 군주제를 추진하였다.", "o": ["(가)-(다)-(마)-(라)-(나)", "(다)-(가)-(라)-(마)-(나)", "(다)-(가)-(마)-(라)-(나)", "(다)-(마)-(가)-(라)-(나)", "(가)-(마)-(다)-(나)-(라)"], "a": 3, "e": "태평천국(1851) → 양무(1861) → 변법자강(1898) → 의화단(1899) → 신해혁명(1911)."}, {"p": 3, "u": "일본", "q": "(가)에 들어갈 내용으로 옳은 것은?", "b": "일본은 두 차례에 걸쳐 미국과 조약을 체결하여 문호를 개방하였다. 이 조약에 따라 일본은 (가)", "o": ["러일 전쟁을 일으켰다.", "자유 민권 운동을 탄압하였다.", "랴오둥반도를 청에 되돌려 주었다.", "류큐를 병합하여 오키나와현으로 삼았다.", "미국에 최혜국 대우와 영사 재판권을 인정하였다."], "a": 5, "e": "미일 화친 조약(1854)=항구 개항·최혜국 대우, 미일 수호 통상 조약(1858)=영사 재판권."}, {"p": 3, "u": "조선", "q": "(가)~(마)를 일어난 순서대로 바르게 나열한 것은?", "b": "(가) 김옥균 등 급진 개화파가 갑신정변을 일으켰다.\n(나) 운요호 사건을 계기로 강화도 조약을 맺었다.\n(다) 고종이 경운궁으로 돌아와 대한 제국을 선포하였다.\n(라) 김홍집 중심의 정부가 갑오개혁을 추진하였다.\n(마) 일본이 을사늑약으로 외교권을 빼앗았다.", "o": ["(나)-(가)-(라)-(다)-(마)", "(나)-(라)-(가)-(다)-(마)", "(가)-(나)-(라)-(마)-(다)", "(나)-(가)-(다)-(라)-(마)", "(라)-(나)-(가)-(다)-(마)"], "a": 1, "e": "강화도 조약(1876) → 갑신정변(1884) → 동학·갑오개혁(1894) → 아관 파천·독립 협회(1896) → 대한 제국(1897) → 을사늑약(1905) → 병합(1910)."}, {"p": 3, "u": "제1차 세계 대전", "q": "다음 사건을 일어난 순서대로 나열한 것은?", "b": "㉠ 베르사유 조약이 체결됨\n㉡ 사라예보 사건이 발생함\n㉢ 러시아에서 혁명이 발생함\n㉣ 오스트리아·헝가리 제국이 세르비아에 전쟁을 선포함", "o": ["㉡-㉣-㉢-㉠", "㉡-㉢-㉣-㉠", "㉣-㉡-㉢-㉠", "㉡-㉣-㉠-㉢", "㉢-㉡-㉣-㉠"], "a": 1, "e": "사라예보(1914.6.) → 선전 포고 → 러시아 혁명(1917) → 베르사유 조약(1919)."}, {"p": 3, "u": "민주주의", "q": "빈칸에 들어갈 말로 가장 적절한 것은?", "b": "제1차 세계 대전이 끝난 후에 새롭게 등장한 독립국은 대부분 (    ) 헌법을 채택하였다.", "o": ["민주주의", "사회주의", "인종주의", "자본주의", "제국주의"], "a": 1, "e": "폴란드·체코슬로바키아 등 신생 독립국은 대부분 민주주의 헌법."}, {"p": 3, "u": "전체주의", "q": "전체주의 국가와 그 내용의 연결로 옳은 것은?", "b": "", "o": ["일본 - 군부 세력이 권력을 잡고 군국주의를 내세웠다.", "이탈리아 - 히틀러의 나치스가 정권을 장악하였다.", "독일 - 무솔리니의 파시스트당이 정권을 장악하였다.", "이탈리아 - 오스트리아를 병합하고 체코슬로바키아를 점령하였다.", "독일 - 에티오피아를 침략하였다."], "a": 1, "e": "이탈리아=무솔리니·파시스트당·에티오피아 침략, 독일=히틀러·나치스·오스트리아 병합·체코슬로바키아 점령, 일본=군국주의·국제 연맹 탈퇴·중일 전쟁."}, {"p": 3, "u": "제2차 세계 대전", "q": "제2차 세계 대전에 대한 설명으로 옳은 것을 <보기>에서 고르시오.", "b": "ㄱ. 전후 국제 연맹이 창설되었다.\nㄴ. 전쟁이 시작되자 이탈리아가 연합국으로 참전하였다.\nㄷ. 연합국이 노르망디 상륙 작전으로 파리를 해방하였다.\nㄹ. 독일은 독소 불가침 조약을 어기고 소련을 공격하였다.", "o": ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄴ, ㄹ", "ㄷ, ㄹ"], "a": 5, "e": "2차 대전 후엔 국제 연합. 이탈리아는 추축국(연합국으로 돌아선 건 1차 대전 때)."}, {"p": 3, "u": "전쟁 범죄", "q": "제2차 세계 대전 중에 일어난 전쟁 범죄에 대한 설명으로 옳지 않은 것은?", "b": "", "o": ["독일의 무제한 잠수함 작전으로 민간인 피해가 컸다.", "미국의 원자 폭탄 투하로 인명 피해가 컸다.", "일본군의 점령지에서 수많은 여성이 인권을 유린당했다.", "독일과 일본이 생체 실험을 저질렀다.", "수용소에 갇힌 유대인들이 가스실에서 목숨을 잃었다."], "a": 1, "e": "무제한 잠수함 작전(루시타니아호)은 제1차 세계 대전."}, {"p": 3, "u": "평화 노력", "q": "다음에서 설명하는 회담은?", "b": "소련이 연합군과 함께 일본을 공격하기로 결정하고, 전쟁이 끝난 이후 미국, 영국, 프랑스, 소련이 독일 영토를 나누어 점령하기로 합의한 회담이다.", "o": ["카이로 회담", "얄타 회담", "포츠담 회담", "파리 강화 회의", "제노바 회의"], "a": 2, "e": "얄타(1945). 카이로(1943)=한국 독립·일본 무조건 항복, 포츠담=전후 처리 결정."}];
+const PARTS=['1부 · OX (기본 개념·용어, 바로바로)','2부 · 무엇이 먼저일까? (순서 비교)','3부 · 옳은 것은 모두 몇 개?','4부 · 실전형 (보기·연결·순서 나열)'];
+const ELIM=25*60;
+function ex(){if(!S.ex8)S.ex8={ans:{},t0:0,done:false};return S.ex8}
+function exLeft(){const e=ex();return e.t0?ELIM-(Date.now()-e.t0)/1000:ELIM}
+function exOk(){const e=ex();return EX.filter((q,i)=>e.ans[i]===q.a).length}
+function exScoreBar(){const e=ex();const n=Object.keys(e.ans).length;
+  if(e.done){const ok=exOk();setScore('15분 시험지 결과 (100점 환산)',Math.round(ok/EX.length*100),' 점',`맞힌 문제 ${ok} / ${EX.length}`,ok/EX.length*100);return;}
+  setScore('15분 시험지 · '+EX.length+'문항',n,' / '+EX.length+' 답함',e.t0?`남은 시간 <b id="exT">${fmt(exLeft())}</b>`:'제한 시간 25분',n/EX.length*100);}
+function exTick(){clearInterval(timerId);timerId=setInterval(()=>{const el=$('exT');if(!el)return;const l=exLeft();el.textContent=l>=0?fmt(l):'시간 초과 +'+fmt(l);el.style.color=l<0?'var(--bad)':(l<120?'#b4530a':'')},500)}
+function examIntro(){const e=ex();$('banner').classList.add('hidden');exScoreBar();
+  $('tag').textContent='15분 시험지';$('tag').className='tag t-atk';$('ref').textContent='';$('fb').innerHTML='';
+  if(e.t0)return examPaper();
+  const c=[0,1,2,3].map(p=>EX.filter(q=>q.p===p).length);
+  $('body').innerHTML=`<p><b>비상교육 역사② 시험 범위(156~204쪽, 라틴 아메리카 독립 ~ 인권 회복과 평화 실현) 전체를 4부, ${EX.length}문항에 담은 시험지입니다.</b> 교과서 본문, 날개 용어, 사진 설명, 개념 학습지 내용을 빠짐없이 넣었습니다.</p>
+  <p>1부 OX ${c[0]}문항과 2부 순서 비교 ${c[1]}문항은 기본 문제라 바로바로 풀 수 있습니다. 헷갈리는 짝, 인물·나라 연결, 무엇이 먼저인지를 빠짐없이 확인합니다. 3부 '옳은 것 개수' ${c[2]}문항은 문장 하나하나를 다 알아야 맞힐 수 있습니다. 4부 실전형 ${c[3]}문항은 실제 시험처럼 <보기>, 연결, 순서 나열 문제입니다.</p>
+  <p>25분 안에 풀고 '제출'을 누르세요. 채점하면 문항마다 해설이 나옵니다. 해설에는 함께 외울 내용까지 묶어 두었으니, 맞힌 문항도 해설을 읽어 주세요.</p>`;
+  $('actions').innerHTML='';nextBtn(()=>{S.ex8={ans:{},t0:Date.now(),done:false};save();examPaper()},'시험 시작 (25:00)');}
+function examPaper(){const e=ex();exScoreBar();if(!e.done)exTick();else clearInterval(timerId);
+  $('tag').textContent=e.done?'15분 시험지 · 채점 결과':'15분 시험지';$('ref').textContent='';
+  let lastP=-1;
+  $('body').innerHTML=EX.map((q,i)=>{const a=e.ans[i],ok=a===q.a;let h='';
+    if(q.p!==lastP){lastP=q.p;let pr='';if(e.done){const its=EX.map((x,j)=>[x,j]).filter(([x])=>x.p===q.p);pr=` · ${its.filter(([x,j])=>e.ans[j]===x.a).length} / ${its.length}`}
+      h+=`<div style="background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;margin:18px 0 4px;font-weight:700">${PARTS[q.p]}${pr}</div>`;}
+    const compact=q.p<2;
+    h+=`<div id="exq${i}" style="border-top:1px solid var(--line);padding:${compact?'10px 0 4px':'14px 0 6px'}">
+    ${q.u?`<div class="ref">${esc(q.u)}</div>`:''}
+    <div style="font-weight:${compact?600:700};margin:2px 0 6px">${i+1}. ${esc(q.q)}${e.done?` <b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'○':'✕'}</b>`:''}</div>
+    ${q.b?`<div style="border:1px solid #98a2b3;border-radius:6px;padding:8px 12px;font-size:14.5px;white-space:pre-line;margin-bottom:8px">${/^ㄱ\./.test(q.b)?'<div style="text-align:center;font-size:13px;color:var(--muted)">&lt;보기&gt;</div>':''}${esc(q.b)}</div>`:''}
+    <div style="${compact?'display:grid;grid-template-columns:repeat('+q.o.length+',minmax(0,1fr));gap:8px':''}">
+    ${q.o.map((o,k)=>{const n=k+1;let cls='';if(e.done){if(n===q.a)cls='right';else if(n===a)cls='wrong';}else if(a===n)cls='sel';
+      const lab=q.p===0?o:(CIR[k]+' '+o);
+      return `<button class="choice ex-o ${cls}" style="${compact?'margin:0;text-align:center;'+(q.p===0?'font-size:20px;font-weight:700;padding:6px':''):''}" data-q="${i}" data-n="${n}" ${e.done?'disabled':''}>${esc(lab)}</button>`}).join('')}</div>
+    ${e.done?`<div class="fb ${ok?'ok':'bad'}" style="${compact?'padding:8px 12px;margin-top:8px':''}"><div class="ans" style="${compact?'font-size:15px':''}">${ok?'맞음':'틀림'} · 정답 ${q.p===0?q.o[q.a-1]:CIR[q.a-1]}${!a?' (답 안 함)':''}</div><div class="ex">${esc(q.e)}</div></div>`:''}</div>`;
+    return h;}).join('');
+  document.querySelectorAll('.ex-o').forEach(b=>b.onclick=()=>{if(e.done)return;const i=+b.dataset.q,n=+b.dataset.n;e.ans[i]=n;save();
+    document.querySelectorAll(`.ex-o[data-q="${i}"]`).forEach(c=>c.classList.toggle('sel',+c.dataset.n===n));exScoreBar();});
+  $('actions').innerHTML='';$('fb').innerHTML='';
+  if(!e.done){const sb=document.createElement('button');sb.className='b';sb.textContent='제출하고 채점하기';let armed=false;
+    sb.onclick=()=>{const left=EX.length-Object.keys(e.ans).length;if(left&&!armed){armed=true;sb.textContent=`${left}문항을 안 풀었어요. 한 번 더 누르면 제출`;return}
+      e.done=true;e.used=(Date.now()-e.t0)/1000;save();examPaper();window.scrollTo(0,0);};$('actions').appendChild(sb);}
+  else{const ok=exOk();
+    $('fb').innerHTML=`<div class="fb ${ok===EX.length?'ok':'neu'}"><div class="ans">${ok} / ${EX.length} 맞힘 · 걸린 시간 ${fmt(e.used||0)}</div><div class="ex">${ok===EX.length?'모두 맞혔습니다! 해설만 한 번 훑으면 끝입니다.':'빨간 ✕ 문항의 해설부터 읽고, 다시 풀기로 한 번 더 확인하세요.'}</div></div>`;
+    nextBtn(()=>{S.ex8={ans:{},t0:Date.now(),done:false};save();examPaper();window.scrollTo(0,0)},'다시 풀기');}}
+
+/* ---------- 모드 전환 ---------- */
+function restart(){clearInterval(timerId);$('banner').classList.add('hidden');
+  const n=rangeItems(false).length;$('rangeInfo').textContent=`고른 범위: ${n}문항 (객관식 ${rangeItems(true).length})`;
+  $('lbSec').classList.toggle('hidden',!(S.mode==='atk'||S.mode==='kh'));
+  ({ex:examIntro,spr:sprIntro,learn:learnNext,prac:pracStart,atk:atkIntro,kh:khIntro})[S.mode]();renderProg();}
+const MB={ex:'mEx',spr:'mSpr',learn:'mLearn',prac:'mPrac',atk:'mAtk',kh:'mKh'};
+Object.entries(MB).forEach(([m,id])=>$(id).onclick=()=>{S.mode=m;window.scrollTo(0,0);Object.values(MB).forEach(i=>$(i).classList.toggle('on',i===id));save();restart();});
+function renderProg(){const rows=Object.keys(MID).map(k=>{const r=ITEMS.filter(x=>mid(x)===k||(x.u===k[0]&&false));const m=r.filter(x=>(S.learn[x.id]||{}).b>=2).length;return `<tr><td>${MID[k]}</td><td>${m} / ${r.length}</td></tr>`});
+  const o=ITEMS.filter(x=>mid(x)===null);const om=o.filter(x=>(S.learn[x.id]||{}).b>=2).length;
+  $('prog').innerHTML='<table><tr><td><b>단원별 외운 문제</b></td><td></td></tr>'+rows.join('')+`<tr><td>최상위 공략·모의고사 (대단원 전체)</td><td>${om} / ${o.length}</td></tr></table>`;}
+function twoClick(id,fn){const b=$(id);let armed=false,t;b.onclick=()=>{if(!armed){armed=true;const o=b.textContent;b.textContent='한 번 더 누르면 지워집니다';t=setTimeout(()=>{armed=false;b.textContent=o},3000);return}clearTimeout(t);armed=false;fn();b.textContent='지웠습니다';save();restart();}}
+twoClick('resetLearn',()=>{S.learn={};S.step=0});twoClick('resetPrac',()=>{S.prac={}});twoClick('resetWrong',()=>{S.wrong={}});twoClick('resetAtk',()=>{S.atk=[];S.kh=[]});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const k=e.key;if(/^[1-5]$/.test(k)){const b=document.querySelector(`.opt[data-c="${CIR[k-1]}"]:not(:disabled),.ktile[data-c="${CIR[k-1]}"]:not(:disabled),.choice[data-i="${k-1}"]:not(:disabled)`);if(b)b.click();}});
+load();
+fetch('items.json').then(r=>r.json()).then(d=>{ITEMS=d;ITEMS.forEach(x=>BYID[x.id]=x);$('totN').textContent=ITEMS.length;fillFilters();
+  Object.values(MB).forEach(i=>$(i).classList.toggle('on',i===MB[S.mode]));restart();}).catch(()=>{$('body').innerHTML='<p>문제 자료를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+</script>
+<a href="../index.html" style="position:fixed;right:12px;bottom:12px;z-index:99;background:#1f3a5f;color:#fff;text-decoration:none;border-radius:22px;padding:9px 14px;font:600 14px -apple-system,sans-serif;box-shadow:0 2px 8px #0003">🏠 통합본</a></body>
+</html>
