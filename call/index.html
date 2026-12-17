@@ -193,7 +193,7 @@
         <span>다음 확인 시각</span>
         <span class="timer-strong" id="nextCheck">--:-- (--:-- 남음)</span>
       </div>
-      <div class="sub">매시 00, 05, 10, 15… 5분 단위로 확인하고, 처리 결과는 <b>oain153@gmail.com</b>으로 보내드려요.</div>
+      <div class="sub">매시 03, 08, 13, 18… (5분 간격)에 확인하고, 처리 결과는 <b>oain153@gmail.com</b>으로 보내드려요.</div>
     </div>
 
     <form id="callForm">
@@ -226,8 +226,11 @@
       const now = new Date();
       const next = new Date(now);
       const mins = now.getMinutes();
-      const nextMin = Math.floor(mins / 5) * 5 + 5;
-      next.setMinutes(nextMin, 0, 0);
+      const secs = now.getSeconds();
+      // 매시 03, 08, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58분 (:10초) 기준
+      let offset = (3 - (mins % 5) + 5) % 5;
+      if (offset === 0 && secs >= 10) offset = 5;
+      next.setMinutes(mins + offset, 10, 0);
       return { now, next };
     }
 
