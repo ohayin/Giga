@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>악보 조옮김</title>
+<meta name="claude:search" content="악보 이미지나 PDF를 올리거나 휴대폰 카메라로 찍으면 Claude가 악보를 읽어 ABC 악보로 옮기고, 원하는 조로 조옮김해 A4 PDF 악보로 내려받게 해 주는 도구입니다. 검은 건반 색 상단 띠와 흰 오선지 같은 작업 영역으로 되어 있고, 인식된 악보를 직접 고칠 수도 있습니다. 악보 변환기, 조옮김기, 트랜스포즈, OMR이라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#121316,#eceef2);--mute:light-dark(#5d6270,#9aa0ad);--line:light-dark(#dfe2e8,#2a2d35);--card:light-dark(#f4f5f8,#171920);--band:#111216;--acc:#e8463a;--acc2:light-dark(#1f4fd8,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Gowun Batang",serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#f4f4f6;padding:34px 0 30px;position:relative;overflow:hidden}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:10px 0 0;color:#b9bcc6;max-width:620px}
+.keys{position:absolute;right:0;top:0;bottom:0;width:min(46%,520px);display:flex;opacity:.9;pointer-events:none}
+.keys i{flex:1;background:#f4f4f6;border-left:1px solid #111216;position:relative}
+.keys i.b::after{content:"";position:absolute;top:0;right:-30%;width:60%;height:58%;background:#111216;z-index:1;border-radius:0 0 3px 3px}
+.keys::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111216 0%,rgba(17,18,22,.7) 40%,rgba(17,18,22,0) 100%);z-index:2}
+header .wrap{position:relative;z-index:3}
+@media(max-width:700px){.keys{width:100%;opacity:.18}}
+</style>
+<header>
+  <div class="keys" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i></div>
+  <div class="wrap">
+    <h1>악보를 찍으면,<br>원하는 키로 바꿔 드려요</h1>
+    <p>이미지·PDF를 올리거나 카메라로 찍은 악보를 Claude가 읽어서 원하는 조로 옮긴 뒤 A4 PDF 악보로 만들어 줍니다.</p>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 60px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:800;font-size:18px}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;background:var(--bg);transition:border-color .15s}
+.drop.on{border-color:var(--acc)}
+.drop p{margin:6px 0 14px;color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop .row{justify-content:center}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
+.th{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:3/4}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th span{position:absolute;left:6px;top:6px;background:var(--band);color:#fff;font-size:12px;border-radius:6px;padding:1px 7px}
+.th button{position:absolute;right:4px;top:4px;min-height:30px;width:30px;padding:0;border-radius:50%;background:rgba(17,18,22,.8);color:#fff;border:0}
+.th .mv{position:absolute;bottom:4px;left:4px;right:4px;display:flex;justify-content:space-between}
+.th .mv button{position:static;width:34px;min-height:30px}
+label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+select,input[type=password],input[type=text]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.msg{font-size:14px;margin:12px 0 0;color:var(--mute);min-height:1.5em}
+.msg.err{color:var(--acc)}
+.api{margin-top:16px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.api a{color:var(--acc2)}
+.hide{display:none!important}
+</style>
+<main class="wrap">
+<div class="grid">
+<section>
+  <div class="panel">
+    <h2 class="step"><b>1</b>악보 넣기</h2>
+    <div class="drop" id="drop">
+      <strong>여기에 악보 파일을 끌어다 놓기</strong>
+      <p>JPG·PNG·HEIC 이미지, PDF (여러 장 가능, 최대 8쪽)</p>
+      <div class="row">
+        <button class="pri" id="camBtn" type="button">📷 사진 찍기</button>
+        <button id="fileBtn" type="button">파일 선택</button>
+      </div>
+      <input id="cam" type="file" accept="image/*" capture="environment" class="hide">
+      <input id="file" type="file" accept="image/*,application/pdf" multiple class="hide">
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+
+    <div class="api hide" id="apiBox">
+      이 파일은 Claude 밖에서 열려 있어서 악보 인식에 Google Gemini API 키를 써요. 키는 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료로 만들 수 있고, 이 브라우저에만 저장되어 Google 서버로만 전송됩니다.
+      <label class="f" for="apiKey">Gemini API 키</label>
+      <div class="row"><input id="apiKey" type="password" autocomplete="off" placeholder="AIza..." style="flex:1"><button id="keyClear" type="button">지우기</button></div>
+      <p class="note" id="keySaved" style="color:#1a8a4a"></p>
+      <label class="f" for="model">모델</label>
+      <select id="model"><option value="">키를 넣으면 사용 가능한 모델이 나와요</option></select>
+    </div>
+
+    <div class="row" style="margin-top:16px">
+      <button class="pri" id="readBtn" type="button" disabled>악보 읽기</button>
+      <button id="skipBtn" type="button">ABC 직접 입력</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</section>
+
+<style>
+.out{display:flex;flex-direction:column;gap:22px}
+.keyrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
+.keyrow .arrow{font-size:26px;padding-bottom:6px;color:var(--acc)}
+.orig{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:800;font-size:18px}
+.dir{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dir label{flex:1;min-width:90px}
+.dir input{position:absolute;opacity:0}
+.dir span{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;cursor:pointer;font-weight:600}
+.dir input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dir input:focus-visible+span{outline:3px solid var(--acc2)}
+.sheet{background:#fff;color:#111;border-radius:12px;border:1px solid var(--line);padding:16px 10px;min-height:260px;overflow:hidden}
+.sheet .empty{color:#8a8f99;text-align:center;padding:90px 10px;font-size:15px}
+.sheet svg{display:block}
+textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="out">
+  <div class="panel">
+    <h2 class="step"><b>2</b>원하는 키 고르기</h2>
+    <div class="keyrow">
+      <div><label class="f">원래 키</label><div class="orig" id="origKey">—</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><label class="f" for="target">바꿀 키</label><select id="target"></select></div>
+    </div>
+    <div class="dir" role="radiogroup" aria-label="옮길 방향">
+      <label><input type="radio" name="dir" id="dNear" value="near" checked><span>가까운 쪽</span></label>
+      <label><input type="radio" name="dir" id="dUp" value="up"><span>위로</span></label>
+      <label><input type="radio" name="dir" id="dDown" value="down"><span>아래로</span></label>
+    </div>
+    <p class="note" id="shift"></p>
+  </div>
+
+  <div class="panel">
+    <h2 class="step"><b>3</b>미리보기 · PDF 받기</h2>
+    <div class="sheet" id="sheet"><div class="empty">악보를 읽으면 여기에 조옮김된 악보가 보여요</div></div>
+    <div class="row" style="margin-top:14px">
+      <button class="pri" id="pdfBtn" type="button" disabled>PDF로 받기</button>
+      <button id="copyBtn" type="button" disabled>조옮김된 ABC 복사</button>
+    </div>
+    <p class="msg" id="msg2" role="status"></p>
+    <details id="edit">
+      <summary>인식 결과 직접 고치기 (ABC 악보)</summary>
+      <textarea id="abc" spellcheck="false" placeholder="X:1&#10;T:제목&#10;M:4/4&#10;L:1/8&#10;K:C&#10;CDEF GABc|"></textarea>
+      <p class="note">음표가 틀리게 읽혔으면 여기서 고치면 미리보기와 PDF에 바로 반영돼요. 사진은 정면에서, 밝게, 오선이 휘지 않게 찍을수록 정확해요.</p>
+    </details>
+  </div>
+</section>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PC={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,Fb:4,'E#':5,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11,Cb:11,'B#':0};
+const MAJ=['C','D♭','D','E♭','E','F','F♯/G♭','G','A♭','A','B♭','B'];
+const MIN=['C','C♯','D','E♭/D♯','E','F','F♯','G','G♯','A','B♭','B'];
+const KO_MAJ='장조',KO_MIN='단조';
+let pages=[]; // {blob,url}
+let orig={pc:0,minor:false,ok:false};
+let sample=null,downloads=null,inClaude=false,busy=false;
+
+const msg=(t,err)=>{const m=$('msg');m.textContent=t||'';m.className='msg'+(err?' err':'')};
+const msg2=(t,err)=>{const m=$('msg2');m.textContent=t||'';m.className='msg'+(err?' err':'')};
+
+// ---------- Claude 연결 ----------
+if(window.claude?.use){
+  inClaude=true;
+  window.claude.use('sample').then(s=>{sample=s;if(!s){msg('이 화면에서는 Claude 악보 인식을 쓸 수 없어요. ABC 직접 입력은 가능해요.',true)}});
+  window.claude.use('downloads').then(d=>{downloads=d});
+}else{
+  $('apiBox').classList.remove('hide');
+  try{$('apiKey').value=localStorage.getItem('sheetT_gkey')||''}catch(e){}
+  const saveKey=()=>{const k=$('apiKey').value.trim();let ok=false;try{k?localStorage.setItem('sheetT_gkey',k):localStorage.removeItem('sheetT_gkey');ok=true}catch(e){}$('keySaved').textContent=k?(ok?'✓ 이 브라우저에 저장됨 (다음에 열어도 그대로 있어요)':'이 브라우저에서는 저장할 수 없어요'):''};
+  $('apiKey').addEventListener('input',saveKey);
+  $('apiKey').addEventListener('change',()=>{saveKey();loadModels()});
+  $('keyClear').onclick=()=>{$('apiKey').value='';saveKey();try{localStorage.removeItem('sheetT_gmodel')}catch(e){}$('model').innerHTML='<option value="">키를 넣으면 사용 가능한 모델이 나와요</option>'};
+  if($('apiKey').value)$('keySaved').textContent='✓ 저장된 키를 불러왔어요';
+  $('model').addEventListener('change',()=>{try{localStorage.setItem('sheetT_gmodel',$('model').value)}catch(e){}});
+  if($('apiKey').value)loadModels();
+}
+
+// ---------- 파일 입력 ----------
+$('camBtn').onclick=()=>$('cam').click();
+$('fileBtn').onclick=()=>$('file').click();
+$('cam').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)addFiles(f)});
+
+async function addFiles(list){
+  const files=[...list];if(!files.length)return;
+  msg('파일 준비 중…');
+  try{
+    for(const f of files){
+      if(pages.length>=8){msg('한 번에 최대 8쪽까지 읽을 수 있어요.',true);break}
+      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+        for(const b of await pdfToImages(f,8-pages.length))pages.push({blob:b,url:URL.createObjectURL(b)});
+      }else{
+        const b=await shrink(f);pages.push({blob:b,url:URL.createObjectURL(b)});
+      }
+    }
+    msg(pages.length?pages.length+'쪽 준비됐어요. "악보 읽기"를 눌러 주세요.':'');
+  }catch(err){console.error(err);msg('파일을 여는 중 문제가 생겼어요: '+(err.message||err),true)}
+  drawThumbs();
+}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('이미지를 읽을 수 없어요 (HEIC는 JPG로 바꿔 주세요)'));i.src=src})}
+async function shrink(file,max=2000){
+  const u=URL.createObjectURL(file);
+  try{const img=await loadImg(u);const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+  }finally{URL.revokeObjectURL(u)}
+}
+async function pdfToImages(file,limit){
+  const lib=window.pdfjsLib;if(!lib)throw new Error('PDF 도구를 불러오지 못했어요');
+  lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const out=[];
+  for(let p=1;p<=Math.min(doc.numPages,limit);p++){
+    const pg=await doc.getPage(p);const v0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(3,2000/Math.max(v0.width,v0.height))});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x,viewport:vp}).promise;
+    out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.9)));
+    msg('PDF '+p+'쪽 변환 중…');
+  }
+  return out;
+}
+function drawThumbs(){
+  const t=$('thumbs');t.textContent='';
+  pages.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='th';
+    d.innerHTML='<img alt=""><span></span><button type="button" aria-label="삭제">✕</button><div class="mv"><button type="button" aria-label="앞으로">‹</button><button type="button" aria-label="뒤로">›</button></div>';
+    d.querySelector('img').src=p.url;d.querySelector('span').textContent=(i+1)+'쪽';
+    const [del,l,r]=d.querySelectorAll('button');
+    del.onclick=()=>{URL.revokeObjectURL(p.url);pages.splice(i,1);drawThumbs()};
+    l.onclick=()=>{if(i>0){[pages[i-1],pages[i]]=[pages[i],pages[i-1]];drawThumbs()}};
+    r.onclick=()=>{if(i<pages.length-1){[pages[i+1],pages[i]]=[pages[i],pages[i+1]];drawThumbs()}};
+    t.appendChild(d);
+  });
+  $('readBtn').disabled=!pages.length||busy;
+}
+
+// ---------- 악보 인식 ----------
+const PROMPT=`You are an expert music engraver doing optical music recognition.
+The attached image(s) are consecutive pages of ONE piece of sheet music, in order.
+Transcribe the whole piece faithfully into ABC notation (ABC 2.1) that abcjs can render.
+
+Rules:
+- Header: X:1, T: (title as printed, keep original language), C: (composer if printed), M:, L:, Q: (if a tempo is printed), and K: with the ORIGINAL key signature and mode (e.g. K:Eb, K:F#m, K:Dmix).
+- Transcribe every note, rest, accidental, tie, slur, dotted rhythm, triplet, chord, repeat sign, volta, and dynamics (!p! !f! etc.) as printed. Keep measures complete; put bar lines exactly where printed.
+- Multiple staves (e.g. piano grand staff, choir, melody+accompaniment): use voices. Example: %%score {1 2} then V:1 clef=treble and V:2 clef=bass, and write the music voice by voice in blocks of a few measures ([V:1] ... newline [V:2] ...). Use the correct clef for each staff.
+- Chord symbols printed above the staff go in double quotes before the note, e.g. "Am7"A2.
+- Lyrics under a melody go in w: lines right after the music line they belong to.
+- Lead sheets (one melody staff + chord symbols + lyrics) are common: keep it to a single voice.
+- Korean lyrics: one syllable per note, separate syllables with spaces in the w: line, use _ for a syllable held over extra notes (ties/melisma) and * to skip a note. Several verses printed under the same notes (1. 2. 3. 4.) become several w: lines, one per verse, in order.
+- Section labels in boxes (V, C, B, ITR, A, B, C*, bis. ...) and boxed performance notes (e.g. 하프타임, 2nd: 드럼 4비트) go as annotations above the first note of that bar: "^[C]" or "^하프타임". Ignore colored highlighting and road-map lines like "C - V1 - V2"; put such a road map in an N: header line instead.
+- Key changes inside the piece: write an inline field [K:A] at the exact bar where the new key signature appears.
+- Rhythm slashes (slash noteheads) : write them as notes on B with the same rhythm and add the annotation "^(slash)" once.
+- Start a new ABC line wherever a new system starts in the original, so the layout is similar.
+- If something is unreadable, make your best musical guess; do not skip measures.
+Output ONLY the ABC inside one fenced block: \`\`\`abc ... \`\`\` with no other text.`;
+
+$('readBtn').onclick=readSheet;
+$('skipBtn').onclick=()=>{$('edit').open=true;$('abc').focus();$('abc').scrollIntoView({behavior:'smooth',block:'center'})};
+
+async function readSheet(){
+  if(!pages.length||busy)return;
+  busy=true;$('readBtn').disabled=true;
+  let part='';const t0=Date.now();const tick=setInterval(()=>msg(''+(inClaude?'Claude':'Gemini')+'가 악보를 읽는 중'+part+'… '+Math.round((Date.now()-t0)/1000)+'초 (1쪽에 30초~1분쯤 걸려요)'),1000);
+  msg((inClaude?'Claude':'Gemini')+'가 악보를 읽는 중…');
+  try{
+    if(inClaude){
+      if(!sample)throw new Error('이 화면에서는 Claude 악보 인식을 쓸 수 없어요');
+      const lim=await sample.limits?.().catch(()=>null);
+      if(lim&&!lim.images)throw new Error('이 화면에서는 이미지를 Claude에게 보낼 수 없어요');
+    }
+    const BATCH=4,groups=[];
+    for(let i=0;i<pages.length;i+=BATCH)groups.push(pages.slice(i,i+BATCH));
+    let abc='';
+    for(let g=0;g<groups.length;g++){
+      const blobs=groups[g].map(p=>p.blob);
+      if(groups.length>1)part=' ('+(g+1)+'/'+groups.length+' 묶음)';
+      const prompt=g===0?PROMPT+(groups.length>1?'\nThese are only the FIRST pages; more pages follow later. Transcribe just these pages.':''):contPrompt(abc,g*BATCH+1);
+      const text=inClaude?(await sample(prompt,{images:blobs,modelTier:'complex',cache:false})).text:await callApi(blobs,prompt);
+      let seg=extractAbc(text);
+      if(g===0){abc=seg}
+      else{
+        // 이어지는 부분에 머리말이 붙어 오면 떼어 냄
+        seg=seg.split('\n').filter(l=>!/^(X|T|C|M|L|Q|K):/.test(l)&&!/^%%score/.test(l)).join('\n').trim();
+        abc+='\n'+seg;
+      }
+    }
+    if(!/K:/.test(abc))throw new Error('악보를 알아보지 못했어요. 더 밝고 반듯하게 찍어서 다시 해 보세요.');
+    $('abc').value=abc;
+    onAbcChange(true);
+    msg('다 읽었어요. 바꿀 키를 고르세요. 틀린 음은 아래 "직접 고치기"에서 고칠 수 있어요.');
+  }catch(err){
+    console.error(err);
+    const code=err?.code;
+    msg(code==='rate_limited'?'잠시 사용량이 많아요. 조금 뒤에 다시 눌러 주세요.':code==='not_granted'?'Claude 사용 허락이 필요해요. 다시 눌러 허락해 주세요.':(err.message||'읽기에 실패했어요'),true);
+  }finally{clearInterval(tick);busy=false;$('readBtn').disabled=!pages.length}
+}
+function b64(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)})}
+function contPrompt(prev,startPage){
+  const lines=prev.split('\n');
+  const head=lines.filter(l=>/^(X|T|M|L|Q|K|V):|^%%score/.test(l)).slice(0,12).join('\n');
+  const tail=lines.slice(-12).join('\n');
+  return `You are an expert music engraver doing optical music recognition.
+The attached image(s) are pages ${startPage} and following of a piece whose earlier pages were already transcribed to ABC.
+Header and voice setup used so far:
+\`\`\`
+${head}
+\`\`\`
+Last lines transcribed so far (the music continues right after this):
+\`\`\`
+${tail}
+\`\`\`
+Continue the transcription for the attached pages ONLY, using exactly the same voices (same V: names, [V:x] blocks), unit length and key, so it can be appended directly.
+Do NOT repeat the header (no X:, T:, M:, L:, K:, %%score lines) and do not repeat music already transcribed. Write a new [K:...] or [M:...] inline field only if the key or meter actually changes on these pages.
+Transcribe every note, rest, accidental, tie, slur, chord symbol (in quotes), lyrics (w: lines) and repeat exactly as printed, starting a new ABC line at each new system.
+Output ONLY the ABC continuation inside one fenced block: \`\`\`abc ... \`\`\` with no other text.`;
+}
+async function gfetch(path,key,body){
+  const base='https://generativelanguage.googleapis.com/v1beta/'+path;
+  const opt=body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{};
+  try{return await fetch(base,{...opt,headers:{...(opt.headers||{}),'x-goog-api-key':key}})}
+  catch(e){
+    // 일부 브라우저(사파리 등)에서 헤더 방식이 막히면 주소에 키를 붙여 다시 시도
+    try{return await fetch(base+(base.includes('?')?'&':'?')+'key='+encodeURIComponent(key),opt)}
+    catch(e2){throw new Error('인터넷 연결 또는 파일을 연 방식 때문에 Google 서버에 접속하지 못했어요 ('+(e2.message||e2)+'). 카카오톡·드라이브·파일 앱의 미리보기 말고 사파리나 크롬에서 직접 열어 주세요.')}
+  }
+}
+async function loadModels(){
+  const key=$('apiKey').value.trim(),sel=$('model');if(!key)return;
+  try{
+    const res=await gfetch('models?pageSize=200',key);
+    const j=await res.json();if(!res.ok)throw new Error(j.error?.message||res.status);
+    const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/i.test(m.name)&&!/(tts|image|audio|live|embedding|robotics|computer)/i.test(m.name)).map(m=>({id:m.name.replace(/^models\//,''),label:m.displayName||m.name}));
+    const ver=id=>parseFloat((id.match(/gemini-(\d+(\.\d+)?)/)||[])[1]||0);
+    ms.sort((a,b)=>ver(b.id)-ver(a.id)||(/pro/.test(b.id)-/pro/.test(a.id))||(/preview|exp/.test(a.id)-/preview|exp/.test(b.id)));
+    sel.textContent='';
+    for(const m of ms){const o=document.createElement('option');o.value=m.id;o.textContent=m.label+' ('+m.id+')';sel.appendChild(o)}
+    let saved='';try{saved=localStorage.getItem('sheetT_gmodel')||''}catch(e){}
+    if(saved&&ms.some(m=>m.id===saved))sel.value=saved;
+    else{const f=ms.find(m=>/flash/.test(m.id)&&!/lite|preview|exp/.test(m.id))||ms[0];if(f)sel.value=f.id}
+    msg(ms.length?'Gemini 연결됐어요. 모델 '+ms.length+'개를 찾았어요.':'쓸 수 있는 Gemini 모델을 찾지 못했어요.',!ms.length);
+  }catch(e){msg(/접속하지 못했어요/.test(e.message)?e.message:'Gemini 키를 확인해 주세요: '+(e.message||e),true)}
+}
+async function callApi(blobs,prompt){
+  const key=$('apiKey').value.trim();
+  if(!key)throw new Error('Gemini API 키를 먼저 넣어 주세요');
+  if(!$('model').value)await loadModels();
+  const model=$('model').value;if(!model)throw new Error('모델을 고를 수 없어요. 키를 확인해 주세요');
+  const parts=[];
+  for(const b of blobs)parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(b)}});
+  parts.push({text:prompt});
+  const res=await gfetch('models/'+encodeURIComponent(model)+':generateContent',key,{contents:[{role:'user',parts}],generationConfig:{temperature:0.2,maxOutputTokens:32000}});
+  const j=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(res.status===429?'Gemini 무료 사용량을 다 썼어요. 잠시 뒤에 다시 해 보세요.':'Gemini 오류: '+(j.error?.message||res.status));
+  const c=j.candidates?.[0];
+  const text=(c?.content?.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join('\n');
+  if(!text)throw new Error('Gemini가 답을 주지 않았어요'+(c?.finishReason?' ('+c.finishReason+')':''));
+  return text;
+}
+function extractAbc(t){
+  const m=t.match(/```(?:abc)?\s*\n([\s\S]*?)```/i);
+  let a=m?m[1]:t;const i=a.search(/^X:/m);if(i>0)a=a.slice(i);
+  return a.trim();
+}
+
+// ---------- 키 계산 ----------
+function parseKey(abc){
+  const m=abc.match(/^K:\s*([A-Ga-g])([#b♯♭]?)\s*([A-Za-z]*)/m);
+  if(!m)return{pc:0,minor:false,ok:false};
+  const name=m[1].toUpperCase()+(m[2]==='♯'?'#':m[2]==='♭'?'b':m[2]);
+  const mode=m[3].toLowerCase();
+  const minor=/^m(in|inor)?$/.test(mode)||mode==='aeo'||mode==='aeolian';
+  return{pc:PC[name]??0,minor,ok:true,label:m[1].toUpperCase()+(m[2]?(m[2]==='#'||m[2]==='♯'?'♯':'♭'):'')};
+}
+function fillTargets(){
+  const sel=$('target'),prev=sel.value;sel.textContent='';
+  const names=orig.minor?MIN:MAJ;
+  names.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n+(orig.minor?' '+KO_MIN+' ('+n.split('/')[0]+'m)':' '+KO_MAJ);sel.appendChild(o)});
+  sel.value=prev!==''&&prev!=null&&sel.querySelector('option[value="'+prev+'"]')?prev:orig.pc;
+}
+function steps(){
+  if(!orig.ok)return 0;
+  let d=((+$('target').value-orig.pc)%12+12)%12;
+  const dir=document.querySelector('input[name=dir]:checked').value;
+  if(dir==='near'&&d>6)d-=12;
+  if(dir==='down'&&d>0)d-=12;
+  return d;
+}
+const INT=['같은 높이','반음','온음','단3도','장3도','완전4도','증4도(트라이톤)','완전5도','단6도','장6도','단7도','장7도'];
+function shiftText(d){
+  if(!orig.ok)return'';
+  if(d===0)return'원래 키 그대로예요.';
+  return INT[Math.abs(d)]+' '+(d>0?'위로':'아래로')+' 옮겨요 ('+(d>0?'+':'')+d+' 반음).';
+}
+
+// ---------- 렌더링 ----------
+let lastTune=null;
+function render(){
+  const abc=$('abc').value.trim();const sheet=$('sheet');
+  if(!abc||!window.ABCJS){sheet.innerHTML='<div class="empty">악보를 읽으면 여기에 조옮김된 악보가 보여요</div>';$('pdfBtn').disabled=$('copyBtn').disabled=true;$('shift').textContent='';return}
+  const d=steps();
+  $('shift').textContent=shiftText(d);
+  sheet.textContent='';
+  try{
+    const t=ABCJS.renderAbc(sheet,abc,{visualTranspose:d,responsive:'resize',add_classes:true,paddingleft:8,paddingright:8});
+    lastTune=t[0];
+    $('pdfBtn').disabled=$('copyBtn').disabled=false;
+  }catch(e){console.error(e);sheet.innerHTML='<div class="empty">이 ABC를 그릴 수 없어요. 아래에서 고쳐 주세요.</div>'}
+}
+function onAbcChange(resetTarget){
+  const k=parseKey($('abc').value);
+  const changed=k.pc!==orig.pc||k.minor!==orig.minor||k.ok!==orig.ok;
+  orig=k;
+  $('origKey').textContent=k.ok?(k.minor?MIN:MAJ)[k.pc]+' '+(k.minor?KO_MIN:KO_MAJ):'—';
+  if(changed||resetTarget){const keep=resetTarget?null:$('target').value;fillTargets();if(resetTarget)$('target').value=k.pc}
+  render();
+}
+let tmr;$('abc').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>onAbcChange(false),400)});
+$('target').addEventListener('change',render);
+document.querySelectorAll('input[name=dir]').forEach(r=>r.addEventListener('change',render));
+fillTargets();
+
+function transposedAbc(){
+  const abc=$('abc').value.trim(),d=steps();
+  if(!d)return abc;
+  try{const t=ABCJS.renderAbc('*',abc)[0];return ABCJS.strTranspose(abc,[t],d)}catch(e){console.error(e);return abc}
+}
+$('copyBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText(transposedAbc());msg2('조옮김된 ABC를 복사했어요.')}catch(e){msg2('복사하지 못했어요. 아래 칸에서 직접 복사해 주세요.',true)}
+};
+
+// ---------- PDF ----------
+function svgToCanvas(svg,scale=3){
+  return new Promise((ok,no)=>{
+    const c=svg.cloneNode(true);
+    const vb=svg.viewBox?.baseVal;const w=(vb&&vb.width)||svg.getBoundingClientRect().width;const h=(vb&&vb.height)||svg.getBoundingClientRect().height;
+    c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',h);
+    c.style.cssText='';c.querySelectorAll('*').forEach(e=>{if(e.getAttribute('fill')==='currentColor')e.setAttribute('fill','#000');if(e.getAttribute('stroke')==='currentColor')e.setAttribute('stroke','#000')});
+    const style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent='text,tspan{font-family:"Noto Sans KR",Helvetica,Arial,sans-serif;fill:#000}path{fill:#000}';c.insertBefore(style,c.firstChild);
+    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
+    const img=new Image();
+    img.onload=()=>{const cv=document.createElement('canvas');cv.width=Math.ceil(w*scale);cv.height=Math.ceil(h*scale);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);ok({cv,w,h})};
+    img.onerror=()=>{URL.revokeObjectURL(url);no(new Error('악보 이미지를 만들지 못했어요'))};
+    img.src=url;
+  });
+}
+$('pdfBtn').onclick=makePdf;
+async function makePdf(){
+  const abc=$('abc').value.trim();if(!abc)return;
+  $('pdfBtn').disabled=true;msg2('PDF 만드는 중…');
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#000';document.body.appendChild(box);
+  try{
+    ABCJS.renderAbc(box,abc,{visualTranspose:steps(),staffwidth:720,oneSvgPerLine:true,paddingleft:10,paddingright:10,paddingtop:6,paddingbottom:6});
+    const svgs=[...box.querySelectorAll('svg')];
+    if(!svgs.length)throw new Error('그릴 악보가 없어요');
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    const M=14,W=210-2*M,H=297-2*M;let y=M,page=1;
+    for(const s of svgs){
+      const {cv,w,h}=await svgToCanvas(s);
+      const hh=h*W/w;
+      if(y+hh>M+H&&y>M){pdf.addPage();page++;y=M}
+      pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',M,y,W,hh,undefined,'FAST');
+      y+=hh+2;
+    }
+    const n=pdf.getNumberOfPages();
+    for(let i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(i+' / '+n,105,292,{align:'center'})}
+    const title=(abc.match(/^T:\s*(.+)$/m)?.[1]||'악보').trim();
+    const kname=orig.ok?(orig.minor?MIN:MAJ)[+$('target').value].split('/')[0].replace('♯','#').replace('♭','b')+(orig.minor?'m':''):'';
+    const fname=(title.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'악보')+(kname?' '+kname:'')+'.pdf';
+    const blob=pdf.output('blob');
+    if(inClaude){
+      if(!downloads)throw new Error('이 화면에서는 파일을 내려받을 수 없어요');
+      try{await downloads.save({filename:fname,data:blob})}
+      catch(e){if(e?.code==='declined'||e?.code==='cancelled'){msg2('저장을 취소했어요.');return}await downloads.save({filename:fname,data:new Uint8Array(await blob.arrayBuffer())})}
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    }
+    msg2('"'+fname+'" ('+n+'쪽) 을 만들었어요.');
+  }catch(e){console.error(e);msg2(e.message||'PDF를 만들지 못했어요',true)}
+  finally{box.remove();$('pdfBtn').disabled=false}
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
