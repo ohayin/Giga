@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>짹짹이 호출함 01</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --ok: #34d399;
+      --err: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: radial-gradient(circle at top, #064e3b 0%, var(--bg) 55%);
+      color: var(--text);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .wrap {
+      width: 100%; max-width: 480px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4); backdrop-filter: blur(12px);
+    }
+    .nav {
+      display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .nav a {
+      flex: 1; text-align: center; text-decoration: none; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 0; border-radius: 8px; border: 1px solid var(--border);
+      color: var(--muted); background: rgba(15, 23, 42, 0.55);
+    }
+    .nav a.active {
+      color: #0f172a; background: var(--accent); border-color: var(--accent);
+    }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    h1 { margin: 0; font-size: 1.32rem; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 0.78rem; color: #0f172a; background: var(--accent);
+      font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .timer-box {
+      background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; font-size: 0.9rem; line-height: 1.5;
+    }
+    .timer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .timer-strong { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sub { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .pin-wrap { position: relative; margin-bottom: 14px; }
+    input, textarea {
+      width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.98rem; font-family: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .pin-wrap input { padding-right: 52px; }
+    .toggle-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.82rem; padding: 4px 6px;
+    }
+    textarea { min-height: 125px; resize: vertical; line-height: 1.5; margin-bottom: 14px; }
+    .send-btn {
+      width: 100%; border: none; border-radius: 12px; padding: 13px;
+      font-size: 1rem; font-weight: 700; background: var(--accent); color: #0f172a; cursor: pointer;
+    }
+    .send-btn:hover { background: var(--accent-hover); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status { margin-top: 12px; font-size: 0.88rem; line-height: 1.45; min-height: 20px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .history { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .history-title { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .history-item { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 8px; }
+    .history-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a href="../00/" class="">00</a>
+      <a href="../01/" class="active">01</a>
+      <a href="../02/" class="">02</a>
+      <a href="../03/" class="">03</a>
+      <a href="../04/" class="">04</a>
+    </nav>
+    <div class="header">
+      <h1>🐦 짹짹이 호출함 01</h1>
+      <span class="badge">매시 01, 06, 11, 16…</span>
+    </div>
+    <div class="timer-box">
+      <div class="timer-row">
+        <span>다음 확인 시각</span>
+        <span class="timer-strong" id="nextCheck">--:-- (--:-- 남음)</span>
+      </div>
+      <div class="sub">매시 01, 06, 11, 16… (1분부터 5분 단위)에 확인하고, 결과는 <b>oain153@gmail.com</b>으로 보내드려요.</div>
+    </div>
+    <form id="callForm">
+      <label for="pin">호출 암호</label>
+      <div class="pin-wrap">
+        <input id="pin" type="password" autocomplete="off" placeholder="설정한 암호 입력" required />
+        <button type="button" class="toggle-btn" id="togglePin">보기</button>
+      </div>
+      <label for="msg">할 말 / 시킬 일</label>
+      <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 메일로 보내줘" required></textarea>
+      <button type="submit" class="send-btn" id="sendBtn">짹짹이에게 보내기</button>
+      <div class="status" id="status"></div>
+    </form>
+    <div class="history" id="historyWrap" style="display:none;">
+      <div class="history-title">이 기기에서 보낸 최근 요청 (암호는 저장되지 않아요)</div>
+      <div id="historyList"></div>
+    </div>
+  </main>
+  <script>
+    const OFFSET = 1;
+    const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScTxQNhvITS9LhpjGOtMi8im4OeFYE52mFZx-NlVMxdNBiswQ/formResponse";
+    const PIN_ENTRY = "entry.1811036497";
+    const MSG_ENTRY = "entry.1773145141";
+    const STORAGE_KEY = "jj_remote_call_01_v1";
+
+    function getNextSlot() {
+      const now = new Date();
+      const next = new Date(now);
+      const mins = now.getMinutes();
+      const secs = now.getSeconds();
+      let delta = (OFFSET - (mins % 5) + 5) % 5;
+      if (delta === 0 && secs > 0) delta = 5;
+      next.setMinutes(mins + delta, 0, 0);
+      return { now, next };
+    }
+    function updateTimer() {
+      const { now, next } = getNextSlot();
+      const diffSec = Math.max(0, Math.floor((next - now) / 1000));
+      const mm = String(Math.floor(diffSec / 60)).padStart(2, "0");
+      const ss = String(diffSec % 60).padStart(2, "0");
+      const hh = String(next.getHours()).padStart(2, "0");
+      const mi = String(next.getMinutes()).padStart(2, "0");
+      document.getElementById("nextCheck").textContent = `${hh}:${mi} (${mm}:${ss} 남음)`;
+      return `${hh}:${mi}`;
+    }
+    setInterval(updateTimer, 1000); updateTimer();
+
+    const pinInput = document.getElementById("pin");
+    const toggleBtn = document.getElementById("togglePin");
+    toggleBtn.addEventListener("click", () => {
+      const isPw = pinInput.type === "password";
+      pinInput.type = isPw ? "text" : "password";
+      toggleBtn.textContent = isPw ? "숨김" : "보기";
+    });
+    function renderHistory() {
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+      const wrap = document.getElementById("historyWrap");
+      const list = document.getElementById("historyList");
+      if (!items.length) { wrap.style.display = "none"; return; }
+      wrap.style.display = "block";
+      list.innerHTML = items.slice(0, 5).map(item => `
+        <div class="history-item">
+          <div class="history-meta">${item.sentAt} · 확인 예정 ${item.slot}</div>
+          <div>${item.text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")}</div>
+        </div>
+      `).join("");
+    }
+    renderHistory();
+
+    document.getElementById("callForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pin = pinInput.value.trim();
+      const msg = document.getElementById("msg").value.trim();
+      const status = document.getElementById("status");
+      const btn = document.getElementById("sendBtn");
+      if (!pin || !msg) {
+        status.className = "status err";
+        status.textContent = "암호와 내용을 모두 입력해 주세요.";
+        return;
+      }
+      btn.disabled = true; status.className = "status"; status.textContent = "보내는 중…";
+      try {
+        const body = new URLSearchParams();
+        body.append(PIN_ENTRY, pin);
+        body.append(MSG_ENTRY, msg);
+        await fetch(FORM_ACTION, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+        const slot = updateTimer();
+        const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+        let items = [];
+        try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+        items.unshift({ sentAt: nowStr, slot, text: msg });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 10)));
+        renderHistory();
+        document.getElementById("msg").value = "";
+        status.className = "status ok";
+        status.textContent = `전달 완료! ${slot} 확인 때 처리해서 oain153@gmail.com으로 답장드릴게요.`;
+      } catch {
+        status.className = "status err";
+        status.textContent = "전송에 실패했어요. 네트워크를 확인하고 다시 시도해 주세요.";
+      } finally { btn.disabled = false; }
+    });
+  </script>
+</body>
+</html>
