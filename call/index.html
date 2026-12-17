@@ -54,7 +54,7 @@
       position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
       background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.82rem; padding: 4px 6px;
     }
-    textarea { min-height: 130px; resize: vertical; line-height: 1.5; margin-bottom: 14px; }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.5; margin-bottom: 14px; }
     .send-btn {
       width: 100%; border: none; border-radius: 12px; padding: 13px;
       font-size: 1rem; font-weight: 700; background: var(--accent); color: #082f49; cursor: pointer;
@@ -64,10 +64,6 @@
     .status { margin-top: 12px; font-size: 0.88rem; line-height: 1.45; min-height: 20px; }
     .status.ok { color: var(--ok); }
     .status.err { color: var(--err); }
-    .history { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
-    .history-title { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
-    .history-item { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 8px; }
-    .history-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
     .slots {
       margin-top: 14px; display: flex; gap: 6px; justify-content: space-between;
     }
@@ -76,6 +72,31 @@
       padding: 6px 0; border-radius: 8px; border: 1px solid var(--border); color: var(--muted);
     }
     .slots a.next { border-color: var(--accent); color: var(--accent); }
+    .section { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .section-title { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 8px; padding: 4px 9px; font-size: 0.75rem; cursor: pointer;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--accent); }
+    .reply-card {
+      background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.88rem; line-height: 1.5;
+    }
+    .reply-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--accent); margin-bottom: 6px;
+    }
+    .reply-req {
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 6px;
+      padding-bottom: 6px; border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+    .reply-body { color: var(--text); word-break: break-word; }
+    .reply-body a { color: var(--accent); }
+    .empty-note { font-size: 0.82rem; color: var(--muted); }
+    .history-item { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 8px; }
+    .history-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -90,7 +111,7 @@
         <span>가장 빠른 확인</span>
         <span class="timer-strong" id="nextCheck">--:-- (call/--)</span>
       </div>
-      <div class="sub">지금 보내시면 가장 가까운 채널로 자동 연결되고, 결과는 <b>claude642946@gmail.com</b>으로 보내드려요.</div>
+      <div class="sub">보내시면 가장 가까운 채널로 연결되고, 답장은 <b>이 화면</b>과 <b>메일</b>로 바로 올라와요.</div>
     </div>
 
     <form id="callForm">
@@ -104,7 +125,7 @@
       <input id="email" type="email" value="claude642946@gmail.com" placeholder="claude642946@gmail.com" style="margin-bottom: 14px;" required />
 
       <label for="msg">할 말 / 시킬 일</label>
-      <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 메일로 보내줘" required></textarea>
+      <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 찾아서 알려줘" required></textarea>
 
       <button type="submit" class="send-btn" id="sendBtn">지금 제일 빠른 채널로 보내기</button>
       <div class="status" id="status"></div>
@@ -118,8 +139,18 @@
       <a href="/Giga/call/04/" data-slug="04">04</a>
     </div>
 
-    <div class="history" id="historyWrap" style="display:none;">
-      <div class="history-title">이 기기에서 보낸 최근 요청 (암호는 저장되지 않아요)</div>
+    <div class="section">
+      <div class="section-head">
+        <span class="section-title">💬 짹짹이 답변 (암호 입력 시 자동 표시)</span>
+        <button type="button" class="mini-btn" id="refreshReplies">새로고침</button>
+      </div>
+      <div id="repliesList"><div class="empty-note">호출 암호를 입력하면 최근 답변이 여기에 떠요.</div></div>
+    </div>
+
+    <div class="section" id="historyWrap" style="display:none;">
+      <div class="section-head">
+        <span class="section-title">이 기기에서 보낸 최근 요청 (암호는 저장되지 않아요)</span>
+      </div>
       <div id="historyList"></div>
     </div>
   </main>
@@ -133,11 +164,32 @@
       "04": { form: "https://docs.google.com/forms/d/e/1FAIpQLSf3lepIHko2Lwoa30FBDXj4tkxa5_o8Yc29bJt6zqwGuOFHHA/formResponse", pin: "entry.218140812", msg: "entry.1051027717" },
     };
     const STORAGE_KEY = "jj_remote_call_main_history_v1";
+    const REPLIES_URL = "/Giga/call/replies.json";
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatBody(s) {
+      return esc(s)
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\n/g, "<br>");
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
 
     function pickBestTarget() {
       const now = new Date();
       const target = new Date(now);
-      // 다음 분 정각까지 12초 미만 남았으면 안전하게 그 다음 분 슬롯 선택
       const addMin = now.getSeconds() >= 48 ? 2 : 1;
       target.setMinutes(now.getMinutes() + addMin, 0, 0);
       const slug = String(target.getMinutes() % 5).padStart(2, "0");
@@ -169,6 +221,72 @@
       toggleBtn.textContent = isPw ? "숨김" : "보기";
     });
 
+    let decryptedCache = [];
+    async function loadReplies() {
+      const pin = pinInput.value.trim();
+      const list = document.getElementById("repliesList");
+      if (!pin) {
+        list.innerHTML = '<div class="empty-note">호출 암호를 입력하면 최근 답변이 여기에 떠요.</div>';
+        return;
+      }
+      try {
+        const res = await fetch(`${REPLIES_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("fetch failed");
+        const encrypted = await res.json();
+        if (!Array.isArray(encrypted) || !encrypted.length) {
+          list.innerHTML = '<div class="empty-note">아직 올라온 답변이 없어요.</div>';
+          return;
+        }
+        const enc = new TextEncoder();
+        const dec = new TextDecoder();
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+        const unlocked = [];
+        for (const item of encrypted) {
+          try {
+            const aesKey = await crypto.subtle.deriveKey(
+              { name: "PBKDF2", salt: b64ToBytes(item.salt), iterations: 100000, hash: "SHA-256" },
+              baseKey,
+              { name: "AES-GCM", length: 256 },
+              false,
+              ["decrypt"]
+            );
+            const pt = await crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: b64ToBytes(item.iv) },
+              aesKey,
+              b64ToBytes(item.ct)
+            );
+            unlocked.push(JSON.parse(dec.decode(pt)));
+          } catch {}
+        }
+        decryptedCache = unlocked;
+        if (!unlocked.length) {
+          list.innerHTML = '<div class="empty-note">이 암호로 열리는 답변이 없어요. (암호를 다시 확인해 주세요)</div>';
+          return;
+        }
+        list.innerHTML = unlocked.slice(0, 8).map((r) => `
+          <div class="reply-card">
+            <div class="reply-meta">
+              <span>${esc(r.ts)} · call/${esc(r.channel)}</span>
+            </div>
+            <div class="reply-req">요청: ${esc(r.request)}</div>
+            <div class="reply-body">${formatBody(r.reply)}</div>
+          </div>
+        `).join("");
+      } catch {
+        list.innerHTML = '<div class="empty-note">답변을 불러오는 중 잠시 문제가 생겼어요. 새로고침을 눌러 주세요.</div>';
+      }
+    }
+
+    let pinTimer = null;
+    pinInput.addEventListener("input", () => {
+      clearTimeout(pinTimer);
+      pinTimer = setTimeout(loadReplies, 300);
+    });
+    document.getElementById("refreshReplies").addEventListener("click", loadReplies);
+    setInterval(() => {
+      if (pinInput.value.trim()) loadReplies();
+    }, 8000);
+
     function renderHistory() {
       let items = [];
       try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
@@ -178,8 +296,8 @@
       wrap.style.display = "block";
       list.innerHTML = items.slice(0, 5).map(item => `
         <div class="history-item">
-          <div class="history-meta">${item.sentAt} · call/${item.slug} (${item.slot} 확인 예정)</div>
-          <div>${item.text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")}</div>
+          <div class="history-meta">${esc(item.sentAt)} · call/${esc(item.slug)} (${esc(item.slot)} 확인 예정)</div>
+          <div>${esc(item.text).replace(/\n/g, "<br>")}</div>
         </div>
       `).join("");
     }
@@ -227,7 +345,7 @@
 
         document.getElementById("msg").value = "";
         status.className = "status ok";
-        status.textContent = `call/${best.slug}로 전달 완료! ${best.timeStr}에 확인해서 ${email}로 답장드릴게요.`;
+        status.textContent = `call/${best.slug}로 전달 완료! ${best.timeStr}에 확인 후 약 30초 뒤 이 화면과 ${email}로 답장이 떠요.`;
       } catch {
         status.className = "status err";
         status.textContent = "전송에 실패했어요. 네트워크를 확인하고 다시 시도해 주세요.";
