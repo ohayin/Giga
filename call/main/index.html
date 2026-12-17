@@ -90,7 +90,7 @@
         <span>가장 빠른 확인</span>
         <span class="timer-strong" id="nextCheck">--:-- (call/--)</span>
       </div>
-      <div class="sub">지금 보내시면 가장 가까운 채널로 자동 연결되고, 결과는 <b>oain153@gmail.com</b>으로 보내드려요.</div>
+      <div class="sub">지금 보내시면 가장 가까운 채널로 자동 연결되고, 결과는 <b>claude642946@gmail.com</b>으로 보내드려요.</div>
     </div>
 
     <form id="callForm">
@@ -99,6 +99,9 @@
         <input id="pin" type="password" autocomplete="off" placeholder="설정한 암호 입력" required />
         <button type="button" class="toggle-btn" id="togglePin">보기</button>
       </div>
+
+      <label for="email">결과 받을 메일 (직접 입력 가능)</label>
+      <input id="email" type="email" value="claude642946@gmail.com" placeholder="claude642946@gmail.com" style="margin-bottom: 14px;" required />
 
       <label for="msg">할 말 / 시킬 일</label>
       <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 메일로 보내줘" required></textarea>
@@ -185,6 +188,7 @@
     document.getElementById("callForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const pin = pinInput.value.trim();
+      const email = (document.getElementById("email").value || "").trim() || "claude642946@gmail.com";
       const msg = document.getElementById("msg").value.trim();
       const status = document.getElementById("status");
       const btn = document.getElementById("sendBtn");
@@ -205,7 +209,7 @@
       try {
         const body = new URLSearchParams();
         body.append(ch.pin, pin);
-        body.append(ch.msg, msg);
+        body.append(ch.msg, `[답장 메일: ${email}]\n${msg}`);
 
         await fetch(ch.form, {
           method: "POST",
@@ -223,7 +227,7 @@
 
         document.getElementById("msg").value = "";
         status.className = "status ok";
-        status.textContent = `call/${best.slug}로 전달 완료! ${best.timeStr}에 확인해서 oain153@gmail.com으로 답장드릴게요.`;
+        status.textContent = `call/${best.slug}로 전달 완료! ${best.timeStr}에 확인해서 ${email}로 답장드릴게요.`;
       } catch {
         status.className = "status err";
         status.textContent = "전송에 실패했어요. 네트워크를 확인하고 다시 시도해 주세요.";
