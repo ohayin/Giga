@@ -89,8 +89,12 @@ select,input[type=password],input[type=text]{width:100%;min-height:44px;border:1
 
     <div class="api hide" id="apiBox">
       이 파일은 Claude 밖에서 열려 있어서 악보 인식에 Google Gemini API 키를 써요. 키는 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료로 만들 수 있고, 이 브라우저에만 저장되어 Google 서버로만 전송됩니다.
-      <label class="f" for="apiKey">Gemini API 키</label>
+      <label class="f" for="apiKey">Gemini API 키 1</label>
       <div class="row"><input id="apiKey" type="password" autocomplete="off" placeholder="AIza..." style="flex:1"><button id="keyClear" type="button">지우기</button></div>
+      <details id="key2Box" style="margin-top:8px"><summary>키 하나 더 저장해 두기 (키 2)</summary>
+        <div class="row"><input id="apiKey2" type="password" autocomplete="off" placeholder="AIza..." aria-label="Gemini API 키 2" style="flex:1"><button id="keyClear2" type="button">지우기</button></div>
+        <p class="note">평소에는 키 1(또는 마지막에 쓴 키)만 써요. 오류가 나면 다른 키로 바꾸는 버튼이 나타나요.</p>
+      </details>
       <p class="note" id="keySaved" style="color:#1a8a4a"></p>
       <label class="f" for="model">모델</label>
       <select id="model"><option value="">키를 넣으면 사용 가능한 모델이 나와요</option></select>
@@ -101,6 +105,7 @@ select,input[type=password],input[type=text]{width:100%;min-height:44px;border:1
       <button id="skipBtn" type="button">ABC 직접 입력</button>
     </div>
     <p class="msg" id="msg" role="status"></p>
+    <button id="swapBtn" type="button" class="hide" style="margin-top:8px"></button>
   </div>
 </section>
 
@@ -168,7 +173,12 @@ const MIN=['C','C♯','D','E♭/D♯','E','F','F♯','G','G♯','A','B♭','B'];
 const KO_MAJ='장조',KO_MIN='단조';
 let pages=[]; // {blob,url}
 let orig={pc:0,minor:false,ok:false};
-let sample=null,downloads=null,inClaude=false,busy=false;
+let sample=null,downloads=null,inClaude=false,busy=false,slot='1';
+const keyOf=n=>($(n==='2'?'apiKey2':'apiKey')?.value||'').trim();
+function activeSlot(){return keyOf(slot)?slot:(keyOf('1')?'1':(keyOf('2')?'2':'1'))}
+function activeKey(){return keyOf(activeSlot())}
+function showSwap(){if(inClaude)return;const o=activeSlot()==='1'?'2':'1';if(!keyOf(o))return;const b=$('swapBtn');b.textContent='키 '+o+'(으)로 바꿔서 다시 시도';b.classList.remove('hide')}
+function hideSwap(){$('swapBtn').classList.add('hide')}
 
 const msg=(t,err)=>{const m=$('msg');m.textContent=t||'';m.className='msg'+(err?' err':'')};
 const msg2=(t,err)=>{const m=$('msg2');m.textContent=t||'';m.className='msg'+(err?' err':'')};
@@ -180,14 +190,31 @@ if(window.claude?.use){
   window.claude.use('downloads').then(d=>{downloads=d});
 }else{
   $('apiBox').classList.remove('hide');
-  try{$('apiKey').value=localStorage.getItem('sheetT_gkey')||''}catch(e){}
-  const saveKey=()=>{const k=$('apiKey').value.trim();let ok=false;try{k?localStorage.setItem('sheetT_gkey',k):localStorage.removeItem('sheetT_gkey');ok=true}catch(e){}$('keySaved').textContent=k?(ok?'✓ 이 브라우저에 저장됨 (다음에 열어도 그대로 있어요)':'이 브라우저에서는 저장할 수 없어요'):''};
-  $('apiKey').addEventListener('input',saveKey);
-  $('apiKey').addEventListener('change',()=>{saveKey();loadModels()});
-  $('keyClear').onclick=()=>{$('apiKey').value='';saveKey();try{localStorage.removeItem('sheetT_gmodel')}catch(e){}$('model').innerHTML='<option value="">키를 넣으면 사용 가능한 모델이 나와요</option>'};
-  if($('apiKey').value)$('keySaved').textContent='✓ 저장된 키를 불러왔어요';
+  try{$('apiKey').value=localStorage.getItem('sheetT_gkey')||'';$('apiKey2').value=localStorage.getItem('sheetT_gkey2')||'';slot=localStorage.getItem('sheetT_gslot')||'1'}catch(e){}
+  if($('apiKey2').value)$('key2Box').open=true;
+  const saveKey=()=>{
+    let ok=false;
+    try{for(const [id,k] of [['apiKey','sheetT_gkey'],['apiKey2','sheetT_gkey2']]){const v=$(id).value.trim();v?localStorage.setItem(k,v):localStorage.removeItem(k)}ok=true}catch(e){}
+    const n=[$('apiKey').value.trim(),$('apiKey2').value.trim()].filter(Boolean).length;
+    $('keySaved').textContent=n?(ok?'✓ 키 '+n+'개가 이 브라우저에 저장됨'+(n===2?' · 지금 사용 중: 키 '+activeSlot():''):'이 브라우저에서는 저장할 수 없어요'):'';
+  };
+  const resetModels=()=>{$('model').innerHTML='<option value="">키를 넣으면 사용 가능한 모델이 나와요</option>'};
+  for(const id of ['apiKey','apiKey2']){
+    $(id).addEventListener('input',saveKey);
+    $(id).addEventListener('change',()=>{saveKey();hideSwap();if(id==='apiKey'+(activeSlot()==='2'?'2':'')){resetModels();loadModels()}});
+  }
+  $('keyClear').onclick=()=>{$('apiKey').value='';saveKey();resetModels();loadModels()};
+  $('keyClear2').onclick=()=>{$('apiKey2').value='';if(slot==='2'){slot='1';try{localStorage.setItem('sheetT_gslot','1')}catch(e){}resetModels();loadModels()}saveKey()};
+  $('swapBtn').onclick=async()=>{
+    slot=activeSlot()==='1'?'2':'1';try{localStorage.setItem('sheetT_gslot',slot)}catch(e){}
+    hideSwap();saveKey();resetModels();
+    msg('키 '+slot+'(으)로 바꿨어요.');
+    await loadModels();
+    if(pages.length&&!busy&&$('model').value)readSheet();
+  };
+  saveKey();
   $('model').addEventListener('change',()=>{try{localStorage.setItem('sheetT_gmodel',$('model').value)}catch(e){}});
-  if($('apiKey').value)loadModels();
+  if(activeKey())loadModels();
 }
 
 // ---------- 파일 입력 ----------
@@ -280,7 +307,7 @@ $('skipBtn').onclick=()=>{$('edit').open=true;$('abc').focus();$('abc').scrollIn
 
 async function readSheet(){
   if(!pages.length||busy)return;
-  busy=true;$('readBtn').disabled=true;
+  busy=true;$('readBtn').disabled=true;hideSwap();
   let part='';const t0=Date.now();const tick=setInterval(()=>msg(''+(inClaude?'Claude':'Gemini')+'가 악보를 읽는 중'+part+'… '+Math.round((Date.now()-t0)/1000)+'초 (1쪽에 30초~1분쯤 걸려요)'),1000);
   msg((inClaude?'Claude':'Gemini')+'가 악보를 읽는 중…');
   try{
@@ -313,6 +340,7 @@ async function readSheet(){
     console.error(err);
     const code=err?.code;
     msg(code==='rate_limited'?'잠시 사용량이 많아요. 조금 뒤에 다시 눌러 주세요.':code==='not_granted'?'Claude 사용 허락이 필요해요. 다시 눌러 허락해 주세요.':(err.message||'읽기에 실패했어요'),true);
+    showSwap();
   }finally{clearInterval(tick);busy=false;$('readBtn').disabled=!pages.length}
 }
 function b64(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)})}
@@ -346,7 +374,7 @@ async function gfetch(path,key,body){
   }
 }
 async function loadModels(){
-  const key=$('apiKey').value.trim(),sel=$('model');if(!key)return;
+  const key=activeKey(),sel=$('model');if(!key)return;
   try{
     const res=await gfetch('models?pageSize=200',key);
     const j=await res.json();if(!res.ok)throw new Error(j.error?.message||res.status);
@@ -359,10 +387,10 @@ async function loadModels(){
     if(saved&&ms.some(m=>m.id===saved))sel.value=saved;
     else{const f=ms.find(m=>/flash/.test(m.id)&&!/lite|preview|exp/.test(m.id))||ms[0];if(f)sel.value=f.id}
     msg(ms.length?'Gemini 연결됐어요. 모델 '+ms.length+'개를 찾았어요.':'쓸 수 있는 Gemini 모델을 찾지 못했어요.',!ms.length);
-  }catch(e){msg(/접속하지 못했어요/.test(e.message)?e.message:'Gemini 키를 확인해 주세요: '+(e.message||e),true)}
+  }catch(e){msg(/접속하지 못했어요/.test(e.message)?e.message:'Gemini 키를 확인해 주세요 (키 '+activeSlot()+'): '+(e.message||e),true);showSwap()}
 }
 async function callApi(blobs,prompt){
-  const key=$('apiKey').value.trim();
+  const key=activeKey();
   if(!key)throw new Error('Gemini API 키를 먼저 넣어 주세요');
   if(!$('model').value)await loadModels();
   const model=$('model').value;if(!model)throw new Error('모델을 고를 수 없어요. 키를 확인해 주세요');
