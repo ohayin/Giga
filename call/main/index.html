@@ -65,7 +65,7 @@
     .status.ok { color: var(--ok); }
     .status.err { color: var(--err); }
     .slots {
-      margin-top: 14px; display: flex; gap: 6px; justify-content: space-between;
+      margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
     }
     .slots a {
       flex: 1; text-align: center; text-decoration: none; font-size: 0.76rem; font-weight: 600;
@@ -137,6 +137,11 @@
       <a href="/Giga/call/02/" data-slug="02">02</a>
       <a href="/Giga/call/03/" data-slug="03">03</a>
       <a href="/Giga/call/04/" data-slug="04">04</a>
+      <a href="/Giga/call/05/" data-slug="05">05</a>
+      <a href="/Giga/call/06/" data-slug="06">06</a>
+      <a href="/Giga/call/07/" data-slug="07">07</a>
+      <a href="/Giga/call/08/" data-slug="08">08</a>
+      <a href="/Giga/call/09/" data-slug="09">09</a>
     </div>
 
     <div class="section">
@@ -162,6 +167,11 @@
       "02": { form: "https://docs.google.com/forms/d/e/1FAIpQLSf08fZf_rVaa0hPxN9KK8KrLuI3Tqf4XZ7PYQ-rHYrU4wPkxA/formResponse", pin: "entry.104278500", msg: "entry.964363533" },
       "03": { form: "https://docs.google.com/forms/d/e/1FAIpQLSfq-HogLXPSGq91W3cL4k8kazMfF7KAlVgZIE7b5V6UoXNXWA/formResponse", pin: "entry.532814754", msg: "entry.67003510" },
       "04": { form: "https://docs.google.com/forms/d/e/1FAIpQLSf3lepIHko2Lwoa30FBDXj4tkxa5_o8Yc29bJt6zqwGuOFHHA/formResponse", pin: "entry.218140812", msg: "entry.1051027717" },
+      "05": { form: "https://docs.google.com/forms/d/e/1FAIpQLSdSGSlZ6kWuQnqZaoIpvFQZcDJL3VYBYEgihOk1mLNyk1tMfg/formResponse", pin: "entry.45759550", msg: "entry.2050154471" },
+      "06": { form: "https://docs.google.com/forms/d/e/1FAIpQLScxNlTJrt_hQ-dWOd_roWSo8t_u9HXH4hG0SQ0aS4RxUhu0fQ/formResponse", pin: "entry.45759550", msg: "entry.1395099099" },
+      "07": { form: "https://docs.google.com/forms/d/e/1FAIpQLSe5EPU5VZnDpZxPtsOX3SUytc60p48Z1VdirkiXDpww25AT-Q/formResponse", pin: "entry.45759550", msg: "entry.1029219995" },
+      "08": { form: "https://docs.google.com/forms/d/e/1FAIpQLSfhXrrxrdht6EWnOIyyHaofrHC_fypJhzuim6e_UjBPcrowEQ/formResponse", pin: "entry.45759550", msg: "entry.1783768635" },
+      "09": { form: "https://docs.google.com/forms/d/e/1FAIpQLScWFfY6i3VmYNvA991vkq5Dc287JvAnPJoCo9VDbL7KZ8dFLQ/formResponse", pin: "entry.45759550", msg: "entry.1431657030" },
     };
     const STORAGE_KEY = "jj_remote_call_main_history_v1";
     const REPLIES_URL = "/Giga/call/replies.json";
@@ -189,16 +199,21 @@
 
     function pickBestTarget() {
       const now = new Date();
-      const target = new Date(now);
-      const addMin = now.getSeconds() >= 48 ? 2 : 1;
-      target.setMinutes(now.getMinutes() + addMin, 0, 0);
-      const slug = String(target.getMinutes() % 5).padStart(2, "0");
+      const target = new Date(now.getTime() + 10000);
+      if (target.getSeconds() < 30) {
+        target.setSeconds(30, 0);
+      } else {
+        target.setMinutes(target.getMinutes() + 1, 0, 0);
+      }
+      const slugNum = (target.getMinutes() % 5) + (target.getSeconds() === 30 ? 5 : 0);
+      const slug = String(slugNum).padStart(2, "0");
       const diffSec = Math.max(0, Math.floor((target - now) / 1000));
       const mm = String(Math.floor(diffSec / 60)).padStart(2, "0");
       const ss = String(diffSec % 60).padStart(2, "0");
       const hh = String(target.getHours()).padStart(2, "0");
       const mi = String(target.getMinutes()).padStart(2, "0");
-      return { slug, timeStr: `${hh}:${mi}`, leftStr: `${mm}:${ss}` };
+      const sc = String(target.getSeconds()).padStart(2, "0");
+      return { slug, timeStr: `${hh}:${mi}:${sc}`, leftStr: `${mm}:${ss}` };
     }
 
     function updateTimer() {
