@@ -55,6 +55,14 @@
       background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.82rem; padding: 4px 6px;
     }
     textarea { min-height: 120px; resize: vertical; line-height: 1.5; margin-bottom: 14px; }
+    .file-box {
+      background: #0f172a; border: 1px dashed var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 14px;
+    }
+    .file-box input[type="file"] {
+      border: none; padding: 0; background: transparent; font-size: 0.85rem; color: var(--muted);
+    }
+    .file-meta { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
     .send-btn {
       width: 100%; border: none; border-radius: 12px; padding: 13px;
       font-size: 1rem; font-weight: 700; background: var(--accent); color: #082f49; cursor: pointer;
@@ -125,7 +133,13 @@
       <input id="email" type="email" value="claude642946@gmail.com" placeholder="claude642946@gmail.com" style="margin-bottom: 14px;" required />
 
       <label for="msg">할 말 / 시킬 일</label>
-      <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 찾아서 알려줘" required></textarea>
+      <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 찾아서 알려줘"></textarea>
+
+      <label for="fileInput">파일 첨부 (선택 · 사진/PDF/문서)</label>
+      <div class="file-box">
+        <input id="fileInput" type="file" />
+        <div class="file-meta" id="fileMeta">사진은 자동으로 용량을 줄여 빠르게 보내고, PDF·문서는 호출 암호로 암호화해 분할 전송해요 (최대 약 1.8MB).</div>
+      </div>
 
       <button type="submit" class="send-btn" id="sendBtn">지금 제일 빠른 채널로 보내기</button>
       <div class="status" id="status"></div>
@@ -196,6 +210,70 @@
       for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       return arr;
     }
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    async function prepareFileBytes(file) {
+      if (file.type && file.type.startsWith("image/") && file.size > 220 * 1024) {
+        try {
+          const bmp = await createImageBitmap(file);
+          const maxDim = 1600;
+          let w = bmp.width, h = bmp.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+          const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
+          if (blob && blob.size < file.size) {
+            const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+            return { bytes: new Uint8Array(await blob.arrayBuffer()), name, mime: "image/jpeg" };
+          }
+        } catch {}
+      }
+      return { bytes: new Uint8Array(await file.arrayBuffer()), name: file.name, mime: file.type || "application/octet-stream" };
+    }
+
+    async function encryptFileBytes(pin, bytes) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt"]
+      );
+      const ctBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, bytes);
+      return {
+        salt: bytesToB64(salt),
+        iv: bytesToB64(iv),
+        ct: bytesToB64(new Uint8Array(ctBuf))
+      };
+    }
+
+    const fileInput = document.getElementById("fileInput");
+    const fileMeta = document.getElementById("fileMeta");
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f) {
+        fileMeta.textContent = "사진은 자동으로 용량을 줄여 빠르게 보내고, PDF·문서는 호출 암호로 암호화해 분할 전송해요 (최대 약 1.8MB).";
+        return;
+      }
+      const kb = (f.size / 1024).toFixed(0);
+      fileMeta.textContent = `선택됨: ${f.name} (${kb}KB)`;
+    });
 
     function pickBestTarget() {
       const now = new Date();
@@ -323,12 +401,13 @@
       const pin = pinInput.value.trim();
       const email = (document.getElementById("email").value || "").trim() || "claude642946@gmail.com";
       const msg = document.getElementById("msg").value.trim();
+      const file = fileInput.files && fileInput.files[0];
       const status = document.getElementById("status");
       const btn = document.getElementById("sendBtn");
 
-      if (!pin || !msg) {
+      if (!pin || (!msg && !file)) {
         status.className = "status err";
-        status.textContent = "암호와 내용을 모두 입력해 주세요.";
+        status.textContent = "암호와 내용(또는 첨부 파일)을 입력해 주세요.";
         return;
       }
 
@@ -337,24 +416,59 @@
 
       btn.disabled = true;
       status.className = "status";
-      status.textContent = `call/${best.slug}로 보내는 중…`;
+      status.textContent = file ? "파일 준비 및 암호화 중…" : `call/${best.slug}로 보내는 중…`;
 
       try {
-        const body = new URLSearchParams();
-        body.append(ch.pin, pin);
-        body.append(ch.msg, `[답장 메일: ${email}]\n${msg}`);
+        if (file) {
+          const prep = await prepareFileBytes(file);
+          if (prep.bytes.length > 1.8 * 1024 * 1024) {
+            status.className = "status err";
+            status.textContent = "파일이 너무 커요(1.8MB 이하 권장). 큰 파일은 피클 앱 채팅이나 iCloud로 보내 주세요.";
+            return;
+          }
+          const encFile = await encryptFileBytes(pin, prep.bytes);
+          const CHUNK_SIZE = 24000;
+          const total = Math.max(1, Math.ceil(encFile.ct.length / CHUNK_SIZE));
+          const fid = Math.random().toString(36).slice(2, 10);
+          const safeName = encodeURIComponent(prep.name);
 
-        await fetch(ch.form, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: body.toString()
-        });
+          for (let i = 0; i < total; i++) {
+            status.textContent = `call/${best.slug}로 파일 보내는 중… (${i + 1}/${total})`;
+            const part = encFile.ct.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+            let payload = `[답장 메일: ${email}]\n[FILE_CHUNK id=${fid} part=${i + 1}/${total} name=${safeName} mime=${prep.mime} salt=${encFile.salt} iv=${encFile.iv}]\n${part}`;
+            if (i === total - 1 && msg) {
+              payload += `\n[MSG]\n${msg}`;
+            }
+            const body = new URLSearchParams();
+            body.append(ch.pin, pin);
+            body.append(ch.msg, payload);
+            await fetch(ch.form, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: body.toString()
+            });
+          }
+          fileInput.value = "";
+          fileMeta.textContent = "사진은 자동으로 용량을 줄여 빠르게 보내고, PDF·문서는 호출 암호로 암호화해 분할 전송해요 (최대 약 1.8MB).";
+        } else {
+          const body = new URLSearchParams();
+          body.append(ch.pin, pin);
+          body.append(ch.msg, `[답장 메일: ${email}]\n${msg}`);
+
+          await fetch(ch.form, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString()
+          });
+        }
 
         const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
         let items = [];
         try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
-        items.unshift({ sentAt: nowStr, slug: best.slug, slot: best.timeStr, text: msg });
+        const histText = file ? `[파일: ${file.name}] ${msg || "(파일만 전송)"}` : msg;
+        items.unshift({ sentAt: nowStr, slug: best.slug, slot: best.timeStr, text: histText });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 10)));
         renderHistory();
 
