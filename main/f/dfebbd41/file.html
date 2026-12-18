@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도덕 인물 무한 퀴즈</title><style>
+:root{--n:#1f3a5f;--ok:#1a7f37;--bad:#c62828;--l:#dde3ea}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f8fb;color:#1c2430;line-height:1.55}
+header{background:var(--n);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}header h1{margin:0;font-size:17px}
+.meta{font-size:13px;opacity:.92;margin-top:4px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:12px}
+.kind{font-size:12px;color:#6b7785}.qt{font-size:18px;font-weight:700;margin:8px 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}.opts.ox{flex-direction:row}
+.opts button{border:1.5px solid var(--l);background:#fff;border-radius:10px;padding:12px;font-size:16px;text-align:left;cursor:pointer;color:inherit}
+.opts.ox button{flex:1;text-align:center;font-size:24px;font-weight:800}
+.opts button.right{border-color:var(--ok);background:#e6f4ea}.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:15px}.fb.o{background:#e6f4ea}.fb.x{background:#fdecea}
+.fb ul{margin:4px 0 0;padding-left:18px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:700;background:var(--n);color:#fff;cursor:pointer;margin-top:12px}
+.btn.g{background:#e7eef8;color:var(--n)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{font-size:13px;border-radius:12px;padding:3px 9px;background:#eef2f6}
+.chip.m{background:#e6f4ea;color:var(--ok)}.chip.w{background:#fdecea;color:var(--bad)}.chip{cursor:pointer}.chip small{opacity:.6}.chip.off{background:#ddd;color:#999;text-decoration:line-through}
+label{font-size:14px}
+</style></head><body>
+<header><h1>도덕 인물 무한 퀴즈</h1><div class="meta" id="meta"></div></header>
+<main id="m"></main>
+<script>
+const P=[["류지한", "성 윤리", ["『성 윤리』에서 sex·gender·sexuality의 의미를 구분했다"], "113"], ["미드", "성 편견", ["뉴기니 세 부족(아라페시·먼더거머·챔블리)을 연구했다", "『세 원시 사회의 성과 기질』(1935)을 썼다", "성 역할은 사회·문화적 배경에 따라 달라진다고 했다", "미국의 인류학자이다"], "121"], ["넬슨 만델라", "정의", ["남아프리카 공화국의 첫 흑인 대통령이다", "아파르트헤이트(흑백 차별) 정책에 반대했다", "취임 연설에서 '무지개 나라'를 말했다"], "133"], ["공자", "정의", ["『예기』에서 대동(大同) 사회를 말했다", "노인·어린이·외롭고 병든 사람 모두 보살핌받는 이상 사회를 그렸다", "자연과 인간을 유기적 관계로 보는 유교의 시조이다"], "134"], ["롤스", "정의", ["『정의론』을 쓴 미국 정치 철학자이다", "불평등 이익은 가장 어려운 사람에게 돌아가야 한다(차등의 원칙)고 했다", "모든 사람이 기본적 자유를 평등하게 누려야 한다고 했다", "누구에게도 유리하지 않은 공정한 절차로 정의의 원칙을 세우자고 했다"], "138"], ["응보주의", "정의", ["처벌은 저지른 잘못에 대한 대가라고 본다", "처벌은 범죄자가 저지른 잘못(행위)에 기초해야 한다고 본다"], "138"], ["공리주의(처벌)", "정의", ["처벌은 범죄 예방 등 사회 전체의 이익을 증진할 때 정당하다고 본다", "처벌이 가져올 사회적 효과를 중시한다"], "138"], ["올더스 헉슬리", "국가와 시민", ["『멋진 신세계』를 썼다", "태어날 때부터 다섯 계급으로 나뉜 사회를 그렸다"], "145"], ["뉘른베르크법(나치 독일)", "국가와 시민", ["유대인과 독일 혈통 국민의 결혼을 금지하고 모든 국민에게 따르도록 강요했다(1935)"], "147"], ["뉘른베르크법에 반대하는 시민", "국가와 시민", ["누구나 사랑하는 사람과 결혼할 자유가 있으므로 기본권을 침해하는 법은 따를 수 없다고 주장한다"], "147"], ["시민 불복종", "국가와 시민", ["정의롭지 못한 법을 개정하거나 정책을 바꾸기 위해 의도적으로 하는 위법 행위이다", "목적의 정당성·비폭력성·최후의 수단·처벌의 감수라는 조건을 갖춰야 정당화된다"], "147"], ["소로", "국가와 시민", ["『시민 불복종』을 썼다", "6년간 인두세 납부를 거부해 감옥에 갔다", "노예 제도와 멕시코 전쟁을 일으킨 정부를 인정하지 않았다", "'먼저 인간이어야 하고 그다음에 국민이어야 한다'고 했다", "법에 대한 존경심보다 정의에 대한 존경심을 강조했다"], "149"], ["박효종", "국가와 시민", ["『국가와 권위』에서 시민이 의무를 이행해야 하는 이유를 동의론과 혜택론으로 설명했다"], "153"], ["동의론", "국가와 시민", ["한 국가에서 살아가는 것은 그 국가의 구성원이 되는 데 동의한 것과 같다고 본다", "그래서 시민은 자신의 권리를 보호해 주는 국가의 명령에 복종해야 한다고 본다"], "153"], ["혜택론", "국가와 시민", ["국가는 개인이 마련하기 어려운 공공재를 공급하고 사회의 관행을 결정한다고 본다", "시민은 국가가 주는 여러 혜택을 누리므로 국가의 명령에 복종해야 한다고 본다"], "153"], ["디오게네스", "세계 시민", ["출신을 묻자 '나는 세계의 시민이다'라고 답했다", "'세계 시민'이라는 말을 처음 쓴 고대 그리스 사상가로 전해진다"], "165"], ["그레타 툰베리", "세계 시민", ["매주 금요일 등교 거부 시위로 기후 변화 대응을 촉구했다", "제24차 유엔 기후변화협약 당사국 총회에서 연설했다", "탄소 배출이 적은 요트를 타고 이동했다", "스웨덴의 청소년 환경 운동가이다"], "165"], ["울리히 벡", "세계 시민", ["기후 변화·테러 같은 '세계 위험'은 개별 국가로 극복할 수 없다고 했다", "'지구적 책임 윤리'를 발전시켜야 한다고 한 독일 사회학자이다", "모두 한배를 탔다는 의식을 강조했다"], "166"], ["맷 홈우드", "세계 시민", ["마트에서 버려지는 음식을 보고 '도시 수확자' 활동을 시작한 환경 운동가이다", "생산된 음식물의 40%가 버려지고 음식물 쓰레기가 온실가스의 10%를 차지함을 SNS로 알렸다"], "167"], ["인간 향상 기술 찬성 측", "과학 기술", ["유전적 질병·난치병을 치료하고 후세대의 질병을 예방해 삶을 개선할 수 있다고 주장한다"], "175"], ["인간 향상 기술 반대 측", "과학 기술", ["유전자 교정은 인간 존엄성을 해치고 예측 못한 부작용이 생기며 혜택이 일부에게만 돌아가 불평등을 심화한다고 주장한다"], "175"], ["과학기술정보통신부(AI 윤리 기준)", "과학 기술", ["인공지능 기본 원칙으로 인간 존엄성 원칙·사회의 공공선 원칙·기술의 합목적성 원칙을 제시했다"], "176"], ["레이철 카슨", "과학 기술", ["『침묵의 봄』을 썼다", "살충제 DDT의 위험성을 알린 미국 생물학자이다"], "179"], ["오펜하이머", "과학 기술", ["'원자 폭탄의 아버지'로 불린다", "'원자 폭탄 투하 이후 과학자들은 죄악이 무엇인지 알게 되었다'고 했다", "과학자로서 도덕적 책임감에 괴로워했다"], "179"], ["베이컨", "자연", ["'자연은 인간을 위해 존재하며 탐구해서 지배해야 한다'고 했다", "인간과 자연을 이분법적으로 나눴다", "인간 중심주의(도구적 가치)의 대표 사상가이다"], "196"], ["레오폴드", "자연", ["대지 윤리를 주장했다", "『모래 군의 열두 달』을 썼다", "'인간은 대지의 구성원일 뿐, 자연은 본래적 가치가 있다'고 했다", "생태 중심주의의 대표 사상가이다", "공동체의 범위를 흙·물·식물·동물(대지)까지 넓혔다"], "196"], ["인간 중심주의", "자연", ["자연의 도구적 가치를 중시하여 자연을 인간의 필요를 충족하는 수단으로 본다", "인간의 삶을 풍요롭게 했지만 지나치면 무분별한 개발과 환경 파괴로 이어진다"], "196"], ["생태 중심주의", "자연", ["자연의 본래적 가치를 중시하여 자연을 그 자체로 소중하게 본다", "생태계 전체를 도덕적 고려 대상으로 삼지만 모든 개발에 반대한다는 한계가 있다"], "196"], ["유교", "자연", ["자연과 인간을 상호 유기적 관계로 보았다", "인간은 자연의 본성을 닮고 추구해야 하므로 자연과 조화를 이루어야 한다고 보았다"], "197"], ["불교", "자연", ["자연과 인간이 서로 밀접하게 관계 맺고 상호 의존한다고 보았다", "상호 의존성을 깨닫고 모든 생명을 소중히 여길 것을 강조했다(인드라망)"], "197"], ["도가", "자연", ["있는 그대로의 자연 상태를 이상적으로 여겼다", "인간도 자연의 한 부분으로서 순리에 따라 자연과 조화를 이루며 살아야 한다고 강조했다"], "197"], ["라코타족", "자연", ["'미타쿠예 오야신(나의 친척들)'이라고 인사한다", "인류뿐 아니라 동식물·바위·하늘 등 온갖 것을 모두 친척으로 여긴다"], "197"], ["인드라망", "자연", ["고대 인도 신화에서 인드라 신의 궁전을 덮은 그물로, 그물코마다 달린 구슬이 서로를 비춘다", "모든 존재가 서로 연결되어 의존한다는 불교의 연기 사상을 보여 준다"], "197"], ["훈데르트바서", "자연", ["'인간은 자연에 잠시 들른 손님'이라고 했다", "'자연에는 직선이 없다'며 곡선을 쓴 오스트리아 건축가이다"], "198"]];
+let S;try{S=JSON.parse(localStorage.getItem('moral-people-v2')||'null')}catch(e){}
+if(!S)S={w:{},s:{},n:0,ok:0,streak:0,jb:true,last:[]};
+function save(){try{localStorage.setItem('moral-people-v2',JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=n=>Math.floor(Math.random()*n),pickOne=a=>a[R(a.length)],shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nm=p=>p[0].replace('★','');
+function pool(){S.off=S.off||{};const a=P.filter(p=>!S.off[p[0]]);return a.length>=6?a:P}
+function mastery(p){return S.s[p[0]]||0}
+function choosePerson(){const ps=pool().filter(p=>!S.last.includes(p[0]));
+ const wts=ps.map(p=>1+3*(S.w[p[0]]||0)+Math.max(0,3-mastery(p)));let t=wts.reduce((a,b)=>a+b,0),r=Math.random()*t;
+ for(let i=0;i<ps.length;i++){r-=wts[i];if(r<=0)return ps[i]}return ps[0]}
+function others(p,k){return shuf(pool().filter(q=>q[0]!==p[0])).slice(0,k)}
+let Q;
+function who(f){const w=P.find(q=>q[2].includes(f));return w?nm(w):'?'}
+const KL=['ㄱ','ㄴ','ㄷ','ㄹ'];
+function combos(){const c=[];for(let m=1;m<16;m++){const s=KL.filter((_,i)=>m>>i&1);if(s.length>=2&&s.length<=3)c.push(s.join(', '))}return c}
+function make(){const p=choosePerson(),f=pickOne(p[2]);const types=['f2p','p2f','p2f','pair','bogi','bogi','bogi'];if(p[2].length>=4)types.push('not','not','odd');if(p[2].length>=2)types.push('f2p2');const t=pickOne(types);const V=a=>pickOne(a);
+ if(t==='f2p2'){const fs=shuf(p[2]).slice(0,2);const o=shuf([p,...others(p,4)]);return{t,p,q:V(['다음 두 설명에 모두 해당하는 사상가는?','(가), (나)의 설명에 공통으로 해당하는 인물은?','다음 내용과 관련 있는 사상가로 옳은 것은?']),box:`(가) ${fs[0]}\n(나) ${fs[1]}`,o:o.map(nm),a:o.indexOf(p)}}
+ if(t==='odd'){const tr=shuf(p[2]).slice(0,4),wr=pickOne(others(p,1)[0][2]);const o=shuf([...tr,wr]);return{t,p,q:V(['다음 중 네 개는 같은 사상가에 대한 설명이다. 나머지 하나는?','다음 설명 중 다른 사상가에 대한 것 하나를 고르면?','같은 인물의 설명이 아닌 것은?']),o,a:o.indexOf(wr),wrong:wr}}
+ if(t==='f2p'){const o=shuf([p,...others(p,4)]);return{t,p,q:V(['다음 주장(설명)에 해당하는 사상가는?','다음 내용과 관련 있는 인물은?','다음 설명의 주인공으로 옳은 것은?','밑줄 친 "이 사상가"는 누구인가? (이 사상가는 아래와 같이 주장했다)']),box:f,o:o.map(nm),a:o.indexOf(p)}}
+ if(t==='p2f'){const ds=others(p,4).map(q=>pickOne(q[2]));const o=shuf([f,...ds]);return{t,p,q:V([`${nm(p)}의 입장(설명)으로 옳은 것은?`,`${nm(p)}에 대한 설명으로 가장 적절한 것은?`,`${nm(p)}이(가) 했을 주장으로 옳은 것은?`]),o,a:o.indexOf(f)}}
+ if(t==='not'){const tr=shuf(p[2]).slice(0,Math.min(4,p[2].length)),wr=others(p,5-tr.length).map(q=>pickOne(q[2]));
+  // 4개 미만이면 옳은 보기 부족분을 '옳지 않은' 후보로 쓰지 않도록: 정답(옳지 않은 것)은 1개만
+  let o;if(tr.length===4)o=shuf([...tr,wr[0]]);else{const fill=others(p,4-tr.length).map(q=>`(${nm(q)}) ${pickOne(q[2])}`);o=null}
+  if(!o){return make()}
+  return{t,p,q:V([`${nm(p)}에 대한 설명으로 옳지 않은 것은?`,`${nm(p)}의 입장으로 적절하지 않은 것은?`,`다음 중 ${nm(p)}과(와) 관련 없는 것은?`]),o,a:o.indexOf(wr[0]),wrong:wr[0]}}
+ if(t==='pair'){const qs=others(p,4);const ans=`${nm(p)} – ${f}`;const w=qs.map((q,i)=>{const g=qs[(i+1)%4];return `${nm(q)} – ${pickOne(g[2])}`});const o=shuf([ans,...w]);
+  return{t,p,q:V(['사상가와 그 주장(설명)의 연결이 옳은 것은?','인물과 설명을 바르게 짝 지은 것은?','다음 중 인물–내용 연결이 적절한 것은?']),o,a:o.indexOf(ans),pairs:true}}
+ // bogi
+ const nt=Math.min(p[2].length,1+R(3));const tr=shuf(p[2]).slice(0,nt);const fs=others(p,4-nt).map(q=>pickOne(q[2]));const items=shuf([...tr.map(x=>[x,1]),...fs.map(x=>[x,0])]);
+ const right=KL.filter((_,i)=>items[i][1]);if(right.length<2||right.length>3)return make();
+ const ans=right.join(', ');const o=shuf([ans,...shuf(combos().filter(c=>c!==ans)).slice(0,4)]);
+ return{t,p,q:`${nm(p)}의 입장으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?`,box:'<보기>\n'+items.map((x,i)=>`${KL[i]}. ${x[0]}`).join('\n'),o,a:o.indexOf(ans),items}}
+function head(){const ps=pool(),m=ps.filter(p=>mastery(p)>=3).length;
+ $('meta').textContent=`푼 문제 ${S.n} · 정답률 ${S.n?Math.round(S.ok/S.n*100):0}% · 연속 ${S.streak} · 완벽(3연속) ${m}/${ps.length}명`}
+function next(){head();Q=make();S.last=[Q.p[0],...S.last].slice(0,4);
+ $('m').innerHTML=`<div class="card"><div class="kind">${esc(Q.p[1])} · ${{f2p:'주장 → 사상가',f2p2:'두 설명 → 사상가',odd:'다른 하나 찾기',p2f:'사상가 → 주장',not:'옳지 않은 것',pair:'사상가–주장 연결',bogi:'<보기> 고르기'}[Q.t]}</div>
+ <div class="qt">${esc(Q.q)}</div>${Q.box?`<div class="card" style="background:#f7f9fc;font-size:16px;white-space:pre-line">${esc(Q.box)}</div>`:''}
+ <div class="opts ${Q.t==='ox'?'ox':''}" id="op">${Q.o.map((o,j)=>`<button onclick="ans(${j})">${Q.t==='ox'?o:(j+1)+'. '+esc(o)}</button>`).join('')}</div><div id="fb"></div></div>
+ <div id="bd">${board()}</div>`;scrollTo(0,0)}
+function ans(j){const ok=j===Q.a,k=Q.p[0];
+ document.querySelectorAll('#op button').forEach((b,n)=>{b.disabled=true;if(n===Q.a)b.classList.add('right');else if(n===j)b.classList.add('wrong')});
+ S.n++;if(ok){S.ok++;S.streak++;S.s[k]=(S.s[k]||0)+1;if(S.w[k])S.w[k]=Math.max(0,S.w[k]-1)}else{S.streak=0;S.s[k]=0;S.w[k]=(S.w[k]||0)+2}
+ save();head();
+ let ex='';if(Q.t==='bogi'){ex=Q.items.map((x,i)=>`${KL[i]}. ${x[1]?'⭕':'❌ ('+esc(who(x[0]))+')'} ${esc(x[0])}`).join('<br>')+'<br>'}if(Q.t==='pair'){ex=Q.o.map((x,i)=>i===Q.a?'⭕ '+esc(x):'❌ '+esc(x)+' → 실제: '+esc(who(x.split(' – ').slice(1).join(' – ')))).join('<br>')+'<br>'}if(Q.t==='p2f'){ex=Q.o.map((x,i)=>i===Q.a?'':`❌ ${esc(x)} → ${esc(who(x))}`).filter(Boolean).join('<br>')+'<br>'}
+ if(Q.t==='not'||Q.t==='odd'){const who=P.find(p=>p[2].includes(Q.wrong));ex=`'${esc(Q.wrong)}'는 <b>${esc(nm(who))}</b>의 설명이에요.<br>`}
+ $('fb').innerHTML=`<div class="fb ${ok?'o':'x'}"><b>${ok?'정답!':'틀렸어요'}</b><br>${ex}<b>${esc(nm(Q.p))}</b> 정리 <span style="color:#6b7785;font-size:13px">(교과서 ${Q.p[3]}쪽)</span><ul>${Q.p[2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${ok?'':'<span style="font-size:13px;color:#6b7785">이 인물은 곧 다른 형태로 다시 나와요.</span>'}</div><button class="btn" id="nx" onclick="next()">다음 문제</button>`;$('nx').focus({preventScroll:true})}
+function board(){S.off=S.off||{};return `<div class="card"><div class="kind">인물·입장 현황 (초록=3연속 정답, 빨강=최근 틀림, 회색=뺀 것) · 눌러서 빼기/넣기</div><div class="chips">${P.map(p=>`<span class="chip ${S.off[p[0]]?'off':mastery(p)>=3?'m':S.w[p[0]]?'w':''}" onclick="tog(${P.indexOf(p)})">${esc(nm(p))} <small>${p[3]}쪽</small></span>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn g" onclick="allOn()">전부 넣기</button><button class="btn g" id="rs" onclick="rst()">기록 초기화</button></div></div>`}
+function tog(i){S.off=S.off||{};const k=P[i][0];if(S.off[k])delete S.off[k];else S.off[k]=1;save();const b=document.querySelector('#bd');if(b)b.innerHTML=board();head()}
+function allOn(){S.off={};save();const b=document.querySelector('#bd');if(b)b.innerHTML=board();head()}
+let armed=false;function rst(){if(!armed){armed=true;$('rs').textContent='한 번 더 누르면 초기화';return}S={w:{},s:{},n:0,ok:0,streak:0,jb:S.jb,last:[],off:S.off||{}};save();armed=false;next()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nx'))$('nx').click()});
+next();
+</script></body></html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>카톡 보내기</title>
+<meta name="description" content="링크 하나로 어디서든 내 카카오톡에 메모·사진을 보내고, 파일을 카톡 채팅방에 공유해요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="카톡 보내기">
+<meta property="og:description" content="링크 하나로 어디서든 내 카카오톡에 메모·사진을 보내고, 파일을 카톡 채팅방에 공유해요.">
+<meta name="theme-color" content="#fee500">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#191919,#efefef);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e0,#2f2f2f);--y:#fee500;--yk:#191919;--err:#d93025;--ok:#1a8a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+header{background:var(--y);color:var(--yk);padding:22px 18px 18px;padding-top:max(22px,env(safe-area-inset-top))}
+header h1{margin:0;font-size:24px;letter-spacing:-.02em}
+header p{margin:4px 0 0;font-size:14px;opacity:.8}
+main{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 10px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.y{background:var(--y);border-color:var(--y);color:var(--yk)}
+button.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.msg{font-size:14px;margin:10px 0 0;min-height:1.4em;color:var(--mute)}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.me{display:flex;align-items:center;gap:10px}
+.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--line)}
+.files{display:grid;gap:8px;margin-top:10px}
+.file{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.file img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.file .ic{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--line);font-size:20px}
+.file .nm{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .sz{font-size:12px;color:var(--mute)}
+.file button{min-height:34px;padding:0 10px}
+.hide{display:none!important}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+code{font:13px ui-monospace,Menlo,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+ol{padding-left:20px;margin:8px 0}ol li{margin:4px 0;font-size:14px}
+:focus-visible{outline:3px solid #3b6fd8;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>💬 카톡 보내기</h1>
+  <p>한 번 로그인해 두면 이 링크로 어디서든 내 카톡에 보내고, 파일을 채팅방에 공유해요.</p>
+</header>
+<main>
+
+<section class="card" id="setupCard">
+  <h2>처음 한 번: 카카오 앱 키 넣기</h2>
+  <p class="note" style="margin-top:0">카카오 디벨로퍼스에서 만든 내 앱의 키예요. 이 브라우저에만 저장돼요.</p>
+  <label class="f" for="jsKey">JavaScript 키</label>
+  <input id="jsKey" type="text" autocomplete="off" spellcheck="false" placeholder="예: 1a2b3c...">
+  <label class="f" for="restKey">REST API 키</label>
+  <input id="restKey" type="text" autocomplete="off" spellcheck="false" placeholder="예: 9z8y7x...">
+  <div class="row" style="margin-top:12px"><button class="dark" id="saveKeys" type="button">저장</button></div>
+  <details style="margin-top:10px">
+    <summary>카카오 디벨로퍼스 설정 방법</summary>
+    <ol>
+      <li><a href="https://developers.kakao.com/console/app" target="_blank" rel="noopener">developers.kakao.com</a>에서 애플리케이션을 추가해요.</li>
+      <li>앱 키 메뉴의 JavaScript 키와 REST API 키를 위 칸에 넣어요.</li>
+      <li>플랫폼 → Web → 사이트 도메인에 <code id="siteDomain"></code> 를 등록해요.</li>
+      <li>카카오 로그인을 켜고, Redirect URI에 <code id="redirectShow"></code> 를 등록해요.</li>
+      <li>동의항목에서 '카카오톡 메시지 전송'을 선택 동의로 켜요.</li>
+      <li>보안 메뉴의 Client Secret은 꺼 둬요.</li>
+    </ol>
+  </details>
+  <p class="msg" id="setupMsg"></p>
+</section>
+
+<section class="card hide" id="loginCard">
+  <div class="row" style="justify-content:space-between">
+    <div class="me"><img id="meImg" alt=""><div><b id="meName">로그인 안 됨</b><div class="note" style="margin:0" id="meSub">카카오 로그인이 필요해요</div></div></div>
+    <div class="row">
+      <button class="y" id="loginBtn" type="button">카카오 로그인</button>
+      <button id="logoutBtn" type="button" class="hide">로그아웃</button>
+    </div>
+  </div>
+  <p class="msg" id="loginMsg"></p>
+</section>
+
+<section class="card hide" id="memoCard">
+  <h2>📝 나에게 보내기</h2>
+  <textarea id="memo" placeholder="내 카톡 '나와의 채팅'으로 보낼 내용"></textarea>
+  <label class="f" for="memoLink">링크 (선택)</label>
+  <input id="memoLink" type="text" inputmode="url" placeholder="https://...">
+  <div class="row" style="margin-top:12px">
+    <button class="y" id="memoBtn" type="button">나에게 보내기</button>
+    <button id="toFriendBtn" type="button">친구·채팅방에 보내기</button>
+  </div>
+  <p class="note">길면 200자씩 나눠서 보내요. 친구·채팅방은 휴대폰에서 카톡 앱이 열려서 고를 수 있어요.</p>
+  <p class="msg" id="memoMsg"></p>
+</section>
+
+<section class="card hide" id="fileCard">
+  <h2>📎 사진·파일</h2>
+  <div class="row">
+    <button id="pickBtn" type="button">파일 고르기</button>
+    <button id="camBtn" type="button">📷 사진 찍기</button>
+  </div>
+  <input id="pick" type="file" multiple class="hide">
+  <input id="cam" type="file" accept="image/*" capture="environment" class="hide">
+  <div class="files" id="files"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="y" id="shareBtn" type="button" disabled>카톡 채팅방에 파일 공유</button>
+    <button id="imgMemoBtn" type="button" disabled>사진을 나에게 보내기</button>
+  </div>
+  <p class="note">'파일 공유'는 휴대폰 공유 창이 열리면 카카오톡을 골라 아무 채팅방에나 보내요(파일 그대로). '사진을 나에게 보내기'는 사진만 되고, 카톡 메시지 속 사진으로 와요.</p>
+  <p class="msg" id="fileMsg"></p>
+</section>
+
+</main>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const say=(id,t,kind)=>{const m=$(id);m.textContent=t||'';m.className='msg'+(kind?' '+kind:'')};
+const store={get:k=>{try{return localStorage.getItem('kt_'+k)||''}catch(e){return''}},set:(k,v)=>{try{v?localStorage.setItem('kt_'+k,v):localStorage.removeItem('kt_'+k)}catch(e){}}};
+const PAGE=location.origin+location.pathname; // Redirect URI = 이 페이지 주소
+const UA=navigator.userAgent||'',inKakao=/KAKAOTALK/i.test(UA);
+let files=[];
+
+$('siteDomain').textContent=location.origin;
+$('redirectShow').textContent=PAGE;
+$('jsKey').value=store.get('js');$('restKey').value=store.get('rest');
+
+function sdkReady(){
+  const js=store.get('js');
+  if(!js||!window.Kakao)return false;
+  try{if(!Kakao.isInitialized())Kakao.init(js);return true}catch(e){console.error(e);return false}
+}
+function showSections(){
+  const haveKeys=!!(store.get('js')&&store.get('rest'));
+  $('loginCard').classList.toggle('hide',!haveKeys);
+  $('setupCard').querySelector('details').open=!haveKeys;
+  if(!window.Kakao)say('setupMsg','카카오 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'+(location.protocol==='file:'?' 파일로 열지 말고 GitHub 링크로 열어 주세요.':''),'err');
+}
+$('saveKeys').onclick=()=>{
+  const js=$('jsKey').value.trim(),rest=$('restKey').value.trim();
+  if(!js||!rest){say('setupMsg','두 키를 모두 넣어 주세요.','err');return}
+  store.set('js',js);store.set('rest',rest);
+  try{if(window.Kakao&&Kakao.isInitialized())Kakao.cleanup()}catch(e){}
+  say('setupMsg','저장했어요. 이제 카카오 로그인을 눌러 주세요.','ok');
+  showSections();refreshMe();
+};
+
+// ---------- 로그인 (토큰은 이 브라우저에 저장, 만료되면 자동 갱신) ----------
+async function tokenRequest(params){
+  const body=new URLSearchParams({client_id:store.get('rest'),...params});
+  const r=await fetch('https://kauth.kakao.com/oauth/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded;charset=utf-8'},body});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error_description||j.error||('로그인 오류 '+r.status));
+  return j;
+}
+function saveToken(j){
+  if(j.access_token){store.set('at',j.access_token);store.set('atExp',String(Date.now()+(j.expires_in||21599)*1000-60000))}
+  if(j.refresh_token){store.set('rt',j.refresh_token);store.set('rtExp',String(Date.now()+(j.refresh_token_expires_in||5184000)*1000))}
+}
+async function accessToken(){
+  const at=store.get('at'),exp=+store.get('atExp')||0;
+  if(at&&Date.now()<exp)return at;
+  const rt=store.get('rt');
+  if(!rt)return'';
+  try{const j=await tokenRequest({grant_type:'refresh_token',refresh_token:rt});saveToken(j);return j.access_token}
+  catch(e){console.error(e);store.set('at','');store.set('rt','');return''}
+}
+async function kapi(path,opt={}){
+  const at=await accessToken();
+  if(!at){setLoggedOut();throw new Error('카카오 로그인이 필요해요')}
+  const r=await fetch('https://kapi.kakao.com'+path,{...opt,headers:{...(opt.headers||{}),authorization:'Bearer '+at}});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){store.set('at','');store.set('atExp','');setLoggedOut();throw new Error('로그인이 만료됐어요. 다시 로그인해 주세요.')}
+  if(!r.ok){
+    const m=j.msg||j.message||('오류 '+r.status);
+    if(j.code===-402||/scope|consent|insufficient/i.test(m))throw new Error('카카오톡 메시지 전송 동의가 필요해요. 로그아웃 후 다시 로그인해서 동의해 주세요.');
+    throw new Error(m);
+  }
+  return j;
+}
+$('loginBtn').onclick=()=>{
+  if(!sdkReady()){say('loginMsg','먼저 앱 키를 저장해 주세요.','err');return}
+  const state=Math.random().toString(36).slice(2);store.set('state',state);
+  Kakao.Auth.authorize({redirectUri:PAGE,scope:'talk_message',state});
+};
+$('logoutBtn').onclick=async()=>{
+  try{await kapi('/v1/user/logout',{method:'POST'})}catch(e){}
+  ['at','atExp','rt','rtExp'].forEach(k=>store.set(k,''));
+  setLoggedOut();say('loginMsg','로그아웃했어요.');
+};
+function setLoggedOut(){
+  $('meName').textContent='로그인 안 됨';$('meSub').textContent='카카오 로그인이 필요해요';$('meImg').removeAttribute('src');
+  $('loginBtn').classList.remove('hide');$('logoutBtn').classList.add('hide');
+  $('memoCard').classList.add('hide');$('fileCard').classList.add('hide');
+}
+async function refreshMe(){
+  if(!store.get('at')&&!store.get('rt')){setLoggedOut();return}
+  try{
+    const me=await kapi('/v2/user/me');
+    const p=me.kakao_account?.profile||me.properties||{};
+    $('meName').textContent=p.nickname||'카카오 계정';
+    $('meSub').textContent='로그인됨 · 이 브라우저에서는 계속 유지돼요';
+    const img=p.thumbnail_image_url||p.thumbnail_image;if(img&&/^https:\/\//.test(img))$('meImg').src=img;
+    $('loginBtn').classList.add('hide');$('logoutBtn').classList.remove('hide');
+    $('memoCard').classList.remove('hide');$('fileCard').classList.remove('hide');
+    $('setupCard').classList.add('hide');
+  }catch(e){say('loginMsg',e.message,'err')}
+}
+async function handleRedirect(){
+  const q=new URLSearchParams(location.search);
+  if(!q.has('code')&&!q.has('error'))return;
+  history.replaceState(null,'',PAGE);
+  if(q.get('error')){say('loginMsg','로그인을 취소했거나 실패했어요: '+(q.get('error_description')||q.get('error')),'err');return}
+  if(store.get('state')&&q.get('state')!==store.get('state')){say('loginMsg','로그인 확인값이 맞지 않아요. 다시 시도해 주세요.','err');return}
+  try{say('loginMsg','로그인 중…');saveToken(await tokenRequest({grant_type:'authorization_code',redirect_uri:PAGE,code:q.get('code')}));say('loginMsg','로그인됐어요.','ok')}
+  catch(e){say('loginMsg','로그인 실패: '+e.message+' (Redirect URI와 Client Secret 설정을 확인해 주세요)','err')}
+}
+
+// ---------- 나에게 보내기 ----------
+function linkObj(u){const url=/^https?:\/\//.test(u)?u:PAGE;return{web_url:url,mobile_web_url:url}}
+async function sendMemo(template){
+  const body=new URLSearchParams({template_object:JSON.stringify(template)});
+  return kapi('/v2/api/talk/memo/default/send',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded;charset=utf-8'},body});
+}
+function chunks(t,n=200){const out=[];let s=t;while(s.length>n){let i=s.lastIndexOf('\n',n);if(i<n*0.5)i=s.lastIndexOf(' ',n);if(i<n*0.5)i=n;out.push(s.slice(0,i));s=s.slice(i).replace(/^[\n ]/,'')}if(s)out.push(s);return out}
+$('memoBtn').onclick=async()=>{
+  const t=$('memo').value.trim(),u=$('memoLink').value.trim();
+  if(!t&&!u){say('memoMsg','보낼 내용을 써 주세요.','err');return}
+  const parts=chunks(t||u);
+  $('memoBtn').disabled=true;
+  try{
+    for(let i=0;i<parts.length;i++){
+      say('memoMsg','보내는 중… '+(parts.length>1?(i+1)+'/'+parts.length:''));
+      await sendMemo({object_type:'text',text:parts[i],link:linkObj(u),button_title:u?'링크 열기':'열기'});
+    }
+    say('memoMsg','내 카톡 나와의 채팅으로 보냈어요'+(parts.length>1?' ('+parts.length+'개로 나눔)':'')+'.','ok');
+    $('memo').value='';$('memoLink').value='';
+  }catch(e){say('memoMsg',e.message,'err')}
+  finally{$('memoBtn').disabled=false}
+};
+$('toFriendBtn').onclick=()=>{
+  const t=$('memo').value.trim(),u=$('memoLink').value.trim();
+  if(!t&&!u){say('memoMsg','보낼 내용을 써 주세요.','err');return}
+  if(!sdkReady()){say('memoMsg','앱 키를 확인해 주세요.','err');return}
+  try{Kakao.Share.sendDefault({objectType:'text',text:(t||u).slice(0,200),link:linkObj(u),buttonTitle:u?'링크 열기':'열기'})}
+  catch(e){say('memoMsg','공유 창을 열지 못했어요: '+(e.message||e),'err')}
+};
+
+// ---------- 파일 ----------
+$('pickBtn').onclick=()=>$('pick').click();
+$('camBtn').onclick=()=>$('cam').click();
+$('pick').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('cam').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const human=n=>n<1024?n+'B':n<1048576?(n/1024).toFixed(0)+'KB':(n/1048576).toFixed(1)+'MB';
+function addFiles(list){for(const f of list)files.push({f,url:f.type.startsWith('image/')?URL.createObjectURL(f):''});drawFiles()}
+function drawFiles(){
+  const box=$('files');box.textContent='';
+  files.forEach((x,i)=>{
+    const d=document.createElement('div');d.className='file';
+    if(x.url){const im=document.createElement('img');im.src=x.url;im.alt='';d.appendChild(im)}else{const ic=document.createElement('div');ic.className='ic';ic.textContent='📄';d.appendChild(ic)}
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=x.f.name;const sz=document.createElement('div');sz.className='sz';sz.textContent=human(x.f.size);nm.appendChild(sz);d.appendChild(nm);
+    const del=document.createElement('button');del.type='button';del.textContent='빼기';del.onclick=()=>{if(x.url)URL.revokeObjectURL(x.url);files.splice(i,1);drawFiles()};d.appendChild(del);
+    box.appendChild(d);
+  });
+  $('shareBtn').disabled=!files.length;
+  $('imgMemoBtn').disabled=!files.some(x=>x.f.type.startsWith('image/'));
+}
+$('shareBtn').onclick=async()=>{
+  const fs=files.map(x=>x.f);
+  let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}
+  if(!can){say('fileMsg',inKakao?'카카오톡 안 브라우저에서는 공유 창을 못 띄워요. 오른쪽 아래 메뉴에서 다른 브라우저(사파리·크롬)로 열어 주세요.':'이 브라우저는 파일 공유 창을 지원하지 않아요. 휴대폰의 사파리나 크롬에서 열어 주세요.','err');return}
+  try{await navigator.share({files:fs});say('fileMsg','공유 창에서 카카오톡을 고르셨다면 채팅방으로 보내졌어요.','ok')}
+  catch(e){if(e?.name!=='AbortError')say('fileMsg','공유하지 못했어요: '+(e.message||e),'err')}
+};
+$('imgMemoBtn').onclick=async()=>{
+  const imgs=files.filter(x=>x.f.type.startsWith('image/'));
+  if(!imgs.length)return;
+  if(!sdkReady()){say('fileMsg','앱 키를 확인해 주세요.','err');return}
+  $('imgMemoBtn').disabled=true;
+  try{
+    for(let i=0;i<imgs.length;i++){
+      say('fileMsg','사진 올리는 중… '+(i+1)+'/'+imgs.length);
+      if(imgs[i].f.size>5*1048576)throw new Error('"'+imgs[i].f.name+'"은 5MB가 넘어서 보낼 수 없어요. 파일 공유를 써 주세요.');
+      const up=await Kakao.Share.uploadImage({file:[imgs[i].f]});
+      const url=up?.infos?.original?.url;if(!url)throw new Error('사진을 올리지 못했어요');
+      await sendMemo({object_type:'feed',content:{title:imgs[i].f.name,image_url:url,link:{web_url:url,mobile_web_url:url}},buttons:[{title:'원본 보기',link:{web_url:url,mobile_web_url:url}}]});
+    }
+    say('fileMsg','사진 '+imgs.length+'장을 내 카톡으로 보냈어요.','ok');
+  }catch(e){say('fileMsg',e.message||String(e),'err')}
+  finally{$('imgMemoBtn').disabled=false}
+};
+
+// ---------- 시작 ----------
+(async()=>{
+  showSections();
+  if(store.get('js')&&store.get('rest')){await handleRedirect();await refreshMe()}
+})();
+}
+</script>
+</body>
+</html>

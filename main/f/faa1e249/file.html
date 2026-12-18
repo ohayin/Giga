@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>푸시미니+ 리모컨</title>
+<meta name="claude:search" content="벽 스위치를 대신 눌러 주는 블루투스 스마트 스위치(푸시미니+)를 실제로 켜고 끄는 리모컨 페이지입니다. 맥에 앱으로 설치하면 맥이 블루투스로 기기에 직접 신호를 보내고, 아이폰 같은 다른 화면에서 누른 켜기·끄기도 맥이 대신 전달하며 켜짐 상태와 배터리를 보여 줍니다. 하늘색 바탕에 짙은 청록 글씨, 분홍 켜기 버튼과 밤하늘 같은 조명 그림이 있는 스마트홈 리모컨으로, 스위치봇 같은 IoT 버튼 푸셔 컨트롤러라고도 부를 수 있습니다.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "menu-bar"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#fff,#0c3242);--line:light-dark(#b7d9e4,#22566a);--mute:light-dark(#3a606f,#a6cad6);--pink:#ff2e7e;--pk:light-dark(#c4105a,#ff74a8);--hd:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;--tx:"Inter","Noto Sans KR",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--tx);overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:22px;padding:20px;display:grid;gap:14px;align-content:start}
+.card h3{font-size:22px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:none;font-weight:600}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+body:not([data-mode=bridge]) .bridge-only,[data-mode=bridge] .remote-only{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:26px;padding-bottom:18px}
+.top h1{font-size:clamp(32px,7vw,48px)}
+.top p{margin-top:8px;max-width:62ch;color:var(--mute)}
+</style>
+<header class="top wrap">
+  <h1>푸시미니+ 리모컨</h1>
+  <p id="sub">스위치 근처 맥이 블루투스로 푸시미니+를 대신 눌러 주는 실제 리모컨이에요.</p>
+</header>
+
+<style>
+main{display:grid;gap:16px;padding-bottom:48px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.rc{position:sticky;top:16px;grid-row:span 3}}
+.rc{padding:0;overflow:hidden;gap:0}
+.stage{position:relative;display:grid;place-items:center;background:radial-gradient(120% 95% at 50% 0%,#0f3c4e 0%,#06222e 62%,#03151c 100%);padding:0 16px 56px}
+#lamp{width:min(250px,68%);height:auto;display:block}
+#lamp .glow{opacity:0;transition:opacity .5s}
+#lamp[data-s=on] .glow{opacity:1}
+#lamp .cord{stroke:#5d8796;stroke-width:3}
+#lamp .shade{fill:#dff1f7}
+#lamp .bulb{fill:#3d6676;transition:fill .5s}
+#lamp[data-s=on] .bulb{fill:#fff6cf}
+#lamp[data-s=unknown] .bulb{fill:none;stroke:#7fa6b4;stroke-width:3;stroke-dasharray:5 5}
+.chip{position:absolute;bottom:14px;left:14px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 28px);padding:7px 12px;border-radius:999px;background:rgb(223 241 247/.13);color:#dff1f7;font-size:14px;font-weight:600}
+.chip i{flex:none;width:9px;height:9px;border-radius:50%;background:#7fa6b4}
+.chip[data-k=on] i{background:var(--pink)}
+.chip[data-k=warn] i{background:#ffb35c}
+.rbody{padding:18px 20px 20px;display:grid;gap:14px}
+.rbody h2{font-size:30px}
+.st{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:17px}
+.onoff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{min-height:76px;border-radius:18px;border:0;font:700 24px/1 var(--hd)}
+#bOn{background:var(--pink);color:#fff}
+#bOff{background:var(--ink);color:var(--bg)}
+.msg{min-height:1.55em;font-weight:600}
+.msg[data-k=err]{color:var(--pk)}
+.msg[data-k=warn],.msg[data-k=wait]{color:var(--mute)}
+.lk{justify-self:start;border:0;background:none;color:var(--pk);font-weight:600;min-height:44px;padding:0}
+</style>
+<main class="wrap">
+<section class="card rc" aria-label="리모컨">
+  <div class="stage">
+    <div class="chip" id="link" data-k="wait"><i></i><span id="linkT">준비하는 중…</span></div>
+    <svg id="lamp" data-s="unknown" viewBox="0 0 200 170" aria-hidden="true">
+      <defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+      <circle class="glow" cx="100" cy="92" r="78" fill="url(#gl)"/>
+      <line class="cord" x1="100" y1="0" x2="100" y2="46"/>
+      <path class="shade" d="M74 46h52l20 36H54z"/>
+      <circle class="bulb" cx="100" cy="94" r="14"/>
+    </svg>
+  </div>
+  <div class="rbody">
+    <div>
+      <h2 id="devName">푸시미니+</h2>
+      <p class="st"><span id="devState">상태를 아직 몰라요</span><span id="devBat" class="mute"></span></p>
+    </div>
+    <div class="onoff">
+      <button class="big" id="bOn">켜기</button>
+      <button class="big" id="bOff">끄기</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <button class="lk" id="bRead">상태 새로 읽기</button>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;padding:12px;border-radius:14px;background:var(--bg)}
+.step .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--hd);background:var(--line);grid-row:span 3}
+.step[data-done] .ic{background:var(--pink);color:#fff}
+.step .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.step .acts:empty{display:none}
+.devs{display:grid;gap:8px}
+.dv{display:grid;gap:2px;text-align:start;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:none}
+.dv[aria-pressed=true]{border-color:var(--pink)}
+.dv b{font-size:17px}
+#plog{margin:0;max-height:240px;overflow:auto;background:var(--bg);border-radius:12px;padding:12px;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<section class="card bridge-only" aria-labelledby="hSet">
+  <h3 id="hSet">맥 설정</h3>
+  <p class="mute">처음 한 번만 하면 돼요. 이 맥이 푸시미니+ 근처(같은 방 정도)에 켜져 있어야 아이폰에서도 누를 수 있어요.</p>
+  <button class="btn pri" id="bAll">설정 한 번에 하기</button>
+  <ol class="steps" id="steps"></ol>
+  <div class="devs" id="devs"></div>
+  <p class="small mute">맥이 잠자기에 들어가면 다른 화면의 명령을 받을 수 없어요. 시스템 설정의 에너지(맥북은 배터리 › 옵션)에서 디스플레이가 꺼져도 자동으로 잠자지 않게 해 두면 좋아요. 이 창을 닫아도 메뉴 막대의 전구 아이콘으로 계속 켜고 끌 수 있어요.</p>
+  <button class="btn" id="bManage" hidden>권한 설정 열기</button>
+  <pre id="plog" hidden></pre>
+</section>
+
+<section class="card remote-only" aria-labelledby="hHow">
+  <h3 id="hHow">처음 한 번, 맥에서 설정해요</h3>
+  <p>푸시미니+는 블루투스로만 신호를 받아서, 스위치 근처에 있는 맥이 대신 눌러 줘요. 그 맥의 Claude 데스크톱 앱에서 이 페이지를 열어 리모컨 앱으로 설치(아티팩트 메뉴의 앱으로 설치)한 뒤, 설치된 앱에서 설정 한 번에 하기를 누르면 끝이에요.</p>
+  <p class="mute">그다음부터는 맥의 리모컨 앱이 켜져 있는 동안 아이폰이나 아이패드에서 이 페이지를 열어 바로 켜고 끌 수 있어요.</p>
+  <button class="btn pri" id="bInst" hidden>이 맥에 리모컨 앱으로 설치</button>
+</section>
+
+<style>
+.lg{list-style:none;margin:0;padding:0}
+.lg li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:10px 0;border-bottom:1px solid var(--bg)}
+.lg li:last-child{border-bottom:0}
+.lg time{font:600 15px/1.55 var(--hd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg .no{color:var(--pk)}
+.lg .src{grid-column:2}
+.lgh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+</style>
+<section class="card" aria-labelledby="hLog">
+  <div class="lgh"><h3 id="hLog">기록</h3><button class="lk" id="bClr">지우기</button></div>
+  <ul class="lg" id="log"></ul>
+</section>
+</main>
+
+<script type="text/plain" id="py">
+#!/usr/bin/env python3
+# PushMini+ Bluetooth helper.
+# Reads one job from cmd.json, does it over Bluetooth, writes result.json.
+# Protocol: github.com/eigger/hass-minibig (docs/BLE_PROTOCOL.md)
+import asyncio
+import json
+import os
+import sys
+import time
+
+SVC = "2b8d0001-6828-46af-98aa-557761b15400"
+WR = "2b8d0002-6828-46af-98aa-557761b15400"
+NT = "2b8d0003-6828-46af-98aa-557761b15400"
+KEY = (0x66, 0x39)
+NAMES = ("clpm", "clsm", "clwm")
+STATUS = {
+    0xFE: "기기가 다른 동작을 하는 중이에요. 잠시 뒤 다시 눌러 주세요.",
+    0xFF: "기기 ID가 맞지 않는대요. 기기를 다시 찾아 주세요.",
+    0x66: "기기가 이 명령을 거부했어요.",
+    0xFC: "기기 초기 설정이 끝나지 않았어요. 미니빅 앱에서 설정을 먼저 마쳐 주세요.",
+    0xFB: "이미 같은 상태예요.",
+}
+
+
+def parse_adv(address, name, adv):
+    name = (getattr(adv, "local_name", None) or name or "").strip()
+    low = name.lower()
+    uuids = [str(u).lower() for u in (getattr(adv, "service_uuids", None) or [])]
+    if low.startswith("clhmp"):
+        return None
+    if SVC not in uuids and not low.startswith(NAMES):
+        return None
+    md = getattr(adv, "manufacturer_data", None) or {}
+    raw = None
+    for cid, payload in md.items():
+        r = int(cid).to_bytes(2, "little") + bytes(payload)
+        if len(r) >= 12:
+            raw = r
+            break
+    if raw is None:
+        for cid, payload in md.items():
+            raw = int(cid).to_bytes(2, "little") + bytes(payload)
+            break
+    fv = rev = dtype = 0
+    idv = None
+    if raw is not None and len(raw) >= 3:
+        fv = (raw[2] & 0x3E) >> 1
+        rev = (raw[2] >> 6) & 0x03
+    if raw is not None and len(raw) >= 12:
+        idv = raw[9:11].hex().upper()
+    if raw is not None and len(raw) >= 14:
+        dtype = raw[13]
+    if "clpm" in low:
+        dtype = 1
+    if dtype == 1:
+        kind = "pushmini"
+    elif low.startswith("clsm"):
+        kind = "switchmini"
+    elif low.startswith("clwm"):
+        kind = "window"
+    else:
+        kind = "other"
+    legacy = dtype == 1 and (
+        rev == 0 or (rev == 1 and fv <= 9) or (rev in (2, 3) and fv <= 5)
+    )
+    return {
+        "address": address,
+        "name": name or "이름 없는 미니빅 기기",
+        "rssi": getattr(adv, "rssi", None),
+        "idv": idv,
+        "fv": fv,
+        "rev": rev,
+        "legacy": bool(legacy),
+        "kind": kind,
+    }
+
+
+def header(idv):
+    b = bytes.fromhex(idv)
+    return bytes([b[0] ^ KEY[0], b[1] ^ KEY[1]])
+
+
+def switch_frame(info, on):
+    h = header(info["idv"])
+    if info["legacy"]:
+        return bytes([0x02]) + h + bytes([1 if on else 0])
+    return bytes([0x2A]) + h + bytes([0x00, 0x00, 1 if on else 0])
+
+
+def read_frame(info):
+    return bytes([0x04 if info["legacy"] else 0x2B]) + header(info["idv"])
+
+
+def parse_resp(data):
+    if not data or len(data) < 2:
+        return None
+    m, st = data[0], data[1]
+    dps = {}
+    if st == 0xFD and m in (0x18, 0x2A, 0x2B):
+        body = data[2:]
+        for i in range(0, len(body) - 2, 3):
+            dps[body[i]] = (body[i + 1] << 8) | body[i + 2]
+    return {"method": m, "status": st, "ok": st == 0xFD, "dps": dps, "hex": data.hex(" ")}
+
+
+async def scan(seconds):
+    from bleak import BleakScanner
+
+    found = {}
+
+    def cb(dev, adv):
+        info = parse_adv(dev.address, dev.name, adv)
+        if not info:
+            return
+        old = found.get(dev.address)
+        if old is None or (info["idv"] and not old["idv"]):
+            found[dev.address] = info
+        elif info["rssi"] is not None:
+            old["rssi"] = info["rssi"]
+
+    async with BleakScanner(detection_callback=cb):
+        await asyncio.sleep(seconds)
+    order = {"pushmini": 0, "switchmini": 1, "window": 2, "other": 3}
+    return sorted(
+        found.values(),
+        key=lambda d: (order.get(d["kind"], 9), -(d["rssi"] if d["rssi"] is not None else -200)),
+    )
+
+
+async def find(address, seconds):
+    from bleak import BleakScanner
+
+    loop = asyncio.get_running_loop()
+    fut = loop.create_future()
+
+    def cb(dev, adv):
+        if fut.done():
+            return
+        info = parse_adv(dev.address, dev.name, adv)
+        if not info or not info["idv"]:
+            return
+        if address and str(dev.address).lower() != str(address).lower():
+            return
+        if not address and info["kind"] not in ("pushmini", "switchmini"):
+            return
+        fut.set_result((dev, info))
+
+    async with BleakScanner(detection_callback=cb):
+        try:
+            return await asyncio.wait_for(fut, seconds)
+        except asyncio.TimeoutError:
+            return None, None
+
+
+async def talk(client, q, frame, wait=4.0):
+    while not q.empty():
+        q.get_nowait()
+    try:
+        await client.write_gatt_char(WR, frame, response=False)
+    except Exception:
+        await client.write_gatt_char(WR, frame, response=True)
+    end = time.monotonic() + wait
+    extra = {}
+    while True:
+        left = end - time.monotonic()
+        if left <= 0:
+            return None, extra
+        try:
+            data = await asyncio.wait_for(q.get(), left)
+        except asyncio.TimeoutError:
+            return None, extra
+        r = parse_resp(data)
+        if r is None:
+            continue
+        if r["method"] == frame[0]:
+            return r, extra
+        if r["method"] == 0x18:
+            extra.update(r["dps"])
+
+
+async def run(cmd):
+    op = cmd.get("op")
+    if op == "scan":
+        devs = await scan(float(cmd.get("seconds", 6)))
+        msg = ("미니빅 기기 %d개를 찾았어요." % len(devs)) if devs else "근처에서 미니빅 기기를 찾지 못했어요."
+        return {"ok": True, "code": "ok", "devices": devs, "msg": msg}
+    if op not in ("on", "off", "read"):
+        return {"ok": False, "code": "bad_op", "msg": "알 수 없는 명령이에요."}
+
+    from bleak import BleakClient
+
+    dev, info = await find(cmd.get("address"), float(cmd.get("seconds", 10)))
+    if dev is None:
+        return {
+            "ok": False,
+            "code": "not_found",
+            "msg": "푸시미니+를 찾지 못했어요. 맥과 가까운지, 배터리가 남아 있는지 확인해 주세요.",
+        }
+
+    if info["kind"] not in ("pushmini", "switchmini"):
+        return {
+            "ok": False,
+            "code": "unsupported",
+            "msg": "이 기기는 켜기·끄기를 지원하지 않아요. 푸시미니+를 다시 골라 주세요.",
+            "device": info,
+        }
+
+    q = asyncio.Queue()
+
+    def on_notify(_sender, data):
+        q.put_nowait(bytes(data))
+
+    out = {"device": info}
+    extra = {}
+    async with BleakClient(dev, timeout=15.0) as client:
+        await client.start_notify(NT, on_notify)
+        if op == "read":
+            r, more = await talk(client, q, read_frame(info))
+            extra.update(more)
+        else:
+            frame = switch_frame(info, op == "on")
+            out["frame"] = frame.hex(" ")
+            r, more = await talk(client, q, frame)
+            extra.update(more)
+            if r is not None and r["ok"] and not info["legacy"]:
+                r2, more2 = await talk(client, q, read_frame(info), 2.5)
+                extra.update(more2)
+                if r2 is not None and r2["ok"]:
+                    extra.update(r2["dps"])
+        try:
+            await client.stop_notify(NT)
+        except Exception:
+            pass
+
+    dps = {}
+    if r is not None:
+        dps.update(r["dps"])
+        out["resp"] = r["hex"]
+        out["status"] = r["status"]
+    dps.update(extra)
+    if 0 in dps:
+        out["state"] = "on" if dps[0] else "off"
+    elif op in ("on", "off") and r is not None and r["ok"]:
+        out["state"] = op
+    if 10 in dps and 0 <= dps[10] <= 100:
+        out["battery"] = dps[10]
+
+    if r is None:
+        if op == "read":
+            out.update(ok=False, code="no_reply", msg="기기가 대답하지 않았어요.")
+        else:
+            out.update(ok=True, code="no_reply", msg="신호는 보냈는데 기기 응답이 없었어요. 불이 바뀌었는지 확인해 주세요.")
+    elif r["ok"]:
+        out.update(ok=True, code="ok", msg={"on": "불을 켰어요.", "off": "불을 껐어요.", "read": "상태를 읽었어요."}[op])
+    else:
+        out.update(
+            ok=False,
+            code="status",
+            msg=STATUS.get(r["status"], "기기가 오류 코드 %d를 보냈어요." % r["status"]),
+        )
+    return out
+
+
+def classify(e):
+    s = "%s: %s" % (type(e).__name__, e)
+    low = s.lower()
+    if "turned off" in low or "powered off" in low or "poweredoff" in low:
+        return {"code": "bt_off", "msg": "맥의 블루투스가 꺼져 있어요. 켜고 다시 시도해 주세요.", "detail": s[:400]}
+    if "not authorized" in low or "unauthorized" in low:
+        return {
+            "code": "bt_denied",
+            "msg": "도우미 앱에 블루투스 권한이 없어요. 시스템 설정 > 개인정보 보호 및 보안 > 블루투스에서 PushMini Helper를 켜 주세요.",
+            "detail": s[:400],
+        }
+    if "no module named" in low:
+        return {"code": "no_bleak", "msg": "블루투스 도구(bleak)가 설치되지 않았어요.", "detail": s[:400]}
+    if "timeout" in low or "timed out" in low:
+        return {
+            "code": "timeout",
+            "msg": "연결 시간이 초과됐어요. 휴대폰의 미니빅 앱이 기기에 연결돼 있으면 앱을 닫고 다시 시도해 주세요.",
+            "detail": s[:400],
+        }
+    if "not found" in low:
+        return {"code": "not_found", "msg": "기기를 찾지 못했어요. 맥과 가까운지 확인해 주세요.", "detail": s[:400]}
+    return {"code": "error", "msg": "블루투스 작업 중 오류가 났어요.", "detail": s[:400]}
+
+
+def main():
+    cmd_path, res_path = sys.argv[1], sys.argv[2]
+    try:
+        with open(cmd_path, encoding="utf-8") as f:
+            cmd = json.load(f)
+    except Exception:
+        cmd = {}
+    started = time.time()
+    try:
+        out = asyncio.run(run(cmd))
+    except Exception as e:  # noqa: BLE001 - report every failure to the page
+        out = {"ok": False}
+        out.update(classify(e))
+    out["id"] = cmd.get("id")
+    out["op"] = cmd.get("op")
+    out["ms"] = int((time.time() - started) * 1000)
+    tmp = res_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False)
+    os.replace(tmp, res_path)
+
+
+if __name__ == "__main__":
+    main()
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const shq = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+const asq = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯﻿]/g, '').slice(0, n || 80);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const use = name => {
+  try {
+    const c = window.claude;
+    if (!c || typeof c.use !== 'function') return Promise.resolve(null);
+    return Promise.resolve(c.use(name)).catch(() => null);
+  } catch (e) { return Promise.resolve(null); }
+};
+
+const KEY = 'pushmini-remote-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+if (typeof S !== 'object' || Array.isArray(S)) S = {};
+S.log = Array.isArray(S.log) ? S.log.slice(0, 30) : [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const V = { mode: 'remote', busy: false, room: null, peers: [], bridge: null, searching: true, desk: null, setup: false };
+const B = {
+  d: null, home: '', dir: '', app: '', py: '', q: Promise.resolve(), pending: 0, stale: false, devices: [], charging: false,
+  has: { access: false, py: false, bleak: false, helper: false, dev: false },
+  ok() { return this.has.access && this.has.bleak && this.has.helper && this.has.dev; }
+};
+const waiting = new Map();
+const seen = [];
+
+/* ---------- shared view ---------- */
+function say(t, k) { const m = $('#msg'); m.textContent = t || ''; m.dataset.k = k || ''; }
+function addLog(src, act, ok, msg) {
+  S.log.unshift({ t: Date.now(), src: clean(src, 20), act, ok: !!ok, msg: clean(msg, 160) });
+  S.log = S.log.slice(0, 30); save(); renderLog();
+}
+function fmtT(t) {
+  const d = new Date(t), n = new Date();
+  const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  if (same(d, n)) return hm(d);
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm(d);
+}
+const ACT = { on: '켜기', off: '끄기', read: '상태 읽기' };
+function renderLog() {
+  const ul = $('#log');
+  ul.textContent = '';
+  if (!S.log.length) { const li = document.createElement('li'); li.className = 'mute'; li.textContent = '아직 누른 기록이 없어요.'; ul.appendChild(li); }
+  for (const l of S.log.slice(0, 15)) {
+    const li = document.createElement('li');
+    const tm = document.createElement('time'); tm.textContent = fmtT(l.t);
+    const a = document.createElement('span'); a.textContent = (ACT[l.act] || '') + (l.ok ? '' : ' 실패');
+    if (!l.ok) a.className = 'no';
+    const s = document.createElement('span'); s.className = 'src mute small'; s.textContent = l.src + (l.msg ? ' · ' + l.msg : '');
+    li.append(tm, a, s); ul.appendChild(li);
+  }
+  $('#bClr').disabled = !S.log.length;
+}
+function view() {
+  let name = '푸시미니+', state = null, bat = null, link = '', k = 'wait';
+  if (V.mode === 'bridge') {
+    name = (S.dev && S.dev.name) || '푸시미니+';
+    state = S.state === 'on' || S.state === 'off' ? S.state : null;
+    bat = typeof S.bat === 'number' ? S.bat : null;
+    if (B.ok()) { link = B.pending ? '블루투스로 누르는 중…' : '이 맥이 블루투스로 직접 눌러요'; k = 'on'; }
+    else { link = '아래 맥 설정을 먼저 끝내 주세요'; k = 'warn'; }
+  } else if (V.bridge) {
+    const p = V.bridge.presence || {};
+    name = clean(p.name, 60) || '푸시미니+';
+    state = p.state === 'on' || p.state === 'off' ? p.state : null;
+    bat = typeof p.bat === 'number' ? p.bat : null;
+    if (p.ready) { link = p.busy ? '맥이 누르는 중…' : '맥과 연결됨'; k = 'on'; }
+    else { link = '맥 설정이 아직 안 끝났어요'; k = 'warn'; }
+  } else if (V.room) {
+    link = V.searching ? '맥 찾는 중…' : '맥 리모컨 앱이 꺼져 있어요'; k = V.searching ? 'wait' : 'warn';
+  } else {
+    link = V.searching ? '준비하는 중…' : '이 화면에서는 맥과 연결할 수 없어요'; k = V.searching ? 'wait' : 'warn';
+  }
+  $('#devName').textContent = name;
+  $('#devState').textContent = state === 'on' ? '켜져 있어요' : state === 'off' ? '꺼져 있어요' : '상태를 아직 몰라요';
+  $('#devBat').textContent = bat == null ? '' : '배터리 ' + bat + '%';
+  $('#linkT').textContent = link; $('#link').dataset.k = k;
+  $('#lamp').setAttribute('data-s', state || 'unknown');
+  $('#bOn').disabled = $('#bOff').disabled = $('#bRead').disabled = V.busy;
+}
+function act(a) { return V.mode === 'bridge' ? bridgeAct(a, '이 맥') : remoteAct(a); }
+
+/* ---------- remote: send to the Mac through the room ---------- */
+async function remoteAct(a) {
+  if (V.busy) return;
+  if (!V.room) { say('이 화면에서는 맥과 연결할 수 없어요. 본인 계정으로 연 Claude에서 열어 주세요.', 'err'); return; }
+  const br = V.bridge;
+  if (!br) { say('맥 리모컨 앱이 꺼져 있어요. 스위치 근처 맥에서 설치한 리모컨 앱을 열어 주세요.', 'warn'); return; }
+  if (!br.presence.ready) { say('맥 설정이 아직 안 끝났어요. 맥의 리모컨 앱에서 설정을 마쳐 주세요.', 'warn'); return; }
+  const id = uid();
+  V.busy = true; view();
+  say(a === 'read' ? '맥에 상태를 물어보는 중…' : '맥에 ' + ACT[a] + ' 명령을 보냈어요…', 'wait');
+  const got = new Promise(res => waiting.set(id, res));
+  let d = null;
+  for (let i = 0; i < 4 && !d; i++) {
+    const to = (V.bridge || br).peer;
+    V.room.emit('cmd', { id, act: a, to }).catch(() => {});
+    d = await Promise.race([got, wait(i ? 10000 : 16000).then(() => null)]);
+    if (!V.bridge) break;
+  }
+  waiting.delete(id);
+  V.busy = false;
+  if (!d) { say('맥에서 답이 없어요. 맥이 잠자기 상태인지, 리모컨 앱이 열려 있는지 확인해 주세요.', 'err'); addLog('이 화면', a, false, '맥 응답 없음'); view(); return; }
+  const m = clean(d.msg, 200) || (d.ok ? '완료했어요.' : '실패했어요.');
+  say(m, d.ok ? (d.code === 'no_reply' ? 'warn' : '') : 'err');
+  addLog('이 화면', a, !!d.ok, m);
+  view();
+}
+
+/* ---------- bridge: this Mac talks Bluetooth ---------- */
+async function sh(cmd, timeout) {
+  try {
+    const r = await B.d.childProcess.exec(cmd, { timeout: timeout || 30000 });
+    return { code: r.code, out: r.stdout || '', err: r.stderr || '', sig: r.signal || null };
+  } catch (e) { return { code: -1, out: '', err: String((e && e.message) || e), sig: null }; }
+}
+function plog(t) {
+  const p = $('#plog'); p.hidden = false;
+  p.textContent = (p.textContent + t).slice(-6000);
+  p.scrollTop = p.scrollHeight;
+}
+function stream(script) {
+  return new Promise(res => {
+    let p;
+    try { p = B.d.childProcess.spawn('/bin/sh', ['-c', script]); } catch (e) { plog(String(e.message || e) + '\n'); res(-1); return; }
+    p.stdout.on('data', c => plog(String(c)));
+    p.stderr.on('data', c => plog(String(c)));
+    p.on('error', e => { plog(String((e && e.message) || e) + '\n'); res(-1); });
+    p.on('close', code => res(code == null ? -1 : code));
+  });
+}
+function files() {
+  return {
+    'ble.py': $('#py').textContent.replace(/^\n/, ''),
+    'run.sh': '#!/bin/sh\nD=' + shq(B.dir) + '\n"$D/venv/bin/python3" "$D/ble.py" "$D/cmd.json" "$D/result.json" >"$D/last.log" 2>&1\nexit 0\n',
+    'helper.applescript': 'try\n\tdo shell script ' + asq('/bin/sh ' + shq(B.dir + '/run.sh')) + '\nend try\n'
+  };
+}
+async function writeFiles() {
+  await B.d.fs.mkdir(B.dir, { recursive: true });
+  const f = files();
+  for (const k of Object.keys(f)) await B.d.fs.writeFile(B.dir + '/' + k, f[k], 'utf8');
+}
+async function pyOk(p) {
+  if (!(await B.d.fs.exists(p).catch(() => false))) return false;
+  const r = await sh(shq(p) + ' -c "import sys;print(sys.version_info[:2]>=(3,9))"', 30000);
+  return r.code === 0 && r.out.trim() === 'True';
+}
+async function findPy() {
+  for (const p of ['/opt/homebrew/bin/python3', '/usr/local/bin/python3', '/Library/Frameworks/Python.framework/Versions/Current/bin/python3']) {
+    if (await pyOk(p)) return p;
+  }
+  const xs = await sh('/usr/bin/xcode-select -p', 15000);
+  if (xs.code === 0 && await pyOk('/usr/bin/python3')) return '/usr/bin/python3';
+  return '';
+}
+async function check() {
+  let st = 'unavailable';
+  try { st = await B.d.permissions.state('full-access'); } catch (e) {}
+  B.has.access = st === 'granted';
+  $('#bManage').hidden = st !== 'denied';
+  if (!B.has.access) { renderSetup(); view(); presence(); return; }
+  try {
+    B.home = await B.d.os.homedir();
+    B.dir = B.home + '/Library/PushMiniRemote';
+    B.app = B.dir + '/PushMini Helper.app';
+    await writeFiles();
+  } catch (e) { say('맥에 파일을 만들지 못했어요: ' + clean(e.message, 120), 'err'); renderSetup(); view(); return; }
+  B.py = await findPy();
+  B.has.py = !!B.py;
+  B.has.bleak = (await sh(shq(B.dir + '/venv/bin/python3') + ' -c "import bleak"', 40000)).code === 0;
+  B.has.helper = await B.d.fs.exists(B.app + '/Contents/Info.plist').catch(() => false);
+  B.has.dev = !!(S.dev && S.dev.address);
+  await tray();
+  renderSetup(); view(); presence();
+}
+async function grant() {
+  try {
+    const st = await B.d.permissions.request(['full-access', 'menu-bar']);
+    if (st['full-access'] === 'denied') say('전체 접근 권한이 없으면 블루투스 신호를 보낼 수 없어요. 권한 설정에서 켜 주세요.', 'err');
+    else if (st['full-access'] === 'unavailable') say('이 창에서는 전체 접근 권한을 받을 수 없어요. 본인 계정의 아티팩트인지, Claude 앱이 최신인지 확인해 주세요.', 'err');
+  } catch (e) { say('권한을 요청하지 못했어요: ' + clean(e.message, 120), 'err'); }
+  await check();
+}
+async function installCLT() {
+  const r = await sh('/usr/bin/xcode-select --install', 20000);
+  if (/already installed/i.test(r.err + r.out)) { await check(); return; }
+  say('명령어 도구 설치 창이 열렸어요. 설치가 끝나면 다시 확인을 눌러 주세요.', 'warn');
+}
+async function installBleak() {
+  if (!B.py) { say('파이썬을 먼저 준비해 주세요.', 'warn'); return false; }
+  B.pending++; V.busy = true; view(); renderSetup();
+  say('블루투스 도구를 설치하는 중이에요. 1~2분쯤 걸려요.', 'wait');
+  plog('블루투스 도구(bleak)를 설치해요.\n');
+  const v = shq(B.dir + '/venv'), vp = shq(B.dir + '/venv/bin/python3');
+  const code = await stream(shq(B.py) + ' -m venv ' + v + ' && ' + vp + ' -m pip install --upgrade pip && ' + vp + " -m pip install 'bleak>=0.22,<2'");
+  B.has.bleak = code === 0 && (await sh(vp + ' -c "import bleak"', 40000)).code === 0;
+  plog(B.has.bleak ? '\n설치 완료\n' : '\n설치하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.\n');
+  B.pending--; V.busy = B.pending > 0;
+  say(B.has.bleak ? '블루투스 도구를 설치했어요.' : '블루투스 도구를 설치하지 못했어요. 아래 기록을 확인해 주세요.', B.has.bleak ? '' : 'err');
+  renderSetup(); view(); presence();
+  return B.has.bleak;
+}
+async function buildHelper() {
+  try { await writeFiles(); } catch (e) {}
+  const A = shq(B.app), P = shq(B.app + '/Contents/Info.plist');
+  const cmd = 'cd ' + shq(B.dir) + ' && /bin/rm -rf ' + A +
+    ' && /usr/bin/osacompile -o ' + A + ' helper.applescript' +
+    ' && /usr/bin/plutil -replace NSBluetoothAlwaysUsageDescription -string ' + shq('푸시미니+를 블루투스로 켜고 끄는 데 필요해요.') + ' ' + P +
+    ' && /usr/bin/plutil -replace LSUIElement -bool YES ' + P +
+    ' && /usr/bin/plutil -replace CFBundleIdentifier -string app.pushminiremote.helper ' + P +
+    ' && /usr/bin/xattr -cr ' + A +
+    ' && /usr/bin/codesign --force --deep --sign - ' + A;
+  const r = await sh(cmd, 90000);
+  B.has.helper = r.code === 0 && await B.d.fs.exists(B.app + '/Contents/Info.plist').catch(() => false);
+  if (!B.has.helper) { plog('\n도우미 앱을 만들지 못했어요.\n' + r.err + '\n'); say('도우미 앱을 만들지 못했어요. 아래 기록을 확인해 주세요.', 'err'); }
+  else say('도우미 앱을 만들었어요.', '');
+  renderSetup(); view(); presence();
+  return B.has.helper;
+}
+function enqueue(fn) {
+  const run = B.q.then(fn, fn);
+  B.q = run.catch(() => {});
+  return run;
+}
+async function job(op, extra, timeout) {
+  const id = uid();
+  try {
+    await B.d.fs.writeFile(B.dir + '/cmd.json', JSON.stringify(Object.assign({ id, op }, extra || {})), 'utf8');
+    await B.d.fs.rm(B.dir + '/result.json', { force: true }).catch(() => {});
+  } catch (e) { return { ok: false, code: 'fs', msg: '명령 파일을 쓰지 못했어요.', detail: String(e.message || e) }; }
+  if (B.stale) { await sh("/usr/bin/pkill -f 'PushMiniRemote/ble.py'", 5000); B.stale = false; }
+  const r = await sh('/usr/bin/open -W -g -n ' + shq(B.app), timeout);
+  let res = null;
+  try { res = JSON.parse(await B.d.fs.readFile(B.dir + '/result.json', 'utf8')); } catch (e) {}
+  if (res && res.id === id) return res;
+  const tail = await B.d.fs.readFile(B.dir + '/last.log', 'utf8').catch(() => '');
+  const late = !!r.sig || /time|ETIMEDOUT|killed/i.test(r.err);
+  if (late || r.code !== 0) B.stale = true;
+  return {
+    ok: false, code: late ? 'timeout' : 'no_result',
+    msg: late ? '맥 도우미가 제때 끝나지 않았어요. 블루투스 허용 창이 떠 있으면 허용을 누르고 다시 해 주세요.' : '맥 도우미가 결과를 남기지 않았어요. 아래 기록을 확인해 주세요.',
+    detail: (r.err || '') + (tail ? '\n' + tail.slice(-1500) : '')
+  };
+}
+function absorb(res) {
+  if (res.state === 'on' || res.state === 'off') S.state = res.state;
+  if (typeof res.battery === 'number') S.bat = res.battery;
+  if (res.device && S.dev && res.device.address === S.dev.address) {
+    S.dev.name = clean(res.device.name, 60) || S.dev.name;
+    S.dev.idv = clean(res.device.idv, 8) || S.dev.idv;
+    S.dev.legacy = !!res.device.legacy;
+  }
+  save();
+}
+async function bridgeAct(a, src) {
+  if (!B.ok()) { const m = '맥 설정을 먼저 끝내 주세요.'; say(m, 'warn'); return { ok: false, code: 'setup', msg: m }; }
+  B.pending++; V.busy = true; view(); presence();
+  say(a === 'read' ? '상태를 읽는 중…' : (a === 'on' ? '켜는 중…' : '끄는 중…'), 'wait');
+  const res = await enqueue(() => job(a, { address: S.dev.address, seconds: 10 }, 60000));
+  B.pending--; V.busy = B.pending > 0;
+  absorb(res);
+  const m = clean(res.msg, 200) || (res.ok ? '완료했어요.' : '실패했어요.');
+  say(m, res.ok ? (res.code === 'no_reply' ? 'warn' : '') : 'err');
+  addLog(src, a, res.ok, m);
+  if (!res.ok && res.detail) plog('\n' + res.detail + '\n');
+  view(); presence(); tray();
+  return res;
+}
+function pick(d) {
+  S.dev = { address: clean(d.address, 80), name: clean(d.name, 60) || '푸시미니+', idv: clean(d.idv, 8), legacy: !!d.legacy, kind: clean(d.kind, 20) };
+  S.state = null; S.bat = null;
+  B.has.dev = true; save();
+}
+async function scanDevices() {
+  if (!(B.has.access && B.has.bleak && B.has.helper)) { say('앞 단계를 먼저 끝내 주세요.', 'warn'); return; }
+  B.pending++; V.busy = true; view(); renderSetup();
+  say('근처 미니빅 기기를 찾는 중… 처음이면 블루투스 허용 창에서 허용을 눌러 주세요.', 'wait');
+  const res = await enqueue(() => job('scan', { seconds: 6 }, 150000));
+  B.pending--; V.busy = B.pending > 0;
+  B.devices = Array.isArray(res.devices) ? res.devices.filter(d => d && d.address).slice(0, 12) : [];
+  if (res.ok) {
+    const pm = B.devices.filter(d => SWITCHES.includes(d.kind) && d.idv);
+    if (pm.length === 1 && !(S.dev && S.dev.address === pm[0].address)) pick(pm[0]);
+    say(clean(res.msg, 120) + (pm.length > 1 ? ' 쓸 기기를 골라 주세요.' : ''), B.devices.length ? '' : 'warn');
+  } else {
+    say(clean(res.msg, 200) || '기기를 찾지 못했어요.', 'err');
+    if (res.detail) plog('\n' + res.detail + '\n');
+  }
+  renderSetup(); view(); presence(); tray();
+}
+async function setupAll() {
+  if (V.setup) return;
+  V.setup = true; renderSetup();
+  try {
+    if (!B.has.access) await grant();
+    if (!B.has.access) return;
+    if (!B.dir) await check();
+    if (!B.has.bleak && !B.has.py) { await installCLT(); return; }
+    if (!B.has.bleak && !(await installBleak())) return;
+    if (!B.has.helper && !(await buildHelper())) return;
+    if (!B.has.dev) await scanDevices();
+    if (B.ok()) say('설정 끝! 이제 켜기·끄기를 눌러 보세요.', '');
+  } finally { V.setup = false; renderSetup(); view(); }
+}
+const KIND = { pushmini: '푸시미니', switchmini: '스위치미니', window: '창문 개폐기', other: '미니빅 기기' };
+const SWITCHES = ['pushmini', 'switchmini'];
+function renderSetup() {
+  if (V.mode !== 'bridge') return;
+  const H = B.has;
+  const steps = [
+    ['권한 허용', H.access ? '파일과 명령 실행, 메뉴 막대 권한을 받았어요.' : '도우미를 만들고 실행하려면 이 앱에 전체 접근 권한이 필요해요.', H.access, H.access ? [] : [['허용하기', grant]]],
+    ['파이썬 찾기', H.py ? B.py + ' 를 써요.' : H.bleak ? '설치해 둔 블루투스 도구를 써요.' : '파이썬이 없으면 Apple 명령어 도구를 설치해야 해요(무료). 설치가 끝나면 다시 확인을 눌러 주세요.', H.py || H.bleak, H.py || H.bleak || !H.access ? [] : [['명령어 도구 설치', installCLT], ['다시 확인', check]]],
+    ['블루투스 도구', H.bleak ? 'bleak가 준비됐어요.' : '파이썬용 블루투스 라이브러리 bleak를 설치해요(1~2분).', H.bleak, H.bleak || !H.py ? [] : [['설치', installBleak]]],
+    ['도우미 앱', H.helper ? 'PushMini Helper가 준비됐어요. 블루투스 권한은 이 도우미가 받아요.' : '블루투스 권한을 받을 작은 도우미 앱을 이 맥에 만들어요.', H.helper, H.helper || !H.access ? [] : [['만들기', buildHelper]]],
+    ['푸시미니+ 고르기', S.dev ? S.dev.name + ' · ID ' + (S.dev.idv || '?') + (S.dev.legacy ? ' · 구형 방식' : ' · 신형 방식') : '근처 기기를 찾아서 골라요. 처음엔 블루투스 허용 창이 떠요.', H.dev, H.access && H.bleak && H.helper ? [[S.dev ? '다시 찾기' : '기기 찾기', scanDevices]] : []]
+  ];
+  const ol = $('#steps'); ol.textContent = '';
+  steps.forEach((s, i) => {
+    const li = document.createElement('li'); li.className = 'step'; if (s[2]) li.dataset.done = '';
+    const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = s[2] ? '✓' : String(i + 1);
+    const b = document.createElement('b'); b.textContent = s[0];
+    const p = document.createElement('span'); p.className = 'small mute'; p.textContent = s[1];
+    const acts = document.createElement('div'); acts.className = 'acts';
+    for (const [label, fn] of s[3]) {
+      const bt = document.createElement('button'); bt.className = 'btn'; bt.textContent = label;
+      bt.disabled = V.busy || V.setup;
+      bt.addEventListener('click', () => { fn(); });
+      acts.appendChild(bt);
+    }
+    li.append(ic, b, p, acts); ol.appendChild(li);
+  });
+  const box = $('#devs'); box.textContent = '';
+  for (const d of B.devices) {
+    const bt = document.createElement('button'); bt.className = 'dv';
+    bt.setAttribute('aria-pressed', String(!!(S.dev && S.dev.address === d.address)));
+    const t = document.createElement('b'); t.textContent = clean(d.name, 60);
+    const m = document.createElement('span'); m.className = 'small mute';
+    const fit = SWITCHES.includes(d.kind);
+    m.textContent = (KIND[d.kind] || '미니빅 기기') + ' · ID ' + (clean(d.idv, 8) || '없음') + (typeof d.rssi === 'number' ? ' · 신호 ' + d.rssi + 'dBm' : '') + (d.legacy ? ' · 구형' : '') + (fit ? '' : ' · 켜기·끄기 지원 안 함');
+    bt.append(t, m);
+    bt.disabled = !d.idv || !fit;
+    bt.addEventListener('click', () => { pick(d); renderSetup(); view(); presence(); tray(); say(clean(d.name, 60) + '을 골랐어요.', ''); });
+    box.appendChild(bt);
+  }
+  $('#bAll').disabled = V.setup || V.busy;
+  $('#bAll').textContent = B.ok() ? '설정 다시 확인' : '설정 한 번에 하기';
+}
+function trayIcon() {
+  const c = document.createElement('canvas'); c.width = c.height = 36;
+  const g = c.getContext('2d');
+  g.fillStyle = '#000';
+  g.beginPath(); g.arc(18, 14, 10, 0, Math.PI * 2); g.fill();
+  g.fillRect(13, 23, 10, 4); g.fillRect(14, 28, 8, 3);
+  return c.toDataURL('image/png');
+}
+function dockIcon() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  g.fillStyle = '#06222e'; rr(8, 8, 240, 240, 56); g.fill();
+  const grd = g.createRadialGradient(128, 104, 6, 128, 104, 110);
+  grd.addColorStop(0, 'rgba(255,215,106,.55)'); grd.addColorStop(1, 'rgba(255,215,106,0)');
+  g.fillStyle = grd; rr(8, 8, 240, 240, 56); g.fill();
+  g.fillStyle = '#dff1f7'; rr(70, 52, 116, 152, 22); g.fill();
+  g.fillStyle = '#ffffff'; rr(92, 76, 72, 104, 12); g.fill();
+  g.fillStyle = '#c9dde4'; g.fillRect(96, 127, 64, 3);
+  g.fillStyle = '#ff2e7e'; g.beginPath(); g.arc(128, 102, 12, 0, Math.PI * 2); g.fill();
+  return c.toDataURL('image/png');
+}
+async function tray() {
+  if (V.mode !== 'bridge' || !B.d || !B.d.tray) return;
+  try {
+    if ((await B.d.permissions.state('menu-bar')) !== 'granted') return;
+    const st = S.state === 'on' ? '켜짐' : S.state === 'off' ? '꺼짐' : '상태 모름';
+    await B.d.tray.set({
+      icon: trayIcon(), toolTip: clean((S.dev && S.dev.name) || '푸시미니+', 40) + ' · ' + st,
+      menu: [
+        { label: '불 켜기', click: () => { bridgeAct('on', '메뉴 막대'); } },
+        { label: '불 끄기', click: () => { bridgeAct('off', '메뉴 막대'); } },
+        { type: 'separator' },
+        { label: '리모컨 창 열기', click: () => { B.d.window.show().catch(() => {}); } }
+      ]
+    });
+  } catch (e) {}
+}
+
+/* ---------- room: the Mac and other screens find each other ---------- */
+function myPeer() { try { const me = V.room.peers().find(p => p.sameTab); return me ? me.peer : null; } catch (e) { return null; } }
+function presence() {
+  if (V.mode !== 'bridge' || !V.room) return;
+  V.room.presence({
+    role: 'bridge', ready: B.ok(), name: clean(S.dev && S.dev.name, 60),
+    state: S.state === 'on' || S.state === 'off' ? S.state : null,
+    bat: typeof S.bat === 'number' ? S.bat : null, busy: B.pending > 0, t: Date.now()
+  }).catch(() => {});
+}
+function pickBridge() {
+  const list = (V.peers || []).filter(p => !p.sameTab && p.kind === 'viewer' && p.presence && p.presence.role === 'bridge');
+  list.sort((a, b) => ((b.presence.ready ? 1 : 0) - (a.presence.ready ? 1 : 0)) || (b.updatedAt - a.updatedAt));
+  V.bridge = list[0] || null;
+}
+async function onCmd(msg) {
+  if (!msg || msg.sameTab) return;
+  const d = msg.data;
+  if (!d || typeof d !== 'object' || typeof d.id !== 'string' || d.id.length > 40) return;
+  if (d.to && d.to !== myPeer()) return;
+  if (d.act !== 'on' && d.act !== 'off' && d.act !== 'read') return;
+  if (seen.includes(d.id)) return;
+  seen.push(d.id); if (seen.length > 60) seen.shift();
+  const res = await bridgeAct(d.act, '다른 화면');
+  V.room.emit('res', {
+    id: d.id, ok: !!res.ok, code: clean(res.code, 20), msg: clean(res.msg, 200),
+    state: S.state === 'on' || S.state === 'off' ? S.state : null, bat: typeof S.bat === 'number' ? S.bat : null
+  }).catch(() => {});
+}
+async function startRoom() {
+  const room = await use('room');
+  setTimeout(() => { V.searching = false; view(); }, 5000);
+  if (!room) { V.room = null; V.searching = false; view(); return; }
+  V.room = room; view();
+  room.onPeers(ch => { V.peers = (ch && ch.peers) || []; pickBridge(); view(); }, () => { V.room = null; V.bridge = null; view(); });
+  if (V.mode === 'bridge') {
+    room.on('cmd', m => { onCmd(m); });
+    presence();
+    setInterval(presence, 60000);
+  } else {
+    room.on('res', m => {
+      const d = m && m.data;
+      if (!d || typeof d !== 'object' || typeof d.id !== 'string') return;
+      const f = waiting.get(d.id);
+      if (f) { waiting.delete(d.id); f(d); }
+    });
+  }
+}
+
+/* ---------- install offer (Claude desktop main window) ---------- */
+async function offerInstall() {
+  const d = V.desk;
+  const btn = $('#bInst');
+  if (!d || !d.install) { btn.hidden = true; return; }
+  let st = 'unavailable';
+  try { st = await d.install.state(); } catch (e) {}
+  const open = st === 'installed' && typeof d.install.open === 'function';
+  if (st !== 'available' && !open) { btn.hidden = true; return; }
+  btn.hidden = false;
+  btn.textContent = open ? '설치된 리모컨 앱 열기' : '이 맥에 리모컨 앱으로 설치';
+  btn.onclick = () => {
+    const p = open ? d.install.open() : d.install.request();
+    p.then(r => {
+      if (r === 'installed') say('설치했어요. 설치된 리모컨 앱을 열어 설정 한 번에 하기를 눌러 주세요.', '');
+      else if (r === 'failed') say('설치하지 못했어요. 아티팩트 메뉴의 앱으로 설치를 써 보세요.', 'err');
+      offerInstall();
+    }, e => say('설치하지 못했어요: ' + clean(e && e.message, 100), 'err'));
+  };
+}
+
+/* ---------- wire up ---------- */
+$('#bOn').addEventListener('click', () => { act('on'); });
+$('#bOff').addEventListener('click', () => { act('off'); });
+$('#bRead').addEventListener('click', () => { act('read'); });
+$('#bAll').addEventListener('click', () => { setupAll(); });
+$('#bManage').addEventListener('click', () => { if (B.d) B.d.permissions.manage().then(check, () => {}); });
+$('#bClr').addEventListener('click', () => { S.log = []; save(); renderLog(); });
+
+view(); renderLog();
+(async () => {
+  const desk = await use('desktop');
+  V.desk = desk;
+  if (desk && desk.fs && desk.childProcess) {
+    V.mode = 'bridge'; B.d = desk;
+    document.body.dataset.mode = 'bridge';
+    $('#sub').textContent = '이 맥이 블루투스로 푸시미니+를 직접 눌러요. 다른 화면에서 누른 명령도 이 맥이 대신 전달해요.';
+    if (desk.app && desk.app.dock) desk.app.dock.setIcon(dockIcon()).catch(() => {});
+    renderSetup(); view();
+    await check();
+    for (let i = 0; i < 3 && !B.has.access; i++) { await wait(3000); if (!V.setup && !B.has.access) await check(); }
+  } else {
+    document.body.dataset.mode = 'remote';
+    offerInstall();
+  }
+  startRoom();
+})();
+}
+</script>
+</body>
+</html>

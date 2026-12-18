@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1분 미션 타이머</title>
+<meta name="claude:search" content="문제를 한 장씩 풀 때 화면 가득 1분 카운트다운을 띄우는 공부 타이머입니다. 카메라가 책장 넘기는 큰 움직임을 알아채거나 화면을 누르거나 스페이스바를 누르면 다음 장으로 넘어가며 타이머가 다시 1분부터 시작합니다. 1분 안에 못 넘기면 목표 시간이 1분씩 늘고, 목표(기본 60분)를 채우면 10분 자유시간 카운트다운이 시작됩니다. 파란 바탕이 아래로 줄어드는 큰 숫자 타이머로, 샷클락이나 포모도로 타이머와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--a:light-dark(#2453e6,#1c43c2);--b:light-dark(#122f8c,#0b1c57);--fg:#fff;--card:light-dark(#fff,#151b30);--ink:light-dark(#10162b,#eef1ff);--line:light-dark(#d5dbec,#2e3858);--sun:#ffd23f;--sunInk:#1d1600;--blue:#2453e6;--red:light-dark(#c4161c,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--b);color:var(--fg);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;overflow:hidden}
+body[data-mode=warn]{--a:light-dark(#ff6a13,#e85a08);--b:light-dark(#a83a00,#6e2600)}
+body[data-mode=over]{--a:light-dark(#e3302b,#c92521);--b:light-dark(#861010,#560808)}
+body[data-mode=free]{--a:#ffd23f;--b:light-dark(#c99400,#a57c00);--fg:#1d1600}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.num{font-family:Oswald,"Avenir Next Condensed","Arial Narrow",sans-serif;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-phase="ready" data-mode="run">
+
+<style>
+#field{position:fixed;inset:0;background:var(--b);transition:background-color .35s}
+#fill{position:absolute;inset:0;background:var(--a);transform-origin:50% 100%;transition:background-color .35s}
+#flash{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0}
+#flash.flip{background:#fff;animation:fl .3s ease-out}
+#flash.fail{background:#ff2b2b;animation:fl .8s ease-out}
+#flash.win{background:#fff3b0;animation:fl 1.2s ease-out}
+@keyframes fl{from{opacity:.6}to{opacity:0}}
+</style>
+<div id="field" aria-hidden="true"><div id="fill"></div></div>
+<div id="flash" aria-hidden="true"></div>
+
+<style>
+#app{position:relative;height:100%;display:flex;flex-direction:column;touch-action:manipulation}
+body:not([data-phase=ready]) #app{user-select:none;-webkit-user-select:none}
+body[data-phase=ready] #app{overflow-y:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:16px max(16px,3vw) 8px}
+h1{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:800}
+.st small,.pr small{display:block;font-size:13px;font-weight:600;opacity:.85}
+.st b{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1}
+.pr{flex:1 1 220px}
+.track{height:10px;border-radius:6px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:currentColor;border-radius:inherit}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ghost{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid color-mix(in srgb,currentColor 55%,transparent);background:transparent;font-weight:600}
+.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.sum{margin:4px 0 0;font-size:17px;font-weight:600}
+</style>
+<main id="app">
+<header class="top" data-on="ready">
+<h1>1분 미션 타이머</h1>
+<div class="ctl"><button class="ghost" type="button" data-fs>전체화면</button></div>
+</header>
+<header class="top" data-on="run pause" hidden>
+<div class="st"><small>목표까지</small><b id="left" class="num">60:00</b></div>
+<div class="pr"><small id="goalT">목표 60분</small><div class="track"><i id="bar"></i></div></div>
+<div class="st"><small>넘긴 장</small><b id="pg" class="num">0</b></div>
+<div class="st"><small>실패</small><b id="fl" class="num">0</b></div>
+<div class="ctl"><button id="snd" class="ghost" type="button">소리 켬</button><button class="ghost" type="button" data-fs>전체화면</button><button id="pause" class="ghost" type="button">일시정지</button></div>
+</header>
+<header class="top" data-on="free done" hidden>
+<div><h1 id="doneT">미션 성공!</h1><p id="sum" class="sum"></p></div>
+</header>
+
+<style>
+.mid{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 16px}
+#label{margin:0;font-size:clamp(18px,2.6vw,30px);font-weight:800}
+#label:empty,#sub:empty{display:none}
+#digits{font-size:min(38vw,54vh);line-height:.92;white-space:nowrap}
+body[data-phase=ready] #digits{font-size:min(26vw,30vh)}
+body[data-phase=free] #digits,body[data-phase=done] #digits{font-size:min(32vw,44vh)}
+body.camon[data-phase=ready] #digits{display:none}
+body.camon[data-phase=run] #digits,body.camon[data-phase=pause] #digits{font-size:min(32vw,50vh)}
+#digits .d{display:inline-block;width:.58em;text-align:center}
+#digits .c{display:inline-block;width:.24em;text-align:center}
+#sub{margin:4px 0 0;font-size:clamp(16px,2vw,22px);font-weight:600}
+.cam{background:var(--card);color:var(--ink);border-radius:18px;padding:12px;box-shadow:0 14px 34px rgb(0 0 30/.3);text-align:left}
+body[data-phase=ready] .cam{width:min(440px,100%);margin:4px auto 10px}
+body:not([data-phase=ready]) .cam{position:fixed;left:max(12px,1.5vw);bottom:max(12px,1.5vw);width:200px;padding:10px;z-index:4}
+body[data-phase=pause] .cam{z-index:11}
+body:not([data-phase=ready]):not([data-phase=pause]) :is(.camrow,.srcrow,.help),body:not([data-phase=ready]) #camState,body:not([data-phase=ready]) .xl{display:none}
+.camtop{display:flex;align-items:center;gap:8px;font-size:14px}
+.camtop b{flex:none}
+body:not([data-phase=ready]) .camtop b{flex:1}
+#camState{flex:1;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-phase=ready] #camFold{display:none}
+@media (min-width:1000px){
+body.camon[data-phase=ready] #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center}
+body.camon[data-phase=ready] #app>header{grid-column:1/-1}
+body.camon[data-phase=ready] .cam{width:min(520px,100%)}
+body.camon[data-phase=ready] .bot{padding:16px max(16px,3vw) 16px 0}
+}
+.cam.fold .cambody{display:none}
+#camView{display:block;width:100%;height:auto;border-radius:12px;background:#000;margin-top:8px;touch-action:none;cursor:crosshair}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue)}
+.meter i.act{background:#ff9f00}
+.meter s{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:var(--ink)}
+.cammsg{margin:0;font-size:13px;line-height:1.4}
+.camrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600}
+.camrow input{flex:1 1 90px;accent-color:var(--blue);min-height:36px}
+.camrow select{flex:1 1 100%;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 8px;font-size:14px}
+.mini{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:13px;font-weight:600}
+.srcrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.srcrow .mini{flex:1 1 auto;white-space:nowrap}
+.mini[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.help{margin-top:6px;opacity:.75}
+</style>
+<section class="mid">
+<p id="label"></p>
+<div id="digits" class="num" role="timer">1:00</div>
+<p id="sub"></p>
+<aside id="cam" class="cam" hidden aria-label="카메라 자동 넘김">
+<div class="camtop"><b>카메라<span class="xl"> 자동 넘김</span></b><span id="camState">켜는 중</span><button id="camFold" class="mini" type="button">접기</button><button id="camOff" class="mini" type="button">끄기</button></div>
+<div class="cambody">
+<canvas id="camView" width="320" height="240" aria-label="카메라 화면. 끌어서 책 영역을 고를 수 있어요"></canvas>
+<div class="meter" aria-hidden="true"><i id="camMeter"></i><s id="camNeed"></s></div>
+<p id="camMsg" class="cammsg"></p>
+<div class="srcrow" role="group" aria-label="볼 화면"><button id="srcCam" class="mini" type="button" aria-pressed="true">전면 카메라</button><button id="srcDesk" class="mini" type="button" aria-pressed="false">데스크뷰 창</button></div>
+<p id="srcHelp" class="cammsg help"></p>
+<div class="camrow"><label for="camSens">민감도</label><input id="camSens" type="range" min="1" max="10" step="1"><button id="camAll" class="mini" type="button">영역 전체</button><select id="camDev" aria-label="카메라 고르기" hidden></select></div>
+</div>
+</aside>
+</section>
+
+<style>
+.bot{padding:0 max(16px,3vw) max(18px,2.5vh)}
+.hint{margin:0;text-align:center;font-size:15px;font-weight:600;opacity:.92}
+kbd{font:inherit;padding:0 7px;border-radius:6px;border:1.5px solid color-mix(in srgb,currentColor 50%,transparent)}
+.camhint{display:none}
+body.camon .camhint{display:inline}
+.panel{max-width:900px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:22px;padding:20px clamp(16px,2.4vw,26px);box-shadow:0 20px 50px rgb(0 0 40/.28)}
+.rule{margin:0 0 14px}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.set label{font-size:14px;font-weight:600}
+.set span{display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:400}
+.set input{width:100%;min-height:46px;padding:0 10px;font:600 20px/1 Oswald,"Avenir Next Condensed","Arial Narrow",sans-serif;color:inherit;background:transparent;border:2px solid var(--line);border-radius:12px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.tog input{width:22px;height:22px;accent-color:var(--blue)}
+.big{flex:1 1 200px;min-height:58px;border:0;border-radius:16px;background:var(--sun);color:var(--sunInk);font-size:21px;font-weight:800}
+.big:hover{filter:brightness(1.04)}
+.small{margin:12px 0 0;font-size:14px;opacity:.75}
+.err{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:620px;margin:0 auto}
+@media(max-width:640px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}.top{gap:8px 16px}}
+@media(max-width:999px){body.camon:not([data-phase=ready]) .hint{padding-left:212px;text-align:left}}
+</style>
+<footer class="bot">
+<div class="panel" data-on="ready">
+<p class="rule">한 장을 <b id="rLim">1분</b> 안에 넘기면서 <b id="rGoal">60분</b>을 채우면 <b id="rFree">10분</b> 자유시간이에요. <span id="rPen">한 장에서 숫자가 0이 될 때마다 목표가 1분씩 늘어나요.</span> 카메라를 켜 두면 책장 넘기는 움직임을 보고 알아서 넘어가고, 화면을 누르거나 <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>→</kbd> 키로도 넘길 수 있어요.</p>
+<div class="set">
+<label>한 장 제한<span><input id="cLim" type="number" inputmode="numeric" min="10" max="600" step="5">초</span></label>
+<label>목표<span><input id="cGoal" type="number" inputmode="numeric" min="1" max="300">분</span></label>
+<label>실패 벌칙<span><input id="cPen" type="number" inputmode="numeric" min="0" max="30">분</span></label>
+<label>자유시간<span><input id="cFree" type="number" inputmode="numeric" min="1" max="120">분</span></label>
+</div>
+<div class="go">
+<label class="tog"><input id="cCam" type="checkbox">카메라 자동 넘김</label>
+<label class="tog"><input id="cSnd" type="checkbox">소리</label>
+<button id="start" class="big" type="button">시작</button>
+</div>
+<p id="camErr" class="err" hidden></p>
+<p id="today" class="small"></p>
+</div>
+<p class="hint" data-on="run pause" hidden><span class="camhint">카메라가 넘김을 보고 있어요 · </span>화면 누르기, <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>→</kbd> = 다음 장 · <kbd>P</kbd> = 일시정지</p>
+<div class="acts" data-on="free" hidden><button id="endFree" class="ghost" type="button">자유시간 끝내기</button></div>
+<div class="acts" data-on="done" hidden><button id="again" class="big" type="button">다음 라운드 시작</button><button id="toSet" class="ghost" type="button">설정 바꾸기</button></div>
+</footer>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgb(5 10 30/.55)}
+.card{width:min(460px,100%);background:var(--card);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgb(0 0 0/.35)}
+.card h2{margin:0 0 8px;font-size:26px;line-height:1.15}
+.card p{margin:0 0 18px}
+.row{display:flex;gap:10px}
+.row button{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:17px}
+#dlgA{border:0;background:var(--blue);color:#fff}
+#dlgB{background:transparent;border:2px solid var(--line)}
+#toast{position:fixed;left:50%;top:18%;z-index:6;max-width:calc(100% - 32px);transform:translate(-50%,-12px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;background:#fff;color:#10162b;font-weight:800;font-size:clamp(20px,3.4vw,38px);line-height:1.25;text-align:center;padding:.35em .9em;border-radius:16px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{color:#c4161c}
+</style>
+<div id="dlg" class="scrim" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="row"><button id="dlgA" type="button"></button><button id="dlgB" type="button"></button></div></div></div>
+<div id="toast" role="status" aria-live="assertive"></div>
+<video id="camVid" muted playsinline autoplay style="position:fixed;left:-20px;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+<video id="camVid2" muted playsinline autoplay style="position:fixed;left:-20px;top:4px;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const K = {cfg: 'omt-cfg', st: 'omt-state', log: 'omt-log', roi: 'omt-roi', dev: 'omt-camdev'};
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const DEF = {lim: 60, goal: 60, pen: 1, free: 10, snd: true, cam: false, sens: 5, src: 'cam'};
+const CF = [['cLim', 'lim', 10, 600], ['cGoal', 'goal', 1, 300], ['cPen', 'pen', 0, 30], ['cFree', 'free', 1, 120]];
+let S = {phase: 'ready', cfg: Object.assign({}, DEF, load(K.cfg) || {})};
+let lastFails = 0, lastSec = -1, lastFlip = 0, lastSave = 0, ac = null, wl = null, tt = 0, dlgAt = 0;
+
+const pad = n => String(n).padStart(2, '0');
+const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + pad(s % 60); };
+const dur = s => s % 60 === 0 ? s / 60 + '분' : s > 60 ? Math.floor(s / 60) + '분 ' + s % 60 + '초' : s + '초';
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const txt = (id, v) => { const el = $(id); v = String(v); if (el.textContent !== v) el.textContent = v; };
+const pct = x => Math.round(x * 100) + '%';
+const blur = () => { const a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); };
+
+/* ---------- 시간 계산 ---------- */
+function calc(now) {
+  const c = S.cfg, T = S.phase === 'pause' ? S.pausedAt : now, lim = c.lim * 1000;
+  const pageEl = Math.max(0, T - S.p0), cur = Math.floor(pageEl / lim), fails = S.done + cur;
+  const goal = (c.goal + fails * c.pen) * 60000, el = Math.max(0, T - S.t0);
+  return {cur, fails, goal, el, lim, left: goal - el, rem: lim - pageEl % lim};
+}
+
+function digits(str) {
+  const d = $('digits');
+  if (d.dataset.s === str) return;
+  d.dataset.s = str;
+  d.innerHTML = [...str].map(ch => ch === ':' ? '<span class="c">:</span>' : '<span class="d">' + ch + '</span>').join('');
+}
+
+/* ---------- 소리 ---------- */
+function audio() {
+  try {
+    if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); }
+    if (ac && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); }
+  } catch (e) { ac = null; }
+}
+function tone(f, t, d, type, v) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + d + 0.03);
+}
+function beep(kind) {
+  if (!S.cfg.snd || !ac || ac.state !== 'running') return;
+  const t = ac.currentTime + 0.01;
+  try {
+    if (kind === 'tick') tone(1250, t, 0.07, 'square', 0.05);
+    else if (kind === 'flip') tone(700, t, 0.09, 'sine', 0.14);
+    else if (kind === 'fail') { tone(220, t, 0.32, 'sawtooth', 0.16); tone(165, t + 0.3, 0.55, 'sawtooth', 0.16); }
+    else if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.14, 0.4, 'triangle', 0.22));
+    else if (kind === 'bell') [0, 0.7, 1.4].forEach(d => { tone(880, t + d, 1, 'sine', 0.25); tone(1320, t + d, 0.6, 'sine', 0.07); });
+  } catch (e) {}
+}
+
+/* ---------- 화면 효과 ---------- */
+function flash(kind) { const f = $('flash'); f.className = ''; void f.offsetWidth; f.className = kind; }
+function toast(msg, bad) {
+  const el = $('toast');
+  el.textContent = msg; el.classList.toggle('bad', !!bad); el.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2400);
+}
+async function wake(on) {
+  try {
+    if (on && !wl && navigator.wakeLock && document.visibilityState === 'visible') {
+      wl = await navigator.wakeLock.request('screen');
+      wl.addEventListener('release', () => { wl = null; });
+    } else if (!on && wl) { const w = wl; wl = null; await w.release(); }
+  } catch (e) { wl = null; }
+}
+function full() {
+  const d = document, el = d.documentElement, no = () => toast('이 창에서는 전체화면을 쓸 수 없어요');
+  try {
+    if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!fn) return no();
+    const p = fn.call(el);
+    if (p && p.catch) p.catch(no);
+  } catch (e) { no(); }
+}
+
+/* ---------- 저장 ---------- */
+function persist() { S.seen = Date.now(); lastSave = S.seen; save(K.st, S); }
+function logGet() { const l = load(K.log); return l && l.d === today() ? l : {d: today(), w: 0, p: 0, f: 0}; }
+function logAdd(p, f, w) { const l = logGet(); l.p += p; l.f += f; l.w += w; save(K.log, l); }
+function showToday() {
+  const l = logGet();
+  txt('today', l.w || l.p ? '오늘 미션 성공 ' + l.w + '번 · ' + l.p + '장 넘김' : '오늘 첫 라운드예요.');
+}
+
+/* ---------- 설정 ---------- */
+function rules() {
+  const c = S.cfg;
+  txt('rLim', dur(c.lim)); txt('rGoal', c.goal + '분'); txt('rFree', c.free + '분');
+  txt('rPen', c.pen ? '한 장에서 숫자가 0이 될 때마다 목표가 ' + c.pen + '분씩 늘어나요.' : '시간을 넘겨도 목표는 늘지 않아요.');
+}
+function sndLabel() { $('snd').textContent = S.cfg.snd ? '소리 켬' : '소리 끔'; $('snd').setAttribute('aria-pressed', String(S.cfg.snd)); }
+function fillCfg() {
+  for (const [id, k] of CF) $(id).value = S.cfg[k];
+  $('cSnd').checked = S.cfg.snd; $('cCam').checked = S.cfg.cam; $('camSens').value = S.cfg.sens;
+  sndLabel(); rules(); srcUI();
+}
+function readCfg(fix) {
+  for (const [id, k, lo, hi] of CF) {
+    const raw = $(id).value.trim(), v = Math.round(Number(raw)), ok = raw !== '' && Number.isFinite(v);
+    if (ok && v >= lo && v <= hi) S.cfg[k] = v;
+    else if (fix && ok) S.cfg[k] = Math.min(hi, Math.max(lo, v));
+    if (fix) $(id).value = S.cfg[k];
+  }
+  S.cfg.snd = $('cSnd').checked;
+  save(K.cfg, S.cfg); sndLabel(); rules(); render(Date.now());
+}
+
+/* ---------- 단계 ---------- */
+function setPhase(p) {
+  S.phase = p;
+  document.body.dataset.phase = p;
+  for (const el of document.querySelectorAll('[data-on]')) el.hidden = !el.dataset.on.split(' ').includes(p);
+  if (p === 'free' || p === 'done') {
+    const r = S.res || {el: 0, pages: 0, fails: 0};
+    txt('doneT', p === 'free' ? '미션 성공!' : '자유시간 끝');
+    txt('sum', Math.round(r.el / 60000) + '분 동안 ' + r.pages + '장 넘김 · 실패 ' + r.fails + '번');
+    if (CAM.dstream) camMsg('자유시간에는 넘김을 세지 않아요.'); else camStop();
+  } else if (S.cfg.cam && !CAM.on && !CAM.busy) camStart();
+  if (p === 'ready') { showToday(); fillCfg(); }
+  persist();
+  render(Date.now());
+}
+
+function render(now) {
+  const c = S.cfg, ph = S.phase;
+  let mode = 'run', frac = 1, label = '', sub = '';
+  if (ph === 'run' || ph === 'pause') {
+    const r = calc(now);
+    if (ph === 'run') {
+      if (r.fails > lastFails) {
+        const n = r.fails - lastFails;
+        lastFails = r.fails;
+        beep('fail'); flash('fail');
+        toast(c.pen ? '+' + n * c.pen + '분 · 목표 ' + Math.round(r.goal / 60000) + '분' : '시간 초과', true);
+      }
+      if (r.left <= 0) return win(now, r);
+      const sec = Math.ceil(r.rem / 1000);
+      if (sec !== lastSec) { if (sec <= 5 && lastSec > sec) beep('tick'); lastSec = sec; }
+      if (now - lastSave > 1000) persist();
+    }
+    digits(clock(r.rem));
+    frac = r.rem / r.lim;
+    mode = r.cur > 0 ? 'over' : r.rem <= 10000 ? 'warn' : 'run';
+    label = r.cur > 0 ? (c.pen ? '시간 초과 · 이 장에서 +' + r.cur * c.pen + '분' : '시간 초과') : S.pages + 1 + '번째 장';
+    sub = r.cur > 0 && c.pen ? '숫자가 0이 되면 또 +' + c.pen + '분' : '';
+    txt('left', clock(r.left));
+    const w = Math.min(100, r.el / r.goal * 100).toFixed(2) + '%';
+    if ($('bar').style.width !== w) $('bar').style.width = w;
+    txt('goalT', '목표 ' + Math.round(r.goal / 60000) + '분' + (r.fails && c.pen ? ' (실패로 +' + r.fails * c.pen + '분)' : ''));
+    txt('pg', S.pages);
+    txt('fl', r.fails);
+  } else if (ph === 'free') {
+    const total = c.free * 60000, left = total - (now - S.f0);
+    if (left <= 0) { beep('bell'); toast('자유시간 끝!'); return setPhase('done'); }
+    digits(clock(left)); frac = left / total; mode = 'free'; label = '자유시간';
+  } else {
+    digits(clock(c.lim * 1000));
+    label = ph === 'done' ? '다음 라운드도 한 장에 ' + dur(c.lim) : '';
+  }
+  if (document.body.dataset.mode !== mode) document.body.dataset.mode = mode;
+  const tf = 'scaleY(' + Math.max(0, Math.min(1, frac)).toFixed(4) + ')';
+  if ($('fill').style.transform !== tf) $('fill').style.transform = tf;
+  txt('label', label);
+  txt('sub', sub);
+}
+
+function start() {
+  readCfg(true);
+  audio();
+  const now = Date.now();
+  Object.assign(S, {t0: now, p0: now, done: 0, pages: 0, pausedAt: 0, f0: 0, res: null});
+  lastFails = 0; lastSec = -1; lastFlip = now;
+  CAM.prev = null;
+  if (CAM.on) camMsg('넘기는 걸 보고 있어요.');
+  wake(true);
+  setPhase('run');
+  blur();
+}
+
+function flip() {
+  const now = Date.now();
+  if (S.phase !== 'run' || now - lastFlip < 700) return;
+  render(now);
+  if (S.phase !== 'run') return;
+  lastFlip = now;
+  const r = calc(now);
+  S.done += r.cur; S.pages += 1; S.p0 = now; lastSec = -1;
+  beep('flip'); flash('flip');
+  persist(); render(now);
+}
+
+function win(now, r) {
+  S.res = {el: r.goal, pages: S.pages, fails: r.fails};
+  logAdd(S.pages, r.fails, 1);
+  S.f0 = now;
+  beep('win'); flash('win');
+  setPhase('free');
+}
+
+/* ---------- 일시정지·그만두기 ---------- */
+function dlg(t, p, a, b) {
+  txt('dlgT', t); txt('dlgP', p);
+  const A = $('dlgA'), B = $('dlgB');
+  dlgAt = performance.now();
+  A.textContent = a[0]; A.onclick = () => { if (performance.now() - dlgAt > 350) a[1](); };
+  B.textContent = b[0]; B.onclick = () => { if (performance.now() - dlgAt > 350) b[1](); };
+  $('dlg').hidden = false;
+  A.focus();
+}
+function closeDlg() { $('dlg').hidden = true; blur(); }
+function pause(note) {
+  if (S.phase !== 'run') return;
+  S.pausedAt = Date.now();
+  setPhase('pause');
+  pauseDlg(note);
+}
+function pauseDlg(note) {
+  const r = calc(Date.now());
+  dlg('일시정지', (note ? note + ' ' : '') + '목표까지 ' + clock(r.left) + ' 남았고, 지금까지 ' + S.pages + '장 넘겼어요. 실패는 ' + r.fails + '번이에요.', ['계속하기', resume], ['그만두기', askQuit]);
+}
+function resume() {
+  if (S.phase !== 'pause') return;
+  const now = Date.now(), d = now - S.pausedAt;
+  S.t0 += d; S.p0 += d; S.pausedAt = 0;
+  lastFlip = now; lastSec = -1; CAM.prev = null;
+  audio(); wake(true); closeDlg();
+  setPhase('run');
+}
+function askQuit() {
+  dlg('이번 라운드를 그만둘까요?', '지금까지 넘긴 ' + S.pages + '장은 오늘 기록에 남고, 다음 라운드는 ' + S.cfg.goal + '분 목표부터 다시 시작해요.', ['계속 풀기', resume], ['그만두기', quit]);
+}
+function quit() {
+  const r = calc(Date.now());
+  logAdd(S.pages, r.fails, 0);
+  closeDlg(); wake(false);
+  setPhase('ready');
+}
+
+/* ---------- 카메라 자동 넘김 ---------- */
+const CAM = {on: false, busy: false, tok: 0, stream: null, dstream: null, timer: 0, prev: null, gprev: null, ref: null, before: null, mask: null, mv: null,
+  state: 'idle', still: 0, t0: 0, lastMove: 0, peak: 0, peakOut: 0, hasOut: false, cool: 0, noise: 0.01, mirror: true, drag: null, hitAt: -9999,
+  auto: false, devId: '', label: '', roi: load(K.roi) || {x: 0, y: 0, w: 1, h: 1}, video: $('camVid'), dvideo: $('camVid2'), pc: $('camView').getContext('2d')};
+const acv = document.createElement('canvas'), actx = acv.getContext('2d', {willReadFrequently: true});
+const gcv = document.createElement('canvas'), gctx = gcv.getContext('2d', {willReadFrequently: true});
+gcv.width = 48; gcv.height = 36;
+const FULL = {x: 0, y: 0, w: 1, h: 1};
+const camMsg = m => txt('camMsg', m);
+const srcVid = () => CAM.dstream ? CAM.dvideo : CAM.video;
+const mirrored = () => !CAM.dstream && CAM.mirror;
+const roiKey = () => CAM.dstream ? K.roi + '-desk' : K.roi;
+function useRoi() { CAM.roi = load(roiKey()) || FULL; CAM.prev = null; CAM.state = 'idle'; }
+
+function srcUI() {
+  const desk = S.cfg.src === 'desk', on = !!CAM.dstream;
+  $('srcCam').setAttribute('aria-pressed', String(!desk));
+  $('srcDesk').setAttribute('aria-pressed', String(desk));
+  txt('srcDesk', desk && !on ? '데스크뷰 창 연결' : '데스크뷰 창');
+  txt('srcHelp', !desk ? '책이 안 보이면 메뉴 막대의 비디오 메뉴에서 센터 스테이지를 끄고 0.5×로 넓힌 다음, 아래쪽 책 부분만 끌어서 고르세요.'
+    : on ? '데스크뷰 창을 보고 있어요. 그 창은 닫거나 내리지 말고 뒤에 두면 돼요.'
+    : '메뉴 막대의 비디오 메뉴에서 데스크뷰를 켜고 시작한 다음, "데스크뷰 창 연결"을 눌러 목록에서 데스크뷰 창을 고르세요.');
+  txt('camState', on ? '데스크뷰 창' : CAM.label || '켜짐');
+}
+
+function camHalt(keepDesk) {
+  clearInterval(CAM.timer); CAM.timer = 0;
+  if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop());
+  CAM.stream = null; CAM.on = false;
+  try { CAM.video.srcObject = null; } catch (e) {}
+  if (!keepDesk) deskDrop();
+  document.body.classList.remove('camon');
+  $('cam').hidden = true;
+}
+function camStop() { CAM.tok++; CAM.busy = false; camHalt(false); }
+
+async function camStart(id) {
+  const tok = ++CAM.tok;
+  camHalt(true);
+  $('camErr').hidden = true;
+  const md = navigator.mediaDevices;
+  if (!md || !md.getUserMedia) return camFail('nomedia');
+  const want = id === undefined ? ((load(K.dev) || {}).id || '') : id;
+  /* 4:3 원본 해상도를 먼저 써야 위아래가 잘리지 않아 책상까지 보여요 */
+  const tries = [{aspectRatio: {exact: 4 / 3}, resizeMode: {exact: 'none'}, height: {ideal: 960}}, {width: {ideal: 1280}, height: {ideal: 720}}];
+  let st = null, err = null;
+  CAM.busy = true;
+  for (const base of tries) {
+    try { st = await md.getUserMedia({audio: false, video: want ? Object.assign({deviceId: {exact: want}}, base) : base}); break; }
+    catch (e) { err = e; if (e.name !== 'OverconstrainedError' || e.constraint === 'deviceId') break; }
+  }
+  if (!st) {
+    if (tok !== CAM.tok) return;
+    CAM.busy = false;
+    if (want && err && (err.name === 'OverconstrainedError' || err.name === 'NotFoundError')) return camStart('');
+    return camFail(err ? err.name : '');
+  }
+  if (tok !== CAM.tok || !S.cfg.cam || !['ready', 'run', 'pause'].includes(S.phase)) {
+    st.getTracks().forEach(t => t.stop());
+    if (tok === CAM.tok) CAM.busy = false;
+    return;
+  }
+  CAM.busy = false;
+  CAM.stream = st;
+  const v = CAM.video;
+  v.srcObject = st;
+  try { await v.play(); } catch (e) {}
+  const tr = st.getVideoTracks()[0], label = (tr && tr.label) || '';
+  CAM.label = label.replace(/\s*\([^)]*\)\s*$/, '');
+  CAM.mirror = !/desk|데스크/i.test(label);
+  CAM.devId = (tr && tr.getSettings && tr.getSettings().deviceId) || '';
+  CAM.on = true; CAM.noise = 0.01;
+  useRoi();
+  document.body.classList.add('camon');
+  $('cam').hidden = false;
+  srcUI();
+  if (!CAM.dstream) camMsg(S.cfg.src === 'desk' ? '데스크뷰 창을 연결하면 그 화면으로 넘김을 봐요. 연결 전에는 전면 카메라로 봐요.'
+    : S.phase === 'ready' ? '화면에서 책이 보이는 곳을 끌어서 네모로 골라 주세요. 그다음 한 장 넘겨서 "넘김 감지"가 뜨는지 보면 돼요.' : '넘기는 걸 보고 있어요.');
+  clearInterval(CAM.timer);
+  CAM.timer = setInterval(camTick, 100);
+  camDevices();
+}
+
+async function camDevices() {
+  let list = [];
+  try { list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); } catch (e) {}
+  const sel = $('camDev');
+  sel.textContent = '';
+  list.forEach((d, i) => {
+    const o = document.createElement('option');
+    o.value = d.deviceId; o.textContent = d.label || '카메라 ' + (i + 1);
+    if (d.deviceId === CAM.devId) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.hidden = list.length < 2;
+  const desk = list.find(d => /desk|데스크/i.test(d.label));
+  if (desk && !CAM.auto && !load(K.dev) && desk.deviceId !== CAM.devId) { CAM.auto = true; camStart(desk.deviceId); }
+}
+
+function camFail(name) {
+  camHalt(false);
+  const framed = window.top !== window.self;
+  const m = name === 'nomedia' ? (location.protocol === 'file:' ? '이 브라우저는 파일로 연 페이지에서 카메라를 막아요. 크롬에서 열어 주세요.' : '이 브라우저에서는 카메라를 쓸 수 없어요.')
+    : framed && (name === 'NotAllowedError' || name === 'SecurityError') ? 'Claude 안의 화면에서는 카메라를 쓸 수 없어요. 파일로 받아서 크롬에서 열어 주세요.'
+    : name === 'NotAllowedError' ? '카메라 권한이 막혀 있어요. 주소창의 카메라 아이콘이나 시스템 설정의 개인정보 보호 및 보안 > 카메라에서 허용해 주세요.'
+    : name === 'NotFoundError' ? '카메라를 찾지 못했어요.'
+    : name === 'NotReadableError' ? '다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 켜 주세요.'
+    : '카메라를 켜지 못했어요.';
+  S.cfg.cam = false; save(K.cfg, S.cfg);
+  $('cCam').checked = false;
+  const e = $('camErr'); e.textContent = m; e.hidden = false;
+  if (S.phase !== 'ready') toast('카메라를 켜지 못했어요', true);
+}
+
+/* ---------- 맥 데스크뷰 창 가져오기 ---------- */
+function deskDrop() {
+  if (CAM.dstream) CAM.dstream.getTracks().forEach(t => t.stop());
+  CAM.dstream = null;
+  try { CAM.dvideo.srcObject = null; } catch (e) {}
+}
+async function deskStart() {
+  const md = navigator.mediaDevices, t0 = performance.now();
+  if (!md || !md.getDisplayMedia) return deskFail('none', 0);
+  let ds;
+  try {
+    ds = await md.getDisplayMedia({video: {displaySurface: 'window', frameRate: {ideal: 15, max: 30}}, audio: false,
+      selfBrowserSurface: 'exclude', surfaceSwitching: 'exclude', monitorTypeSurfaces: 'exclude'});
+  } catch (e) { return deskFail(e.name, performance.now() - t0); }
+  if (!CAM.on || S.cfg.src !== 'desk') { ds.getTracks().forEach(t => t.stop()); return; }
+  deskDrop();
+  CAM.dstream = ds;
+  CAM.dvideo.srcObject = ds;
+  try { await CAM.dvideo.play(); } catch (e) {}
+  const tr = ds.getVideoTracks()[0];
+  if (tr) tr.addEventListener('ended', () => {
+    if (CAM.dstream !== ds) return;
+    deskDrop(); useRoi(); srcUI();
+    camMsg('데스크뷰 창 연결이 끊겼어요. 다시 보려면 "데스크뷰 창 연결"을 눌러 주세요.');
+    if (S.phase === 'run') toast('데스크뷰 창이 끊겼어요', true);
+  });
+  CAM.noise = 0.01;
+  useRoi(); srcUI();
+  camMsg(CAM.roi.w > 0.98 && CAM.roi.h > 0.98 ? '데스크뷰 창을 보고 있어요. 책 부분만 끌어서 고르면 더 정확해요.' : '데스크뷰 창을 보고 있어요.');
+}
+function deskFail(name, ms) {
+  const framed = window.top !== window.self;
+  camMsg(name === 'none' ? '이 브라우저에서는 창을 가져올 수 없어요. 크롬에서 열어 주세요.'
+    : framed && (ms < 600 || name === 'NotSupportedError') ? 'Claude 안의 화면에서는 데스크뷰 창을 가져올 수 없어요. 파일로 받아 크롬에서 열어 주세요.'
+    : name === 'NotAllowedError' ? '창 고르기를 취소했거나 화면 기록 권한이 없어요. 시스템 설정의 개인정보 보호 및 보안 > 화면 및 시스템 오디오 녹음에서 크롬을 켜 주세요.'
+    : '데스크뷰 창을 가져오지 못했어요.');
+  srcUI();
+}
+
+function camSize(v) {
+  const vw = v.videoWidth, vh = v.videoHeight;
+  if (!vw || !vh) return false;
+  const cv = $('camView'), ch = Math.max(60, Math.min(420, Math.round(320 * vh / vw)));
+  if (cv.width !== 320 || cv.height !== ch) { cv.width = 320; cv.height = ch; }
+  return true;
+}
+
+function camDraw(v) {
+  if ($('cam').classList.contains('fold')) return;
+  const cv = $('camView'), c = CAM.pc, w = cv.width, h = cv.height, mir = mirrored();
+  c.setTransform(mir ? -1 : 1, 0, 0, 1, mir ? w : 0, 0);
+  c.drawImage(v, 0, 0, w, h);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const d = CAM.drag, r = d ? {x: Math.min(d.x0, d.x1), y: Math.min(d.y0, d.y1), w: Math.abs(d.x1 - d.x0), h: Math.abs(d.y1 - d.y0)} : CAM.roi;
+  const x = r.x * w, y = r.y * h, rw = r.w * w, rh = r.h * h;
+  c.fillStyle = 'rgba(0,0,0,0.45)';
+  c.fillRect(0, 0, w, y); c.fillRect(0, y + rh, w, h - y - rh); c.fillRect(0, y, x, rh); c.fillRect(x + rw, y, w - x - rw, rh);
+  const hit = performance.now() - CAM.hitAt < 700;
+  c.lineWidth = hit ? 8 : CAM.state === 'act' ? 5 : 3;
+  c.strokeStyle = hit ? '#ffffff' : CAM.state === 'act' ? '#ff9f00' : '#ffd23f';
+  c.setLineDash(d ? [8, 6] : []);
+  c.strokeRect(x + 1.5, y + 1.5, Math.max(0, rw - 3), Math.max(0, rh - 3));
+  c.setLineDash([]);
+}
+
+function gray(px, N) {
+  const g = new Float32Array(N);
+  let s = 0;
+  for (let i = 0, j = 0; i < N; i++, j += 4) { const y = px[j] * 0.299 + px[j + 1] * 0.587 + px[j + 2] * 0.114; g[i] = y; s += y; }
+  s /= N;
+  for (let i = 0; i < N; i++) g[i] -= s;
+  return g;
+}
+
+function camTick() {
+  const v = srcVid();
+  if (!CAM.on || v.readyState < 2 || !camSize(v)) return;
+  camDraw(v);
+  if (S.phase === 'free' || S.phase === 'done') return;
+  /* 고른 영역만 잘라서 96px 폭으로 분석해요 (영역이 작아도 해상도가 유지돼요) */
+  const vw = v.videoWidth, vh = v.videoHeight, r = CAM.roi, mir = mirrored();
+  const sw = Math.max(8, r.w * vw), sh = Math.max(8, r.h * vh);
+  const sx = Math.min(vw - sw, Math.max(0, (mir ? 1 - r.x - r.w : r.x) * vw)), sy = Math.min(vh - sh, Math.max(0, r.y * vh));
+  const W = 96, H = Math.max(24, Math.min(96, Math.round(96 * sh / sw))), N = W * H;
+  if (acv.width !== W || acv.height !== H) { acv.width = W; acv.height = H; CAM.prev = null; }
+  actx.drawImage(v, sx, sy, sw, sh, 0, 0, W, H);
+  const g = gray(actx.getImageData(0, 0, W, H).data, N);
+  let gg = null;
+  if (r.w < 0.98 || r.h < 0.98) { gctx.drawImage(v, 0, 0, 48, 36); gg = gray(gctx.getImageData(0, 0, 48, 36).data, 1728); }
+  const prev = CAM.prev, gprev = CAM.gprev;
+  CAM.prev = g; CAM.gprev = gg;
+  if (!prev || prev.length !== N) { CAM.ref = g.slice(); CAM.mask = new Uint8Array(N); CAM.mv = new Uint8Array(N); CAM.state = 'idle'; return; }
+
+  const mv = CAM.mv;
+  let inM = 0;
+  for (let i = 0; i < N; i++) { const k = Math.abs(g[i] - prev[i]) > 18 ? 1 : 0; mv[i] = k; inM += k; }
+  /* 영역 밖도 크게 움직이면 화면 전체가 흔들린 것(센터 스테이지 등) */
+  let mo = 0, hasOut = false;
+  if (gg && gprev) {
+    const gx0 = Math.floor(sx / vw * 48), gx1 = Math.ceil((sx + sw) / vw * 48), gy0 = Math.floor(sy / vh * 36), gy1 = Math.ceil((sy + sh) / vh * 36);
+    let on = 0, om = 0;
+    for (let y = 0; y < 36; y++) for (let x = 0; x < 48; x++) {
+      if (x >= gx0 && x < gx1 && y >= gy0 && y < gy1) continue;
+      on++;
+      if (Math.abs(gg[y * 48 + x] - gprev[y * 48 + x]) > 18) om++;
+    }
+    if (on >= 60) { hasOut = true; mo = om / on; }
+  }
+  const m = inM / N, now = performance.now();
+  const s = S.cfg.sens / 10, covNeed = 0.75 - 0.5 * s, peakNeed = 0.3 - 0.2 * s, chgNeed = 0.07 - 0.06 * s;
+  const mLow = Math.max(0.012, CAM.noise * 2.5), mHigh = Math.max(0.04, CAM.noise * 5);
+  $('camNeed').style.left = pct(covNeed);
+  const bar = $('camMeter');
+
+  if (CAM.state === 'idle') {
+    CAM.noise = Math.min(0.04, CAM.noise * 0.95 + m * 0.05);
+    const ref = CAM.ref;
+    for (let i = 0; i < N; i++) ref[i] += (g[i] - ref[i]) * 0.25;
+    if (m > mHigh && now > CAM.cool) {
+      CAM.state = 'act'; CAM.t0 = CAM.lastMove = now; CAM.peak = m; CAM.peakOut = mo; CAM.hasOut = hasOut; CAM.still = 0;
+      CAM.before = ref.slice(); CAM.mask.fill(0);
+      for (let i = 0; i < N; i++) if (mv[i]) CAM.mask[i] = 1;
+    }
+    bar.classList.remove('act');
+    bar.style.width = pct(Math.min(1, m * 3));
+    return;
+  }
+
+  const mask = CAM.mask;
+  let cov = 0;
+  for (let i = 0; i < N; i++) { if (mv[i]) mask[i] = 1; cov += mask[i]; }
+  cov /= N;
+  CAM.peak = Math.max(CAM.peak, m); CAM.peakOut = Math.max(CAM.peakOut, mo); CAM.hasOut = CAM.hasOut || hasOut;
+  if (m < mLow) CAM.still++; else { CAM.still = 0; CAM.lastMove = now; }
+  bar.classList.add('act');
+  bar.style.width = pct(Math.min(1, cov));
+  const long = now - CAM.t0 > 6000;
+  if (CAM.still < 4 && !long) return;
+
+  const mdur = CAM.lastMove - CAM.t0, before = CAM.before;
+  let chg = 0;
+  for (let i = 0; i < N; i++) if (Math.abs(g[i] - before[i]) > 22) chg++;
+  chg /= N;
+  CAM.state = 'idle'; CAM.ref = g.slice();
+  let why = '';
+  if (long) why = '움직임이 너무 길어서 넘김으로 세지 않았어요.';
+  else if (CAM.hasOut && CAM.peakOut > 0.45) why = '화면 전체가 움직였어요. 센터 스테이지를 끄면 더 정확해요.';
+  else if (mdur < 150) why = '아주 짧은 깜빡임이라 무시했어요.';
+  else if (cov < covNeed) why = '작은 움직임이라 무시했어요 · 넓이 ' + pct(cov) + ' (필요 ' + pct(covNeed) + ')';
+  else if (CAM.peak < peakNeed) why = '움직임이 약해서 무시했어요.';
+  else if (chg < chgNeed) why = '책장이 그대로라서 무시했어요.';
+  if (why) return camMsg(why);
+  CAM.cool = now + 1500; CAM.hitAt = now;
+  camMsg('넘김 감지 · 움직인 넓이 ' + pct(cov));
+  camHit();
+}
+
+function camHit() {
+  if (S.phase === 'run') flip();
+  else if (S.phase === 'ready') { beep('flip'); flash('flip'); toast('카메라가 넘김을 알아챘어요'); }
+}
+
+function setRoi(r) {
+  CAM.roi = r; save(roiKey(), r); CAM.prev = null; CAM.state = 'idle';
+  camMsg(r.w >= 0.99 && r.h >= 0.99 ? '화면 전체를 봐요. 책 쪽만 끌어서 고르면 더 정확해요.' : '영역을 골랐어요. 한 장 넘겨서 "넘김 감지"가 뜨는지 확인해 보세요.');
+}
+
+{
+  const cv = $('camView');
+  const pos = e => { const b = cv.getBoundingClientRect(); return {x: Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)), y: Math.min(1, Math.max(0, (e.clientY - b.top) / b.height))}; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} const p = pos(e); CAM.drag = {x0: p.x, y0: p.y, x1: p.x, y1: p.y}; });
+  cv.addEventListener('pointermove', e => { if (!CAM.drag) return; const p = pos(e); CAM.drag.x1 = p.x; CAM.drag.y1 = p.y; });
+  cv.addEventListener('pointerup', () => {
+    const d = CAM.drag; CAM.drag = null;
+    if (!d) return;
+    const w = Math.abs(d.x1 - d.x0), h = Math.abs(d.y1 - d.y0);
+    if (w >= 0.08 && h >= 0.08) setRoi({x: Math.min(d.x0, d.x1), y: Math.min(d.y0, d.y1), w, h});
+  });
+  cv.addEventListener('pointercancel', () => { CAM.drag = null; });
+}
+
+/* ---------- 입력 ---------- */
+$('app').addEventListener('pointerdown', e => {
+  audio();
+  if (S.phase !== 'run' || e.button > 0) return;
+  if (e.target.closest('button,input,label,select,a,.cam')) return;
+  flip();
+});
+addEventListener('keydown', e => {
+  if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  const k = e.key, code = e.code;
+  audio();
+  if (!$('dlg').hidden) {
+    if (S.phase === 'pause' && (k === 'Escape' || code === 'KeyP')) { e.preventDefault(); resume(); }
+    return;
+  }
+  const next = code === 'Space' || k === ' ' || k === 'Enter' || k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown';
+  if (S.phase === 'run') {
+    if (next) { e.preventDefault(); if (!e.repeat) flip(); }
+    else if (code === 'KeyP' || k === 'Escape') { e.preventDefault(); pause(); }
+    else if (code === 'KeyF') full();
+  } else if (code === 'KeyF') full();
+  else if (k === 'Enter' && e.target === document.body && (S.phase === 'ready' || S.phase === 'done')) start();
+});
+addEventListener('keyup', e => { if (S.phase === 'run' && (e.code === 'Space' || e.key === 'Enter')) e.preventDefault(); });
+
+$('start').onclick = start;
+$('again').onclick = start;
+$('toSet').onclick = () => setPhase('ready');
+$('endFree').onclick = () => setPhase('done');
+$('pause').onclick = () => pause();
+$('snd').onclick = () => { S.cfg.snd = !S.cfg.snd; $('cSnd').checked = S.cfg.snd; save(K.cfg, S.cfg); sndLabel(); audio(); blur(); };
+for (const b of document.querySelectorAll('[data-fs]')) b.onclick = () => { full(); blur(); };
+for (const [id] of CF) { $(id).addEventListener('input', () => readCfg(false)); $(id).addEventListener('change', () => readCfg(true)); }
+$('cSnd').addEventListener('change', () => readCfg(true));
+$('cCam').addEventListener('change', () => {
+  S.cfg.cam = $('cCam').checked; save(K.cfg, S.cfg); audio();
+  if (S.cfg.cam) camStart(); else { camStop(); $('camErr').hidden = true; }
+});
+$('camOff').onclick = () => { S.cfg.cam = false; save(K.cfg, S.cfg); $('cCam').checked = false; camStop(); blur(); };
+$('camFold').onclick = () => { const c = $('cam'); c.classList.toggle('fold'); $('camFold').textContent = c.classList.contains('fold') ? '펴기' : '접기'; blur(); };
+$('camAll').onclick = () => { setRoi({x: 0, y: 0, w: 1, h: 1}); blur(); };
+$('camSens').addEventListener('input', () => { S.cfg.sens = Number($('camSens').value) || 5; save(K.cfg, S.cfg); });
+$('camDev').addEventListener('change', () => { const v = $('camDev').value; save(K.dev, {id: v}); camStart(v); });
+$('srcCam').onclick = () => { S.cfg.src = 'cam'; save(K.cfg, S.cfg); deskDrop(); useRoi(); srcUI(); camMsg('전면 카메라로 봐요.'); blur(); };
+$('srcDesk').onclick = () => { S.cfg.src = 'desk'; save(K.cfg, S.cfg); srcUI(); deskStart(); blur(); };
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { if (['run', 'pause', 'free'].includes(S.phase)) wake(true); render(Date.now()); }
+  else persist();
+});
+addEventListener('pagehide', persist);
+
+/* ---------- 시작 ---------- */
+(function boot() {
+  const st = load(K.st);
+  let note = '';
+  if (st && st.phase && st.phase !== 'ready' && st.t0) {
+    S = Object.assign({}, st, {cfg: Object.assign({}, DEF, st.cfg || {})});
+    if (S.phase === 'run') { S.phase = 'pause'; S.pausedAt = Math.max(S.p0, S.seen || Date.now()); note = '창을 다시 열어서 멈춰 둔 상태예요. 닫혀 있던 시간은 빼고 이어서 해요.'; }
+    if (S.phase === 'free' && Date.now() - S.f0 >= S.cfg.free * 60000) S.phase = 'done';
+  }
+  if (S.phase === 'pause') lastFails = calc(Date.now()).fails;
+  fillCfg();
+  setPhase(S.phase);
+  if (S.phase === 'pause') pauseDlg(note);
+  if (S.phase === 'free') wake(true);
+  const loop = () => { render(Date.now()); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  setInterval(() => render(Date.now()), 500);
+})();
+}
+</script>
+</body>
+</html>

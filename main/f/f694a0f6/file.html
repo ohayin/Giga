@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가라지밴드 MIDI 변환기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool: calm, exact, one job done well
+   IDEA GarageBand's own tracks area: a dark workspace where green MIDI regions show their notes
+   PICTURE the loaded song drawn large as lanes of regions and notes, with pedal marks and a moving playhead
+   COLOUR white page (near-black at night), charcoal workspace band, MIDI green leads, one colour per track
+   TYPE IBM Plex Sans KR 600 for titles, 400 for text, system Korean fallbacks
+   LAYOUT laptop: title + pick buttons, full-width workspace, tracks beside save; phone: title, buttons, picture, tracks, save */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#151716,#eef1ee);--soft:light-dark(#5b625d,#a9b2ab);--line:light-dark(#dfe3df,#2b302d);--panel:light-dark(#f3f5f2,#1a1d1b);--green:#2fb35a;--greenInk:light-dark(#137a37,#5ad27f);--stage:#1d201e;--stageInk:#e8ece8;--warn:light-dark(#9a4b00,#ffb169)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:21px;line-height:1.2;margin:0 0 14px;font-weight:600}
+p{margin:0}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{color:var(--soft);max-width:36em}
+.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 70%,transparent);outline-offset:2px}
+button.primary{background:var(--green);border-color:var(--green);color:#06210f}
+button.primary:hover{background:#3cc468}
+button:disabled{opacity:.45;cursor:default}
+.hint{flex-basis:100%;text-align:right;color:var(--soft);font-size:14px}
+#msg{margin-top:14px;font-size:15px;min-height:1.55em;color:var(--soft)}
+#msg.err{color:var(--warn)}
+#choose{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#choose[hidden]{display:none}
+#choose .list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stage{background:var(--stage);color:var(--stageInk)}
+.stagehead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+.stagehead h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,26px);overflow-wrap:anywhere}
+.facts{color:#aeb7b0;font-size:15px}
+.facts b{color:var(--stageInk);font-weight:600;white-space:nowrap}
+.stage button{background:#2a2e2b;border-color:#3a403c;color:var(--stageInk)}
+.stage button:hover{border-color:#6c756e}
+.fig{position:relative;height:340px;border-radius:12px;background:#161917;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.sample{margin-top:10px;color:#aeb7b0;font-size:14px}
+.work .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tracks li{border-bottom:1px solid var(--line)}
+.tracks label{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;min-height:52px}
+.tracks input{width:22px;height:22px;accent-color:var(--green);margin:0}
+.sw{width:14px;height:14px;border-radius:4px}
+.tn{font-weight:600;overflow-wrap:anywhere}
+.tm{color:var(--soft);font-size:14px;text-align:right;white-space:nowrap}
+.empty{color:var(--soft);padding:14px 2px}
+.save{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:600;margin-bottom:6px;padding:0}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:6px 0;cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.opt small{display:block;color:var(--soft);font-size:14px}
+#save{width:100%;min-height:56px;font-size:18px}
+#saveNote{margin-top:10px;color:var(--soft);font-size:14px}
+.help .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;border-top:1px solid var(--line);padding-top:clamp(22px,3vw,40px)}
+.help h3{font-size:17px;margin:0 0 8px}
+.help p{color:var(--soft);font-size:15px}
+.help p+p{margin-top:8px}
+kbd{font:inherit;font-weight:600;color:var(--ink)}
+#drop{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--green) 22%,transparent);backdrop-filter:blur(2px);z-index:9}
+#drop.on{display:grid}
+#drop div{background:var(--bg);color:var(--ink);border:2px dashed var(--green);border-radius:16px;padding:28px 36px;font-size:20px;font-weight:600}
+@media(max-width:900px){.work .wrap{grid-template-columns:minmax(0,1fr)}.help .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.top .wrap{grid-template-columns:minmax(0,1fr)}.pick{justify-content:stretch}.pick button{flex:1 1 12em}.hint{text-align:left}.fig{height:280px}.tracks label{grid-template-columns:auto auto minmax(0,1fr)}.tm{grid-column:3;text-align:left;white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>가라지밴드 프로젝트를 MIDI 파일로</h1>
+      <p class="lede">미디로 녹음한 연주를 노트, 세기, 서스테인 페달, 템포까지 그대로 담아 .mid 파일로 바꿔요. 파일은 이 기기 안에서만 읽고 어디에도 올리지 않아요.</p>
+    </div>
+    <div class="pick">
+      <button id="pickFile" class="primary" type="button">프로젝트 파일 선택</button>
+      <button id="pickFolder" type="button">폴더 선택</button>
+      <p class="hint" id="hint">맥에서는 Finder의 .band 파일을 이 창으로 끌어다 놓아도 돼요.</p>
+      <input type="file" id="fileIn" hidden>
+      <input type="file" id="dirIn" webkitdirectory hidden>
+    </div>
+  </div>
+  <div class="wrap">
+    <p id="msg" role="status"></p>
+    <div id="choose" hidden>
+      <b id="chooseTitle"></b>
+      <div class="list" id="chooseList"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band stage" aria-label="곡 미리보기">
+  <div class="wrap">
+    <div class="stagehead">
+      <div>
+        <h2 id="projName">예시 곡</h2>
+        <p class="facts" id="facts"></p>
+      </div>
+      <button id="play" type="button">▶ 미리 듣기</button>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="곡의 트랙과 노트 미리보기"><canvas id="roll"></canvas><canvas id="head"></canvas></div>
+    <p class="sample" id="sampleNote">지금 보이는 건 예시 곡(바흐 평균율 1권 1번 전주곡 첫 네 마디)이에요. 가라지밴드 프로젝트를 넣으면 이 자리에 그 곡이 그려져요.</p>
+  </div>
+</section>
+
+<section class="band work">
+  <div class="wrap">
+    <div>
+      <h2>트랙</h2>
+      <ul class="tracks" id="tracks"></ul>
+      <p id="notes" class="empty" hidden></p>
+    </div>
+    <div class="save">
+      <h2>저장</h2>
+      <fieldset>
+        <legend>담을 내용</legend>
+        <label class="opt"><input type="checkbox" id="optCtl" checked><span>서스테인 페달·피치 벤드 같은 컨트롤 포함</span></label>
+        <label class="opt"><input type="checkbox" id="optMuted"><span>음소거한 리전도 포함</span></label>
+        <label class="opt"><input type="checkbox" id="optTrim"><span>첫 노트가 있는 마디부터 시작<small>앞쪽의 빈 마디를 없애요</small></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>MIDI 형식</legend>
+        <label class="opt"><input type="radio" name="fmt" id="fmt1" value="1" checked><span>트랙별로 나눔 (Type 1)<small>다른 앱이나 악보 프로그램에서 열 때</small></span></label>
+        <label class="opt"><input type="radio" name="fmt" id="fmt0" value="0"><span>한 트랙으로 합침 (Type 0)<small>디지털 피아노에 USB로 넣어 재생할 때</small></span></label>
+        <label class="opt"><input type="checkbox" id="optSplit"><span>트랙마다 따로 만든 파일도 함께 저장</span></label>
+      </fieldset>
+      <button id="save" class="primary" type="button">MIDI 파일 저장</button>
+      <p id="saveNote">.zip 파일로 저장돼요. 열면 안에 .mid 파일이 들어 있어요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band help">
+  <div class="wrap">
+    <div>
+      <h3>맥에서 파일 찾기</h3>
+      <p>가라지밴드 프로젝트는 보통 <kbd>음악 › GarageBand</kbd> 폴더에 .band로 저장돼요. 그 파일을 이 창으로 끌어다 놓으면 바로 읽어요.</p>
+      <p>끌어다 놓기가 안 되면 Finder에서 .band를 오른쪽 클릭해 <kbd>압축</kbd>한 .zip을 고르거나, <kbd>폴더 선택</kbd>으로 GarageBand 폴더를 통째로 골라 주세요.</p>
+    </div>
+    <div>
+      <h3>아이패드·아이폰에서 파일 찾기</h3>
+      <p><kbd>프로젝트 파일 선택</kbd>을 누르고 파일 앱의 <kbd>나의 iPad › GarageBand</kbd>나 <kbd>iCloud Drive › GarageBand for iOS</kbd>에서 곡을 고르세요.</p>
+      <p>곡이 보이지 않으면 가라지밴드의 나의 노래에서 곡을 길게 눌러 <kbd>공유 › 프로젝트</kbd>로 파일 앱에 저장한 뒤 그 파일을 고르면 돼요.</p>
+    </div>
+    <div>
+      <h3>무엇이 담기나요</h3>
+      <p>노트와 세기, 서스테인 페달·피치 벤드, 템포와 박자 변화, 리전의 반복·자르기·조옮김·세기 설정까지 반영해요. 오디오로 녹음한 트랙, 드러머 리전, 악기 소리 자체는 MIDI에 들어가지 않아요.</p>
+      <p>가라지밴드는 가운데 도를 C3로 표시하지만 다른 앱에서는 같은 음이 C4로 보일 수 있어요. 파일 형식이 공개되어 있지 않아 공개된 분석 자료를 바탕으로 읽으니, 저장하기 전에 미리 듣기로 확인해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<div id="drop"><div>여기에 놓으면 바로 읽어요</div></div>
+
+<script>
+/*
+ * GarageBand / Logic ProjectData -> Standard MIDI File, entirely in the browser.
+ *
+ * The project format is undocumented. The layout used here follows the
+ * published reverse-engineering notes of loov/logicx, jonkubis/LogicProFormatWriter
+ * and tomoutsuki/Band2Midi (no code copied), and is checked against their fixtures.
+ *
+ *   ProjectData  = 24-byte header (magic 23 47 C0 AB, u64 length at +16) + chunks
+ *   chunk        = 36-byte header (reversed tag, group u32@6, seq u32@10, index u32@18,
+ *                  payload size u64@28) + payload
+ *   EvSq payload = 16-byte atoms; an event runs through atoms whose byte 7 has 0x80 set
+ *   Positions    = 960 PPQ; bar 1 is 38400 for events, 34560 for region placements
+ */
+(function (root) {
+  'use strict';
+
+  var PPQ = 960;
+  var BAR1 = 38400;            // event/tempo/signature coordinate of bar 1
+  var LINK_BIAS = 3840;        // region placements sit 3840 ticks before event coordinates
+  var NO_LOOP = 0x3fffffff;    // loop length stored for an unlooped region
+  var ARRANGE_GROUP = 23, ARRANGE_SEQ = 4;
+  var TEMPO_GROUP = 3, SIGNATURE_GROUP = 1;
+
+  // ---------------------------------------------------------------- bytes
+  function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+  function i16(b, o) { return (u16(b, o) << 16) >> 16; }
+  function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+  function i32(b, o) { return b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24); }
+  function i8(b, o) { return (b[o] << 24) >> 24; }
+  function isMagic(b, o) { return b[o] === 0x23 && b[o + 1] === 0x47 && b[o + 2] === 0xC0 && b[o + 3] === 0xAB; }
+  function ascii(b, o, n) { var s = ''; for (var i = 0; i < n && o + i < b.length; i++) s += String.fromCharCode(b[o + i]); return s; }
+
+  var utf8 = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8', { fatal: false }) : null;
+  function text(b) {
+    var s = utf8 ? utf8.decode(b) : ascii(b, 0, b.length);
+    return s.replace(/[\u0000-\u001f]+/g, ' ').trim();
+  }
+
+  // A song is valid when its header length matches and its chunks walk exactly to the end.
+  function songLength(b, o) {
+    if (o + 24 > b.length || !isMagic(b, o)) return -1;
+    var lo = u32(b, o + 16), hi = u32(b, o + 20);
+    if (hi !== 0) return -1;
+    var end = o + 24 + lo;
+    if (end > b.length) return -1;
+    var at = o + 24, chunks = 0;
+    while (at + 36 <= end) {
+      if (u32(b, at + 32) !== 0) return -1;
+      var size = u32(b, at + 28);
+      at += 36 + size;
+      if (at > end) return -1;
+      chunks++;
+    }
+    return at === end && chunks > 0 ? 24 + lo : -1;
+  }
+
+  function base64ToBytes(s) {
+    s = s.replace(/[^A-Za-z0-9+/=]/g, '');
+    if (typeof atob === 'function') {
+      var bin = atob(s), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    return new Uint8Array(Buffer.from(s, 'base64'));
+  }
+
+  /*
+   * Finds the Logic song inside what the user gave us:
+   *  - Mac GarageBand / Logic: Alternatives/NNN/ProjectData is the song itself
+   *  - iPhone / iPad GarageBand: projectData is a keyed-archive plist (XML or binary)
+   *    whose NS.data holds the song
+   */
+  function extractSong(bytes) {
+    if (!bytes || bytes.length < 24) return null;
+    var n = songLength(bytes, 0);
+    if (n > 0) return { song: bytes.subarray(0, n), wrapper: 'raw' };
+
+    var head = ascii(bytes, 0, 64);
+    if (/<\?xml|<plist|<!DOCTYPE/i.test(head) || head.charCodeAt(0) === 0xEF) {
+      var xml = utf8 ? utf8.decode(bytes) : ascii(bytes, 0, bytes.length);
+      var re = /<data>([\s\S]*?)<\/data>/g, m, best = null;
+      while ((m = re.exec(xml))) {
+        if (m[1].length < 40) continue;
+        var data = base64ToBytes(m[1]);
+        var len = songLength(data, 0);
+        if (len > 0 && (!best || len > best.length)) best = data.subarray(0, len);
+      }
+      if (best) return { song: best, wrapper: 'xml-plist' };
+    }
+
+    // Binary plist (or anything else): the song bytes are stored verbatim.
+    var found = null;
+    for (var o = 0; o + 24 <= bytes.length; o++) {
+      if (bytes[o] !== 0x23 || !isMagic(bytes, o)) continue;
+      var l = songLength(bytes, o);
+      if (l > 0 && (!found || l > found.length)) found = bytes.subarray(o, o + l);
+    }
+    if (found) return { song: found, wrapper: ascii(bytes, 0, 8) === 'bplist00' ? 'binary-plist' : 'embedded' };
+    return null;
+  }
+
+  // ---------------------------------------------------------------- chunks
+  function splitEvents(data) {
+    if (data.length % 16 !== 0 || (data.length && (data[7] & 0x80))) return null;
+    var events = [], start = 0;
+    for (var o = 16; o <= data.length; o += 16) {
+      if (o < data.length && (data[o + 7] & 0x80)) continue;
+      events.push(data.subarray(start, o));
+      start = o;
+    }
+    return events;
+  }
+
+  function parseChunks(song) {
+    var end = song.length, at = 24, chunks = [];
+    while (at + 36 <= end) {
+      var size = u32(song, at + 28);
+      var chunk = {
+        type: String.fromCharCode(song[at + 3], song[at + 2], song[at + 1], song[at]),
+        group: u32(song, at + 6), seq: u32(song, at + 10), index: u32(song, at + 18),
+        data: song.subarray(at + 36, at + 36 + size), offset: at
+      };
+      if (chunk.type === 'EvSq') chunk.events = splitEvents(chunk.data);
+      chunks.push(chunk);
+      at += 36 + size;
+    }
+    return chunks;
+  }
+
+  function key(group, seq) { return group + ':' + seq; }
+
+  // ---------------------------------------------------------------- records
+  function frac(b, o) { return u16(b, o) / 65536; }
+
+  function decodeLink(e) {
+    if (e.length < 80 || e[0] !== 0x20 || e[1] !== 0) return null;
+    if (e[36] || e[37] || e[38] || e[39] !== 0x88 || e[68] || e[69] || e[70] || e[71] !== 0x88) return null;
+    return {
+      pos: u32(e, 4) + frac(e, 2), alias: u32(e, 8), flags: u32(e, 12), object: u32(e, 16),
+      row: u16(e, 20), loop: u32(e, 28), seq: u32(e, 32), velocity: i8(e, 52), transpose: i8(e, 53)
+    };
+  }
+
+  function decodeNote(e) {
+    if ((e[0] & 0xF0) !== 0x90 || e.length < 32) return null;
+    if (e[13] !== 0 || e[23] !== 0x89 || e[24] !== 0 || e[25] !== 0 || e[12] > 127) return null;
+    return {
+      pos: u32(e, 4) + frac(e, 2), dur: u32(e, 28), pitch: e[12], vel: e[11],
+      chan: e[0] & 0x0F, muted: (e[15] & 0x10) !== 0, release: Math.min(e[16], 127)
+    };
+  }
+
+  // Control change, pitch bend, pressure and program change.
+  function decodeControl(e) {
+    var kind = e[0] & 0xF0;
+    if (e.length < 16 || (kind !== 0xA0 && kind !== 0xB0 && kind !== 0xC0 && kind !== 0xD0 && kind !== 0xE0)) return null;
+    var raw = u32(e, 8), number = e[12];
+    if ((kind === 0xB0 || kind === 0xA0) && number > 127) return null;
+    return {
+      pos: u32(e, 4) + frac(e, 2), kind: kind, chan: e[0] & 0x0F,
+      number: (kind === 0xB0 || kind === 0xA0) ? number : 0,
+      value: kind === 0xE0 ? Math.min(raw >>> 17, 16383) : Math.min(raw >>> 24, 127)
+    };
+  }
+
+  function decodeTempo(e) {
+    if (e.length < 32 || e[0] !== 0x60 || e[1] !== 0 || e[12] !== 0x7F || e[13] || e[14]) return null;
+    if ((e[15] & ~0xC1) || e[23] !== 0x88) return null;
+    var v = u32(e, 16);
+    if (!v || v > 10000000) return null;
+    return { pos: u32(e, 4) + frac(e, 2), bpm: v / 10000 };
+  }
+
+  function decodeMeter(e) {
+    if (e.length < 32 || e[0] !== 0x30 || e[1] || e[8] || e[9] || e[10] || e[13] || e[14]) return null;
+    if ((e[15] & ~0x80) || e[16] !== 0x30 || e[17] || e[23] !== 0x88 || !e[12] || e[11] > 7) return null;
+    return { pos: Math.max(u32(e, 4), BAR1), num: e[12], den: 1 << e[11] };
+  }
+
+  function decodeKey(e) {
+    if (e.length < 24 || e[0] !== 0x32 || e[1] || e[8] || e[9] || e[10] || e[11] || e[13] || e[14]) return null;
+    var code = e[12];
+    if ((e[15] & ~0x80) || e[23] !== 0x88 || (code & 0x0F) > 14 || (code & ~0x1F)) return null;
+    return { pos: Math.max(u32(e, 4), BAR1), fifths: (code & 0x0F) - 7, minor: (code & 0x10) !== 0 };
+  }
+
+  // A sequence descriptor (MSeq): name, then a fixed tail addressed from both ends.
+  function describeSequence(c) {
+    var d = c ? c.data : null, out = { name: '', tail: -1, sourceLength: 0, shift: null, crop: 0, delay: 0, quantize: 0 };
+    if (!d || d.length < 18) return out;
+    var n = u16(d, 16);
+    if (18 + n <= d.length) {
+      out.name = text(d.subarray(18, 18 + n));
+      var tail = 18 + n; tail += tail & 1;
+      if (tail <= d.length) out.tail = tail;
+    }
+    if (d.length >= 221) out.sourceLength = u32(d, d.length - 219) + frac(d, d.length - 221);
+    if (d.length >= 57) out.shift = i32(d, d.length - 55) + frac(d, d.length - 57);
+    if (out.tail >= 0 && out.tail + 8 <= d.length - 57) out.crop = i32(d, out.tail + 4) + frac(d, out.tail + 2);
+    if (out.tail >= 0 && d.length - out.tail === 279) {
+      out.delay = i16(d, out.tail + 98);
+      out.quantize = i16(d, out.tail + 120);
+    }
+    return out;
+  }
+
+  function sequenceContent(c) {
+    var out = { notes: [], controls: [], links: [], other: 0 };
+    if (!c || !c.events) return out;
+    for (var i = 0; i < c.events.length; i++) {
+      var e = c.events[i], v;
+      if ((v = decodeNote(e))) out.notes.push(v);
+      else if ((v = decodeControl(e))) out.controls.push(v);
+      else if ((v = decodeLink(e))) out.links.push(v);
+      else if (e[0] !== 0xF1) out.other++;
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- project
+  function decodeProject(song, options) {
+    options = options || {};
+    var chunks = parseChunks(song);
+    var mseq = {}, evsq = {}, envNames = {}, rows = {}, warnings = [];
+
+    chunks.forEach(function (c) {
+      var k = key(c.group, c.seq);
+      if (c.type === 'MSeq' && !mseq[k]) mseq[k] = c;
+      if (c.type === 'EvSq' && c.events && (!evsq[k] || evsq[k].events.length < c.events.length)) evsq[k] = c;
+      if (c.type === 'Envi' && c.data.length >= 160) {
+        var n = u16(c.data, 158);
+        if (160 + n <= c.data.length) envNames[c.seq] = text(c.data.subarray(160, 160 + n));
+      }
+      if (c.type === 'Trak' && c.group === ARRANGE_GROUP && c.seq === ARRANGE_SEQ && c.data.length >= 12 && c.index !== 0x7FFFFFFF) {
+        rows[c.index + 1] = { object: u32(c.data, 8), output: c.data[0] === 3 };
+      }
+    });
+
+    // Tempo map and signatures live in global sequences (group 3 / group 1, number 0).
+    // Fall back to other sequences of the group, then to any sequence, only if needed.
+    function collect(group, decode) {
+      function from(seqs) {
+        var found = [];
+        seqs.forEach(function (c) { c.events.forEach(function (e) { var v = decode(e); if (v) found.push(v); }); });
+        return found.sort(function (a, b) { return a.pos - b.pos; });
+      }
+      var all = Object.keys(evsq).map(function (k) { return evsq[k]; });
+      var found = evsq[key(group, 0)] ? from([evsq[key(group, 0)]]) : [];
+      if (!found.length) found = from(all.filter(function (c) { return c.group === group; }));
+      if (!found.length) found = from(all);
+      return found;
+    }
+    var tempos = collect(TEMPO_GROUP, decodeTempo);
+    var meters = collect(SIGNATURE_GROUP, decodeMeter);
+    var keys = collect(SIGNATURE_GROUP, decodeKey);
+    function lastPerPosition(list) {
+      var out = [];
+      list.forEach(function (x) {
+        if (out.length && Math.abs(out[out.length - 1].pos - x.pos) < 1e-6) out[out.length - 1] = x; else out.push(x);
+      });
+      return out;
+    }
+    tempos = lastPerPosition(tempos.map(function (t) { return { pos: Math.max(t.pos, BAR1), bpm: t.bpm }; }));
+    meters = lastPerPosition(meters);
+    keys = lastPerPosition(keys);
+    if (!tempos.length) { tempos = [{ pos: BAR1, bpm: 120 }]; warnings.push('tempo-missing'); }
+    if (!meters.length) meters = [{ pos: BAR1, num: 4, den: 4 }];
+
+    var arrangeDesc = describeSequence(mseq[key(ARRANGE_GROUP, ARRANGE_SEQ)]);
+    var root = evsq[key(ARRANGE_GROUP, ARRANGE_SEQ)];
+    var tracks = {};
+    var stats = { regions: 0, skippedMuted: 0, emptyRegions: 0, folders: 0, missing: 0, quantized: 0 };
+
+    function trackFor(link) {
+      var row = link.row || 0;
+      if (!tracks[row]) {
+        var info = rows[row];
+        var name = envNames[link.object] || (info && envNames[info.object]) || '';
+        tracks[row] = { row: row, name: name, object: link.object, regions: [] };
+      }
+      return tracks[row];
+    }
+
+    function materialize(group, link, base, depth, parentLink) {
+      // base: extra ticks for placements nested inside a folder (folder-relative positions)
+      var own = key(group, link.seq);
+      var desc = describeSequence(mseq[own]);
+      var content = sequenceContent(evsq[own]);
+      var alias = false;
+      if (!content.notes.length && !content.controls.length && !content.links.length &&
+          link.alias && link.alias !== link.seq && evsq[key(group, link.alias)]) {
+        var target = sequenceContent(evsq[key(group, link.alias)]);
+        if (target.notes.length || target.controls.length) { content = target; alias = true; }
+      }
+      if (!mseq[own] && !alias) { stats.missing++; return; }
+
+      var placed = (parentLink || link);
+      var muted = (link.flags & 0x01) !== 0 || (parentLink && (parentLink.flags & 0x01) !== 0);
+
+      // A folder (e.g. take folder) holds further placements at folder-relative positions.
+      if (!content.notes.length && !content.controls.length && content.links.length) {
+        if (depth >= 3) return;
+        stats.folders++;
+        content.links.forEach(function (child) {
+          if (child.flags & 0x10) return; // inactive take / comp lane
+          materialize(group, child, base + (link.pos - (BAR1 - LINK_BIAS)), depth + 1, placed);
+        });
+        return;
+      }
+      if (!content.notes.length && !content.controls.length) { stats.emptyRegions++; return; }
+
+      var position = link.pos + LINK_BIAS + base;
+      var looped = link.loop !== 0 && link.loop !== NO_LOOP;
+      var srcLen = desc.sourceLength > 0 && desc.sourceLength < NO_LOOP ? desc.sourceLength : 0;
+      var shift = (desc.shift === null ? link.pos - (BAR1 - LINK_BIAS) : desc.shift) + base - desc.crop;
+      if (!srcLen) {
+        var lastEnd = 0;
+        content.notes.forEach(function (n) { lastEnd = Math.max(lastEnd, n.pos + n.dur + shift - position); });
+        content.controls.forEach(function (c) { lastEnd = Math.max(lastEnd, c.pos + shift - position + 1); });
+        srcLen = Math.max(lastEnd, 1);
+      }
+      var length = looped ? link.loop : srcLen;
+      var end = position + length;
+      var repeats = looped ? Math.max(1, Math.ceil(length / srcLen)) : 1;
+      var region = {
+        name: desc.name, start: position - BAR1, length: length, looped: looped, alias: alias, muted: muted,
+        transpose: link.transpose, velocity: link.velocity, delay: desc.delay, quantize: desc.quantize,
+        notes: [], controls: [], sourceNotes: content.notes.length
+      };
+      function place(p, r) {
+        var b = p + shift;
+        if (looped && (b < position || b >= position + srcLen)) return null;
+        var at = b + r * srcLen;
+        if (at < position || at >= end || at < 0) return null;
+        return at;
+      }
+      for (var r = 0; r < repeats; r++) {
+        content.notes.forEach(function (n) {
+          if (n.muted || !n.vel) return;
+          var at = place(n.pos, r);
+          if (at === null) return;
+          var dur = Math.min(n.dur, end - at);
+          if (dur <= 0) return;
+          region.notes.push({ tick: at - BAR1 + desc.delay, dur: dur, pitch: n.pitch, vel: n.vel, release: n.release, chan: n.chan });
+        });
+        content.controls.forEach(function (c) {
+          var at = place(c.pos, r);
+          if (at === null) return;
+          region.controls.push({ tick: at - BAR1 + desc.delay, kind: c.kind, number: c.number, value: c.value, chan: c.chan });
+        });
+      }
+      if (desc.quantize) stats.quantized++;
+      stats.regions++;
+      trackFor(placed).regions.push(region);
+    }
+
+    if (!root) warnings.push('no-arrangement');
+    else {
+      root.events.forEach(function (e) {
+        var link = decodeLink(e);
+        if (!link) return;
+        if (link.flags & 0x10) return;
+        materialize(root.group, link, 0, 0, null);
+      });
+    }
+
+    var list = Object.keys(tracks).map(function (k) { return tracks[k]; })
+      .filter(function (t) { return t.regions.length; })
+      .sort(function (a, b) { return a.row - b.row; });
+    list.forEach(function (t, i) {
+      t.regions.sort(function (a, b) { return a.start - b.start; });
+      if (!t.name) t.name = 'Track ' + (i + 1);
+    });
+
+    return {
+      version: ('0' + song[4].toString(16)).slice(-2) + ('0' + song[5].toString(16)).slice(-2),
+      name: arrangeDesc.name,
+      tempos: tempos.map(function (t) { return { tick: t.pos - BAR1, bpm: t.bpm }; }),
+      meters: meters.map(function (m) { return { tick: m.pos - BAR1, num: m.num, den: m.den }; }),
+      keys: keys.map(function (k) { return { tick: k.pos - BAR1, fifths: k.fifths, minor: k.minor }; }),
+      tracks: list, stats: stats, warnings: warnings
+    };
+  }
+
+  // ---------------------------------------------------------------- MIDI writer
+  function vlq(n, out) {
+    n = Math.max(0, Math.round(n));
+    var bytes = [n & 0x7F];
+    while ((n = Math.floor(n / 128))) bytes.unshift((n & 0x7F) | 0x80);
+    for (var i = 0; i < bytes.length; i++) out.push(bytes[i]);
+  }
+  function utf8Bytes(s) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(s));
+    return Array.prototype.slice.call(Buffer.from(s, 'utf8'));
+  }
+  function metaBytes(type, data) { var b = [0xFF, type]; vlq(data.length, b); return b.concat(data); }
+
+  // events: { tick, order, seq, bytes }; an empty `bytes` only marks where the track ends.
+  function trackChunk(events) {
+    events.sort(function (a, b) { return a.tick - b.tick || a.order - b.order || a.seq - b.seq; });
+    var out = [], last = 0;
+    events.forEach(function (ev) {
+      if (!ev.bytes.length) return;
+      vlq(ev.tick - last, out); last = ev.tick;
+      for (var i = 0; i < ev.bytes.length; i++) out.push(ev.bytes[i]);
+    });
+    var end = 0;
+    events.forEach(function (ev) { end = Math.max(end, ev.tick); });
+    vlq(end - last, out); out.push(0xFF, 0x2F, 0x00);
+    var n = out.length;
+    return [0x4D, 0x54, 0x72, 0x6B, (n >>> 24) & 0xFF, (n >>> 16) & 0xFF, (n >>> 8) & 0xFF, n & 0xFF].concat(out);
+  }
+
+  // Keeps the entries at or after `offset`, moved earlier by it; the last entry before it moves to 0.
+  function fromOffset(list, offset) {
+    var out = [];
+    list.forEach(function (x, i) {
+      var t = x.tick - offset;
+      if (t < 0) {
+        var next = list[i + 1];
+        if (next && next.tick - offset <= 0) return;
+        t = 0;
+      }
+      out.push({ tick: Math.round(t), item: x });
+    });
+    return out;
+  }
+
+  function trackChannel(index) { return index < 9 ? index : Math.min(index + 1, 15); }
+
+  /*
+   * options: { tracks: [track indices] (default all), format: 0|1, controls: true,
+   *            includeMuted: false, fromFirstBar: false,
+   *            sameChannel: false, drumTracks: [track indices on channel 10], title }
+   */
+  function buildMidi(project, options) {
+    options = options || {};
+    var indices = options.tracks || project.tracks.map(function (_, i) { return i; });
+    var drums = options.drumTracks || [];
+    var seq = 0;
+    function ev(tick, order, bytes) { return { tick: tick, order: order, bytes: bytes, seq: seq++ }; }
+
+    var parts = [];
+    indices.forEach(function (index, position) {
+      var track = project.tracks[index];
+      if (!track) return;
+      var chan = options.sameChannel ? 0 : trackChannel(position);
+      if (drums.indexOf(index) >= 0) chan = 9;
+      var notes = [], controls = [], end = 0;
+      track.regions.forEach(function (r) {
+        if (r.muted && !options.includeMuted) return;
+        // Region quantize is already applied to the stored positions; delay, transpose and velocity are not.
+        r.notes.forEach(function (n) {
+          var tick = n.tick;
+          notes.push({
+            tick: tick, end: tick + n.dur,
+            pitch: Math.max(0, Math.min(127, n.pitch + (chan === 9 ? 0 : r.transpose || 0))),
+            vel: Math.max(1, Math.min(127, n.vel + (r.velocity || 0))), release: n.release
+          });
+        });
+        if (options.controls !== false) r.controls.forEach(function (c) { controls.push(c); });
+        end = Math.max(end, r.start + r.length);
+      });
+      parts.push({ track: track, chan: chan, notes: notes, controls: controls, end: end });
+    });
+
+    var offset = 0;
+    if (options.fromFirstBar) {
+      var first = Infinity;
+      parts.forEach(function (p) {
+        p.notes.forEach(function (n) { first = Math.min(first, n.tick); });
+        p.controls.forEach(function (c) { first = Math.min(first, c.tick); });
+      });
+      if (isFinite(first) && first > 0) offset = barStartAtOrBefore(project.meters, first);
+    }
+
+    var endTick = 0;
+    var trackEvents = parts.map(function (p) {
+      var events = [ev(0, 0, metaBytes(0x03, utf8Bytes(p.track.name)))];
+      // A note-on of a pitch that is still sounding ends the earlier note first.
+      var sounding = {}, kept = [];
+      p.notes.sort(function (a, b) { return a.tick - b.tick || a.pitch - b.pitch; });
+      p.notes.forEach(function (n) {
+        var start = Math.round(n.tick - offset), stop = Math.round(n.end - offset);
+        if (start < 0) return;
+        if (stop <= start) stop = start + 1;
+        var prev = sounding[n.pitch];
+        if (prev && prev.stop > start) prev.stop = start;
+        var note = { start: start, stop: stop, n: n };
+        sounding[n.pitch] = note;
+        kept.push(note);
+      });
+      kept.forEach(function (x) {
+        if (x.stop <= x.start) return;
+        events.push(ev(x.start, 3, [0x90 | p.chan, x.n.pitch, x.n.vel]));
+        events.push(ev(x.stop, 1, [0x80 | p.chan, x.n.pitch, x.n.release == null ? 64 : x.n.release]));
+        endTick = Math.max(endTick, x.stop);
+      });
+      p.controls.forEach(function (c) {
+        var at = Math.round(c.tick - offset);
+        if (at < 0) return;
+        var b;
+        if (c.kind === 0xE0) b = [0xE0 | p.chan, c.value & 0x7F, (c.value >> 7) & 0x7F];
+        else if (c.kind === 0xC0 || c.kind === 0xD0) b = [c.kind | p.chan, c.value & 0x7F];
+        else b = [c.kind | p.chan, c.number & 0x7F, c.value & 0x7F];
+        events.push(ev(at, 2, b));
+        endTick = Math.max(endTick, at);
+      });
+      endTick = Math.max(endTick, Math.round(p.end - offset));
+      return events;
+    });
+
+    var conductor = [ev(0, 0, metaBytes(0x03, utf8Bytes(options.title || project.name || 'GarageBand')))];
+    fromOffset(project.meters, offset).forEach(function (m) {
+      conductor.push(ev(m.tick, 1, metaBytes(0x58, [m.item.num, Math.round(Math.log(m.item.den) / Math.LN2), 24, 8])));
+    });
+    fromOffset(project.keys, offset).forEach(function (k) {
+      conductor.push(ev(k.tick, 2, metaBytes(0x59, [k.item.fifths & 0xFF, k.item.minor ? 1 : 0])));
+    });
+    fromOffset(project.tempos, offset).forEach(function (t) {
+      var us = Math.max(1, Math.min(0xFFFFFF, Math.round(60000000 / t.item.bpm)));
+      conductor.push(ev(t.tick, 3, metaBytes(0x51, [(us >> 16) & 0xFF, (us >> 8) & 0xFF, us & 0xFF])));
+    });
+
+    var chunks;
+    if (options.format === 0) {
+      var merged = conductor.slice();
+      trackEvents.forEach(function (events) { events.slice(1).forEach(function (e) { merged.push(e); }); });
+      merged.push(ev(endTick, 9, []));
+      chunks = [trackChunk(merged)];
+    } else {
+      conductor.push(ev(endTick, 9, []));
+      chunks = [trackChunk(conductor)].concat(trackEvents.map(function (events) {
+        events.push(ev(endTick, 9, []));
+        return trackChunk(events);
+      }));
+    }
+    var header = [0x4D, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, options.format === 0 ? 0 : 1,
+      (chunks.length >> 8) & 0xFF, chunks.length & 0xFF, (PPQ >> 8) & 0xFF, PPQ & 0xFF];
+    var total = header.length;
+    chunks.forEach(function (c) { total += c.length; });
+    var out = new Uint8Array(total), at = 0;
+    out.set(header, at); at += header.length;
+    chunks.forEach(function (c) { out.set(c, at); at += c.length; });
+    return out;
+  }
+
+  // Tick of the bar line at or before `tick`, following the meter map.
+  function barStartAtOrBefore(meters, tick) {
+    var list = meters && meters.length ? meters : [{ tick: 0, num: 4, den: 4 }];
+    var at = 0;
+    for (var i = 0; i < list.length; i++) {
+      var barLen = list[i].num * PPQ * 4 / list[i].den;
+      var next = i + 1 < list.length ? list[i + 1].tick : Infinity;
+      at = Math.max(at, list[i].tick);
+      if (tick < next) return at + Math.floor((tick - at) / barLen) * barLen;
+      at += Math.ceil((next - at) / barLen) * barLen;
+    }
+    return 0;
+  }
+
+  var api = {
+    PPQ: PPQ, extractSong: extractSong, parseChunks: parseChunks, decodeProject: decodeProject,
+    buildMidi: buildMidi, barStartAtOrBefore: barStartAtOrBefore,
+    _internal: { splitEvents: splitEvents, decodeLink: decodeLink, decodeNote: decodeNote, describeSequence: describeSequence, songLength: songLength }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.GB2MIDI = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+/*
+ * Getting at ProjectData: a picked .band folder, a zipped .band, a dropped folder,
+ * or the ProjectData / projectData file itself. Also a tiny ZIP writer for saving.
+ */
+(function (root) {
+  'use strict';
+
+  var dec = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8') : null;
+  function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+  function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+  function u64(b, o) { return u32(b, o) + u32(b, o + 4) * 4294967296; }
+
+  function readBytes(blob, start, end) {
+    var part = blob.slice(start, end);
+    if (part.arrayBuffer) return part.arrayBuffer().then(function (b) { return new Uint8Array(b); });
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(new Uint8Array(r.result)); };
+      r.onerror = function () { reject(r.error); };
+      r.readAsArrayBuffer(part);
+    });
+  }
+
+  // Mac: <name>.band/Alternatives/000/ProjectData ; iPhone/iPad: <name>.band/projectData
+  function isProjectData(path) {
+    var parts = path.replace(/\\/g, '/').split('/');
+    if (!/^projectdata$/i.test(parts[parts.length - 1])) return false;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (/^(__MACOSX|Project File Backups|Autosave.*|Backups?)$/i.test(parts[i])) return false;
+    }
+    return true;
+  }
+  function projectName(path) {
+    var parts = path.replace(/\\/g, '/').split('/');
+    for (var i = parts.length - 2; i >= 0; i--) {
+      var m = /^(.*)\.(band|logicx)$/i.exec(parts[i]);
+      if (m && m[1]) return m[1];
+    }
+    return '';
+  }
+  function alternative(path) {
+    var m = /Alternatives\/(\d+)\/ProjectData$/i.exec(path.replace(/\\/g, '/'));
+    return m ? m[1] : '';
+  }
+
+  // ------------------------------------------------------------ ZIP reading
+  function zipDirectory(blob) {
+    var size = blob.size, tailStart = Math.max(0, size - 65557);
+    return readBytes(blob, tailStart, size).then(function (tail) {
+      var eocd = -1;
+      for (var i = tail.length - 22; i >= 0; i--) {
+        if (tail[i] === 0x50 && tail[i + 1] === 0x4B && tail[i + 2] === 0x05 && tail[i + 3] === 0x06) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('zip-no-directory');
+      var count = u16(tail, eocd + 10), cdSize = u32(tail, eocd + 12), cdOffset = u32(tail, eocd + 16);
+      var zip64 = Promise.resolve();
+      if (cdOffset === 0xFFFFFFFF || cdSize === 0xFFFFFFFF || count === 0xFFFF) {
+        var loc = eocd - 20;
+        if (loc >= 0 && u32(tail, loc) === 0x07064B50) {
+          var recOffset = u64(tail, loc + 8);
+          zip64 = readBytes(blob, recOffset, recOffset + 56).then(function (rec) {
+            if (u32(rec, 0) !== 0x06064B50) throw new Error('zip64');
+            count = u64(rec, 32); cdSize = u64(rec, 40); cdOffset = u64(rec, 48);
+          });
+        }
+      }
+      return zip64.then(function () { return readBytes(blob, cdOffset, cdOffset + cdSize); }).then(function (cd) {
+        var entries = [], at = 0;
+        while (at + 46 <= cd.length && u32(cd, at) === 0x02014B50) {
+          var flags = u16(cd, at + 8), method = u16(cd, at + 10);
+          var csize = u32(cd, at + 20), usize = u32(cd, at + 24);
+          var nlen = u16(cd, at + 28), xlen = u16(cd, at + 30), clen = u16(cd, at + 32);
+          var offset = u32(cd, at + 42);
+          var nameBytes = cd.subarray(at + 46, at + 46 + nlen);
+          var name = dec ? dec.decode(nameBytes) : String.fromCharCode.apply(null, nameBytes);
+          // ZIP64 extra field holds the real sizes/offset when the 32-bit ones are saturated
+          var x = at + 46 + nlen, xend = x + xlen;
+          while (x + 4 <= xend) {
+            var id = u16(cd, x), len = u16(cd, x + 2), d = x + 4;
+            if (id === 0x0001) {
+              if (usize === 0xFFFFFFFF) { usize = u64(cd, d); d += 8; }
+              if (csize === 0xFFFFFFFF) { csize = u64(cd, d); d += 8; }
+              if (offset === 0xFFFFFFFF) { offset = u64(cd, d); }
+            }
+            x += 4 + len;
+          }
+          entries.push({ name: name, method: method, csize: csize, usize: usize, offset: offset, flags: flags });
+          at += 46 + nlen + xlen + clen;
+        }
+        return entries;
+      });
+    });
+  }
+
+  function inflateRaw(bytes) {
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('no-inflate'));
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+
+  function zipEntry(blob, entry) {
+    if (entry.flags & 1) return Promise.reject(new Error('zip-encrypted'));
+    return readBytes(blob, entry.offset, entry.offset + 30).then(function (h) {
+      if (u32(h, 0) !== 0x04034B50) throw new Error('zip-bad-entry');
+      var start = entry.offset + 30 + u16(h, 26) + u16(h, 28);
+      return readBytes(blob, start, start + entry.csize);
+    }).then(function (data) {
+      if (entry.method === 0) return data;
+      if (entry.method === 8) return inflateRaw(data);
+      throw new Error('zip-method');
+    });
+  }
+
+  // ------------------------------------------------------------ candidates
+  // A candidate: { name, path, alt, load: () => Promise<Uint8Array> }
+  function isZip(head) { return head[0] === 0x50 && head[1] === 0x4B && (head[2] === 0x03 || head[2] === 0x05); }
+
+  function fromFile(file, path) {
+    path = path || file.webkitRelativePath || file.name || '';
+    return readBytes(file, 0, 4).then(function (head) {
+      if (!isZip(head)) {
+        return [{ name: projectName(path) || stripExt(file.name || ''), path: path, alt: alternative(path),
+          load: function () { return readBytes(file, 0, file.size); } }];
+      }
+      return zipDirectory(file).then(function (entries) {
+        var hits = entries.filter(function (e) { return isProjectData(e.name) && e.usize > 0; });
+        return hits.map(function (e) {
+          return { name: projectName(e.name) || stripExt(file.name || ''), path: e.name, alt: alternative(e.name),
+            load: function () { return zipEntry(file, e); } };
+        });
+      });
+    });
+  }
+
+  function stripExt(name) { return name.replace(/\.(zip)$/i, '').replace(/\.(band|logicx)$/i, ''); }
+
+  // list: [{ path, file }] from a folder picker or a drop
+  function fromList(list) {
+    var direct = list.filter(function (x) { return isProjectData(x.path); });
+    var zips = list.filter(function (x) { return /\.(zip|band)$/i.test(x.path) && !isProjectData(x.path); });
+    var out = direct.map(function (x) {
+      return { name: projectName(x.path) || '', path: x.path, alt: alternative(x.path),
+        load: function () { return readBytes(x.file, 0, x.file.size); } };
+    });
+    return Promise.all(zips.map(function (z) { return fromFile(z.file, z.path).catch(function () { return []; }); }))
+      .then(function (more) { more.forEach(function (m) { out = out.concat(m); }); return sortCandidates(out); });
+  }
+
+  function sortCandidates(list) {
+    return list.sort(function (a, b) { return (a.name || '').localeCompare(b.name || '') || (a.alt || '').localeCompare(b.alt || ''); });
+  }
+
+  // Walks dropped items; only ProjectData files and zips are opened.
+  var SKIP_DIRS = /^(Media|Audio Files|Freeze Files|Bounces|Samples|Movie Files|Output|Undo Data|Project File Backups|Resources|__MACOSX)$/i;
+  function fromDataTransfer(dt) {
+    var items = dt.items ? Array.prototype.slice.call(dt.items) : [];
+    var entries = items.map(function (it) { return it.kind === 'file' && it.webkitGetAsEntry ? it.webkitGetAsEntry() : null; });
+    if (!entries.some(Boolean)) {
+      return fromList(Array.prototype.slice.call(dt.files || []).map(function (f) { return { path: f.name, file: f }; }));
+    }
+    var found = [], reads = 0;
+    function walk(entry, prefix, depth) {
+      if (!entry || reads > 20000) return Promise.resolve();
+      var path = prefix + entry.name;
+      if (entry.isFile) {
+        if (!isProjectData(path) && !/\.(zip|band)$/i.test(path) && depth > 0) return Promise.resolve();
+        return new Promise(function (resolve) {
+          entry.file(function (f) { found.push({ path: path, file: f }); resolve(); }, function () { resolve(); });
+        });
+      }
+      if (!entry.isDirectory || depth > 8 || (depth > 0 && SKIP_DIRS.test(entry.name))) return Promise.resolve();
+      var reader = entry.createReader();
+      function next() {
+        return new Promise(function (resolve) { reader.readEntries(resolve, function () { resolve([]); }); })
+          .then(function (batch) {
+            if (!batch.length) return;
+            reads += batch.length;
+            return batch.reduce(function (p, e) { return p.then(function () { return walk(e, path + '/', depth + 1); }); }, Promise.resolve()).then(next);
+          });
+      }
+      return next();
+    }
+    return entries.reduce(function (p, e) { return p.then(function () { return walk(e, '', 0); }); }, Promise.resolve())
+      .then(function () { return fromList(found); });
+  }
+
+  // ------------------------------------------------------------ ZIP writing (stored)
+  var CRC = null;
+  function crc32(data) {
+    if (!CRC) {
+      CRC = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < data.length; i++) crc = CRC[(crc ^ data[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dosTime(d) {
+    return { time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1),
+      date: ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() };
+  }
+  // files: [{ name, data: Uint8Array }]
+  function zipStore(files, now) {
+    var enc = new TextEncoder(), t = dosTime(now || new Date()), parts = [], central = [], offset = 0;
+    function le(n, size) { var a = []; for (var i = 0; i < size; i++) a.push((n >>> (8 * i)) & 0xFF); return a; }
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+      var common = [].concat(le(20, 2), le(0x0800, 2), le(0, 2), le(t.time, 2), le(t.date, 2), le(crc, 4), le(size, 4), le(size, 4), le(name.length, 2), le(0, 2));
+      var local = new Uint8Array([].concat(le(0x04034B50, 4), common));
+      parts.push(local, name, f.data);
+      central.push(new Uint8Array([].concat(le(0x02014B50, 4), le(20, 2), common, le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(offset, 4))), name);
+      offset += local.length + name.length + size;
+    });
+    var cdSize = central.reduce(function (a, b) { return a + b.length; }, 0);
+    var end = new Uint8Array([].concat(le(0x06054B50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdSize, 4), le(offset, 4), le(0, 2)));
+    var all = parts.concat(central, [end]), total = all.reduce(function (a, b) { return a + b.length; }, 0);
+    var out = new Uint8Array(total), at = 0;
+    all.forEach(function (p) { out.set(p, at); at += p.length; });
+    return out;
+  }
+
+  var api = { fromFile: fromFile, fromList: fromList, fromDataTransfer: fromDataTransfer, zipStore: zipStore, crc32: crc32,
+    _internal: { isProjectData: isProjectData, projectName: projectName, zipDirectory: zipDirectory, zipEntry: zipEntry } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.GBInput = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const G = self.GB2MIDI, I = self.GBInput;
+const COLORS = ['#3ccf6c', '#35b9d3', '#e8c547', '#a986f5', '#f2739f', '#f39250', '#a5d955', '#6aa6f5'];
+const PEDAL = 64;
+const state = { project: null, name: '', sample: true, selected: [] };
+const isTouchApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let downloadsPromise = null;
+function getDownloads() {
+  if (!downloadsPromise && self.claude && typeof self.claude.use === 'function') {
+    downloadsPromise = Promise.resolve().then(() => self.claude.use('downloads')).catch(() => null);
+  }
+  return downloadsPromise;
+}
+getDownloads();
+
+/* ---------- example song: opening of Bach's Prelude in C, BWV 846 (public domain) ---------- */
+function exampleProject() {
+  const bars = [[60, 64, 67, 72, 76], [60, 62, 69, 74, 77], [59, 62, 67, 74, 77], [60, 64, 67, 72, 76]];
+  const notes = [], controls = [];
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  bars.forEach((p, b) => {
+    for (let half = 0; half < 2; half++) {
+      const t = b * 3840 + half * 1920;
+      notes.push({ tick: t, dur: 1900, pitch: p[0], vel: 72, release: 64 });
+      notes.push({ tick: t + 240, dur: 1660, pitch: p[1], vel: 60, release: 64 });
+      [2, 3, 4, 2, 3, 4].forEach((k, i) => notes.push({ tick: t + 480 + i * 240 + Math.round(rnd() * 14), dur: 220, pitch: p[k], vel: 54 + Math.round(rnd() * 16), release: 64 }));
+    }
+    controls.push({ tick: b * 3840 + 30, kind: 0xB0, number: PEDAL, value: 127 });
+    controls.push({ tick: b * 3840 + 3800, kind: 0xB0, number: PEDAL, value: 0 });
+  });
+  return {
+    name: '예시 · 바흐 평균율 1권 1번 전주곡',
+    tempos: [{ tick: 0, bpm: 70 }], meters: [{ tick: 0, num: 4, den: 4 }], keys: [{ tick: 0, fifths: 0, minor: false }],
+    tracks: [{ row: 1, name: '피아노', regions: [{ name: '전주곡', start: 0, length: 15360, looped: false, muted: false, transpose: 0, velocity: 0, delay: 0, quantize: 0, notes, controls, sourceNotes: notes.length }] }],
+    stats: { regions: 1, emptyRegions: 0, folders: 0, missing: 0 }, warnings: []
+  };
+}
+
+/* ---------- time ---------- */
+function timeMap(project) {
+  const list = project.tempos.length ? project.tempos : [{ tick: 0, bpm: 120 }];
+  const segs = [];
+  list.forEach((t, i) => {
+    const spt = 60 / (t.bpm * G.PPQ);
+    const sec = i ? segs[i - 1].sec + (t.tick - segs[i - 1].tick) * segs[i - 1].spt : 0;
+    segs.push({ tick: t.tick, sec, spt });
+  });
+  const find = (key, v) => { let s = segs[0]; for (const x of segs) { if (x[key] <= v) s = x; else break; } return s; };
+  return {
+    sec: (tick) => { const s = find('tick', tick); return Math.max(0, s.sec + (tick - s.tick) * s.spt); },
+    tick: (sec) => { const s = find('sec', sec); return s.tick + (sec - s.sec) / s.spt; }
+  };
+}
+function clock(sec) { const s = Math.max(0, Math.round(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+/* ---------- what each track holds ---------- */
+function trackInfo(t, includeMuted) {
+  let notes = 0, pedal = 0, regions = 0, muted = 0, lo = 127, hi = 0, end = 0;
+  t.regions.forEach((r) => {
+    regions++;
+    if (r.muted) muted++;
+    end = Math.max(end, r.start + r.length);
+    if (r.muted && !includeMuted) return;
+    r.notes.forEach((n) => { notes++; const p = n.pitch + (r.transpose || 0); lo = Math.min(lo, p); hi = Math.max(hi, p); });
+    let down = false;
+    r.controls.filter((c) => c.kind === 0xB0 && c.number === PEDAL).sort((a, b) => a.tick - b.tick).forEach((c) => {
+      if (c.value >= 64 && !down) { pedal++; down = true; } else if (c.value < 64) down = false;
+    });
+  });
+  return { notes, pedal, regions, muted, lo, hi, end };
+}
+function projectEnd(p) {
+  let end = 3840;
+  p.tracks.forEach((t) => t.regions.forEach((r) => {
+    end = Math.max(end, r.start + r.length);
+    r.notes.forEach((n) => { end = Math.max(end, n.tick + n.dur); });
+  }));
+  return end;
+}
+function barTicks(meters, end) {
+  const out = [], list = meters.length ? meters : [{ tick: 0, num: 4, den: 4 }];
+  let at = 0, i = 0;
+  while (at <= end && out.length < 5000) {
+    while (i + 1 < list.length && list[i + 1].tick <= at) i++;
+    out.push(at);
+    at += list[i].num * G.PPQ * 4 / list[i].den;
+  }
+  return out;
+}
+
+/* ---------- drawing ---------- */
+const fig = $('fig'), roll = $('roll'), head = $('head');
+let layout = null;
+function sizeCanvas(c) {
+  const dpr = Math.min(self.devicePixelRatio || 1, 2), W = fig.clientWidth, H = fig.clientHeight;
+  c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W, H };
+}
+function drawRoll() {
+  const { ctx, W, H } = sizeCanvas(roll);
+  const p = state.project;
+  layout = null;
+  if (!p) return;
+  const tracks = p.tracks, end = projectEnd(p), RULER = 24, PAD = 10;
+  const x = (tick) => PAD + (tick / end) * (W - PAD * 2);
+  ctx.font = '12px "IBM Plex Sans KR", -apple-system, sans-serif';
+  ctx.textBaseline = 'middle';
+  const bars = barTicks(p.meters, end);
+  let step = 1;
+  while (bars.length > 1 && (x(bars[Math.min(step, bars.length - 1)]) - x(0)) < 46 && step < bars.length) step *= 2;
+  bars.forEach((b, i) => {
+    ctx.fillStyle = i % step === 0 ? 'rgba(255,255,255,.10)' : 'rgba(255,255,255,.04)';
+    ctx.fillRect(Math.round(x(b)), RULER, 1, H - RULER);
+    if (i % step === 0 && x(b) < W - 24) { ctx.fillStyle = '#8f9a92'; ctx.fillText(String(i + 1), x(b) + 4, RULER / 2 + 1); }
+  });
+  if (!tracks.length) return;
+  const laneH = (H - RULER) / tracks.length;
+  layout = { x, RULER, end };
+  tracks.forEach((t, ti) => {
+    const y0 = RULER + ti * laneH, on = state.selected[ti], color = COLORS[ti % COLORS.length];
+    const info = trackInfo(t, true);
+    const lo = info.notes ? info.lo - 1 : 48, hi = info.notes ? info.hi + 1 : 72;
+    const top = y0 + (laneH > 70 ? 26 : 6), bottom = y0 + laneH - 9;
+    const nh = Math.max(1.2, Math.min(7, (bottom - top) / (hi - lo + 1)));
+    const y = (pitch) => bottom - (pitch - lo + 1) * ((bottom - top) / (hi - lo + 1));
+    ctx.globalAlpha = on ? 1 : 0.3;
+    if (ti) { ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(0, Math.round(y0), W, 1); }
+    t.regions.forEach((r) => {
+      const rx = x(r.start), rw = Math.max(2, x(r.start + r.length) - rx), c = r.muted ? '#7d857f' : color;
+      ctx.fillStyle = c + '26'; ctx.strokeStyle = c + '8c';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(rx, y0 + 3, rw, laneH - 6, 5) : ctx.rect(rx, y0 + 3, rw, laneH - 6); ctx.fill(); ctx.stroke();
+      r.notes.forEach((n) => {
+        const pitch = n.pitch + (r.transpose || 0);
+        ctx.fillStyle = c; ctx.globalAlpha = (on ? 1 : 0.3) * (r.muted ? 0.5 : 0.45 + 0.55 * n.vel / 127);
+        ctx.fillRect(x(n.tick), y(pitch) + (bottom - top) / (hi - lo + 1) / 2 - nh / 2, Math.max(1.5, x(n.tick + n.dur) - x(n.tick) - 0.5), nh);
+      });
+      ctx.globalAlpha = on ? 1 : 0.3;
+      let down = null;
+      const pedal = r.controls.filter((c2) => c2.kind === 0xB0 && c2.number === PEDAL).sort((a, b) => a.tick - b.tick);
+      ctx.fillStyle = 'rgba(255,255,255,.55)';
+      pedal.forEach((c2) => {
+        if (c2.value >= 64 && down === null) down = c2.tick;
+        else if (c2.value < 64 && down !== null) { ctx.fillRect(x(down), y0 + laneH - 7, Math.max(1, x(c2.tick) - x(down) - 1), 3); down = null; }
+      });
+      if (down !== null) ctx.fillRect(x(down), y0 + laneH - 7, Math.max(1, x(r.start + r.length) - x(down)), 3);
+    });
+    if (laneH > 34) {
+      const label = t.name.length > 28 ? t.name.slice(0, 27) + '…' : t.name;
+      ctx.font = '600 13px "IBM Plex Sans KR", -apple-system, sans-serif';
+      const w = ctx.measureText(label).width + 16;
+      ctx.globalAlpha = on ? 1 : 0.55;
+      ctx.fillStyle = 'rgba(16,18,17,.82)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(PAD + 2, y0 + 6, w, 20, 6) : ctx.rect(PAD + 2, y0 + 6, w, 20); ctx.fill();
+      ctx.fillStyle = color; ctx.fillText(label, PAD + 10, y0 + 16.5);
+      ctx.font = '12px "IBM Plex Sans KR", -apple-system, sans-serif';
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+function drawHead(tick) {
+  const { ctx, H } = sizeCanvas(head);
+  if (!layout || tick == null) return;
+  const px = Math.round(layout.x(Math.min(tick, layout.end)));
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(px, layout.RULER - 6, 2, H - layout.RULER + 6);
+  ctx.beginPath(); ctx.moveTo(px - 5, layout.RULER - 10); ctx.lineTo(px + 7, layout.RULER - 10); ctx.lineTo(px + 1, layout.RULER - 2); ctx.fill();
+}
+const ro = new ResizeObserver(() => { drawRoll(); drawHead(player.tick); });
+ro.observe(fig);
+
+/* ---------- page state ---------- */
+function setMsg(text, err) { const m = $('msg'); m.textContent = text || ''; m.className = err ? 'err' : ''; }
+function options() {
+  return {
+    controls: $('optCtl').checked, includeMuted: $('optMuted').checked, fromFirstBar: $('optTrim').checked,
+    format: $('fmt0').checked ? 0 : 1,
+    tracks: state.selected.map((on, i) => (on ? i : -1)).filter((i) => i >= 0)
+  };
+}
+function renderFacts() {
+  const p = state.project, o = options(), tm = timeMap(p);
+  let notes = 0, pedal = 0, regions = 0, end = 0;
+  o.tracks.forEach((i) => { const info = trackInfo(p.tracks[i], o.includeMuted); notes += info.notes; pedal += info.pedal; regions += info.regions; });
+  p.tracks.forEach((t) => { end = Math.max(end, trackInfo(t, true).end); });
+  const bpms = p.tempos.map((t) => t.bpm), lo = Math.min(...bpms), hi = Math.max(...bpms);
+  const tempo = lo === hi ? fmtBpm(lo) : fmtBpm(p.tempos[0].bpm) + ' (' + fmtBpm(lo) + '–' + fmtBpm(hi) + ')';
+  const m = p.meters[0] || { num: 4, den: 4 };
+  const parts = [['템포', tempo], ['박자', m.num + '/' + m.den + (p.meters.length > 1 ? ' 외' : '')], ['트랙', o.tracks.length + '/' + p.tracks.length],
+    ['리전', regions], ['노트', notes.toLocaleString('ko-KR')]].concat(pedal ? [['페달', pedal.toLocaleString('ko-KR') + '번']] : [], [['길이', clock(tm.sec(end))]]);
+  const f = $('facts'); f.textContent = '';
+  parts.forEach(([k, v], i) => { if (i) f.append(' · '); f.append(k + ' '); const b = document.createElement('b'); b.textContent = v; f.append(b); });
+  const save = $('save');
+  save.disabled = !notes && !pedal;
+  save.textContent = notes ? 'MIDI 파일 저장 · 노트 ' + notes.toLocaleString('ko-KR') + '개' : 'MIDI 파일 저장';
+}
+function fmtBpm(v) { return (Math.round(v * 100) / 100).toString(); }
+function renderTracks() {
+  const p = state.project, ul = $('tracks');
+  ul.textContent = '';
+  p.tracks.forEach((t, i) => {
+    const info = trackInfo(t, true);
+    const li = document.createElement('li'), label = document.createElement('label');
+    const box = document.createElement('input'); box.type = 'checkbox'; box.id = 'trk' + i; box.checked = state.selected[i];
+    box.addEventListener('change', () => { state.selected[i] = box.checked; stopPlayer(); drawRoll(); renderFacts(); });
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = COLORS[i % COLORS.length];
+    const name = document.createElement('span'); name.className = 'tn'; name.textContent = t.name;
+    const meta = document.createElement('span'); meta.className = 'tm';
+    meta.textContent = '리전 ' + info.regions + (info.muted ? ' (음소거 ' + info.muted + ')' : '') + ' · 노트 ' + info.notes.toLocaleString('ko-KR') + (info.pedal ? ' · 페달 ' + info.pedal + '번' : '');
+    label.append(box, sw, name, meta); li.append(label); ul.append(li);
+  });
+  const n = $('notes'), msgs = [];
+  if (!p.tracks.length) msgs.push('이 프로젝트에는 MIDI 노트가 있는 트랙이 없어요. 오디오로 녹음한 트랙이나 드러머 리전은 MIDI로 바꿀 수 없어요.');
+  if (p.stats && p.stats.emptyRegions) msgs.push('노트가 없는 리전 ' + p.stats.emptyRegions + '개(드러머 리전 등)는 건너뛰었어요.');
+  n.hidden = !msgs.length; n.textContent = msgs.join(' ');
+}
+function setProject(project, name, sample) {
+  stopPlayer();
+  state.project = project; state.name = name; state.sample = sample;
+  state.selected = project.tracks.map((t) => trackInfo(t, false).notes > 0 || trackInfo(t, false).pedal > 0);
+  if (!state.selected.some(Boolean)) state.selected = project.tracks.map(() => true);
+  $('projName').textContent = name;
+  $('sampleNote').hidden = !sample;
+  const lanes = Math.max(1, project.tracks.length);
+  fig.style.height = Math.round(Math.min(620, Math.max(innerWidth < 700 ? 260 : 320, 24 + lanes * (lanes > 4 ? 64 : 96)))) + 'px';
+  renderTracks(); renderFacts(); drawRoll(); drawHead(null);
+}
+
+/* ---------- reading what the person gives us ---------- */
+const ERRORS = {
+  'empty': '이 .band는 폴더 형태라 파일 선택으로는 읽히지 않았어요. 이 창으로 끌어다 놓거나, Finder에서 압축한 .zip을 골라 주세요.',
+  'not-found': '이 안에서 가라지밴드 프로젝트 데이터를 찾지 못했어요. .band 파일이나 그 파일을 압축한 .zip을 넣어 주세요.',
+  'not-project': '가라지밴드 프로젝트 파일이 아닌 것 같아요. .band 파일이나 그 파일을 압축한 .zip을 넣어 주세요.',
+  'no-inflate': '이 브라우저는 압축 파일을 풀 수 없어요. 브라우저를 업데이트하거나 압축을 푼 .band를 넣어 주세요.',
+  'zip-encrypted': '암호가 걸린 압축 파일은 열 수 없어요.',
+  'decode': '프로젝트를 읽다가 문제가 생겼어요. 이 버전의 가라지밴드 파일은 아직 제대로 읽지 못하는 것 같아요.'
+};
+function fail(e) {
+  console.warn(e);
+  const key = e && e.message;
+  setMsg(ERRORS[key] || (e && e.name === 'NotReadableError' ? ERRORS.empty : '파일을 읽지 못했어요. .band 파일이나 그 파일을 압축한 .zip을 넣어 주세요.'), true);
+}
+function niceName(c, project) {
+  const raw = (c.name && !/^projectdata$/i.test(c.name) ? c.name : '') || project.name || 'GarageBand 프로젝트';
+  return raw + (c.alt && c.alt !== '000' ? ' (대안 ' + c.alt + ')' : '');
+}
+async function openCandidate(c) {
+  $('choose').hidden = true;
+  setMsg('읽는 중…');
+  let bytes;
+  try { bytes = await c.load(); } catch (e) { return fail(e); }
+  if (!bytes || !bytes.length) return fail(new Error('empty'));
+  const found = G.extractSong(bytes);
+  if (!found) return fail(new Error('not-project'));
+  let project;
+  try { project = G.decodeProject(found.song); } catch (e) { console.warn(e); return fail(new Error('decode')); }
+  setProject(project, niceName(c, project), false);
+  const notes = project.tracks.reduce((a, t) => a + trackInfo(t, true).notes, 0);
+  setMsg(notes ? '읽었어요. 트랙을 확인하고 저장하세요.' : '읽었지만 MIDI 노트가 없어요.', !notes);
+}
+async function handle(promise) {
+  stopPlayer();
+  setMsg('찾는 중…');
+  let list;
+  try { list = await promise; } catch (e) { return fail(e); }
+  if (!list.length) return fail(new Error('not-found'));
+  if (list.length === 1) return openCandidate(list[0]);
+  setMsg('');
+  $('chooseTitle').textContent = '프로젝트 ' + list.length + '개를 찾았어요. 바꿀 곡을 고르세요.';
+  const box = $('chooseList'); box.textContent = '';
+  list.slice(0, 200).forEach((c) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = (c.name || c.path) + (c.alt && c.alt !== '000' ? ' (대안 ' + c.alt + ')' : '');
+    b.addEventListener('click', () => openCandidate(c));
+    box.append(b);
+  });
+  $('choose').hidden = false;
+}
+$('pickFile').addEventListener('click', () => $('fileIn').click());
+$('pickFolder').addEventListener('click', () => $('dirIn').click());
+$('fileIn').addEventListener('change', (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  if (!f.size) return fail(new Error('empty'));
+  handle(I.fromFile(f));
+});
+$('dirIn').addEventListener('change', (e) => {
+  const files = Array.from(e.target.files || []); e.target.value = '';
+  handle(I.fromList(files.map((f) => ({ path: f.webkitRelativePath || f.name, file: f }))));
+});
+if (isTouchApple) { $('pickFolder').hidden = true; $('hint').textContent = '파일 앱에서 가라지밴드 곡(.band)을 고르세요.'; }
+let dragDepth = 0;
+addEventListener('dragenter', (e) => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) { dragDepth++; $('drop').classList.add('on'); } });
+addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('drop').classList.remove('on'); });
+addEventListener('dragover', (e) => { e.preventDefault(); });
+addEventListener('drop', (e) => {
+  e.preventDefault(); dragDepth = 0; $('drop').classList.remove('on');
+  if (e.dataTransfer) handle(I.fromDataTransfer(e.dataTransfer));
+});
+
+/* ---------- saving ---------- */
+function safeName(s) { return (s || '').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'GarageBand'; }
+function buildFiles() {
+  const o = options(), p = state.project, base = safeName(state.name);
+  const files = [{ name: base + '.mid', data: G.buildMidi(p, Object.assign({ title: state.name }, o)) }];
+  if ($('optSplit').checked && o.tracks.length > 1) {
+    const used = {};
+    o.tracks.forEach((i) => {
+      let n = base + ' - ' + safeName(p.tracks[i].name);
+      used[n] = (used[n] || 0) + 1;
+      if (used[n] > 1) n += ' ' + used[n];
+      files.push({ name: n + '.mid', data: G.buildMidi(p, Object.assign({}, o, { tracks: [i], title: p.tracks[i].name })) });
+    });
+  }
+  return { base, files };
+}
+$('save').addEventListener('click', async () => {
+  if (!state.project) return;
+  const { base, files } = buildFiles();
+  const note = $('saveNote');
+  const pending = getDownloads();
+  if (!pending) {
+    // opened as a plain page: the browser can save the .mid directly
+    const single = files.length === 1;
+    const blob = new Blob([single ? files[0].data : I.zipStore(files)], { type: single ? 'audio/midi' : 'application/zip' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = single ? files[0].name : base + '.zip';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    note.textContent = a.download + ' 파일을 저장했어요.';
+    return;
+  }
+  const downloads = await pending;
+  if (!downloads) { note.textContent = '이 화면에서는 파일을 저장할 수 없어요. 컴퓨터의 브라우저에서 이 페이지를 열어 주세요.'; return; }
+  try {
+    await downloads.save({ filename: base + '.zip', data: I.zipStore(files) });
+    note.textContent = base + '.zip을 저장했어요. 열면 ' + files.map((f) => f.name).join(', ') + (files.length > 1 ? ' 파일이' : ' 파일이') + ' 들어 있어요.';
+  } catch (e) {
+    const code = e && e.code;
+    note.textContent = code === 'declined' ? '저장을 취소했어요.'
+      : code === 'rate_limited' ? '저장 창이 이미 열려 있어요. 잠시 뒤 다시 눌러 주세요.'
+      : code === 'host_unavailable' ? '이 앱에서는 파일을 저장할 수 없어요. 브라우저나 컴퓨터에서 이 페이지를 열어 주세요.'
+      : '저장하지 못했어요. 브라우저에서 이 페이지를 열어 다시 시도해 주세요.';
+  }
+});
+['optCtl', 'optMuted', 'optTrim', 'fmt0', 'fmt1'].forEach((id) => $(id).addEventListener('change', () => { stopPlayer(); renderFacts(); drawRoll(); }));
+
+/* ---------- listening ---------- */
+const player = { ctx: null, playing: false, tick: null };
+function schedule(p, o) {
+  const tm = timeMap(p), list = [];
+  o.tracks.forEach((ti) => {
+    const t = p.tracks[ti];
+    t.regions.forEach((r) => {
+      if (r.muted && !o.includeMuted) return;
+      const pedal = o.controls ? r.controls.filter((c) => c.kind === 0xB0 && c.number === PEDAL).sort((a, b) => a.tick - b.tick) : [];
+      const release = (endTick) => {
+        let down = false;
+        for (const c of pedal) { if (c.tick > endTick) { if (down && c.value < 64) return c.tick; continue; } down = c.value >= 64; }
+        return down ? r.start + r.length : endTick;
+      };
+      r.notes.forEach((n) => {
+        const pitch = n.pitch + (r.transpose || 0), vel = Math.max(1, Math.min(127, n.vel + (r.velocity || 0)));
+        list.push({ t0: tm.sec(n.tick), t1: tm.sec(Math.max(n.tick + n.dur, release(n.tick + n.dur))), pitch, vel });
+      });
+    });
+  });
+  return list.sort((a, b) => a.t0 - b.t0);
+}
+function voice(ctx, out, t0, t1, pitch, vel) {
+  const f = 440 * Math.pow(2, (pitch - 69) / 12), g = ctx.createGain(), peak = 0.03 + 0.17 * Math.pow(vel / 127, 1.5);
+  const decay = Math.max(0.35, 1.9 - (pitch - 40) * 0.022);
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(peak, t0 + 0.006);
+  g.gain.setTargetAtTime(0, t0 + 0.006, decay);
+  g.gain.setTargetAtTime(0, Math.max(t1, t0 + 0.05), 0.07);
+  g.connect(out);
+  [[1, 'triangle', 1], [2, 'sine', 0.35], [3, 'sine', 0.12]].forEach(([mult, type, amp]) => {
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.type = type; o.frequency.value = f * mult; og.gain.value = amp;
+    o.connect(og); og.connect(g); o.start(t0); o.stop(Math.max(t1, t0 + 0.05) + 0.5);
+  });
+}
+function stopPlayer() {
+  if (player.ctx) { try { player.ctx.close(); } catch (e) { /* already closed */ } }
+  clearInterval(player.timer); cancelAnimationFrame(player.raf);
+  player.ctx = null; player.playing = false; player.tick = null;
+  $('play').textContent = '▶ 미리 듣기';
+  drawHead(null);
+}
+$('play').addEventListener('click', () => {
+  if (player.playing) return stopPlayer();
+  const p = state.project; if (!p) return;
+  const o = options(), notes = schedule(p, o);
+  if (!notes.length) return;
+  let ctx;
+  try { ctx = new (self.AudioContext || self.webkitAudioContext)(); } catch (e) { setMsg('이 브라우저에서는 소리를 낼 수 없어요.', true); return; }
+  const comp = ctx.createDynamicsCompressor(), master = ctx.createGain();
+  master.gain.value = 0.8; master.connect(comp); comp.connect(ctx.destination);
+  const tm = timeMap(p), startTick = o.fromFirstBar ? G.barStartAtOrBefore(p.meters, Math.min(...notes.map((n) => tm.tick(n.t0)))) : 0;
+  const offset = tm.sec(startTick), begin = ctx.currentTime + 0.12, last = Math.max(...notes.map((n) => n.t1));
+  let i = 0;
+  while (i < notes.length && notes[i].t0 < offset) i++;
+  const pump = () => {
+    const horizon = ctx.currentTime + 1.2;
+    while (i < notes.length && begin + notes[i].t0 - offset < horizon) { const n = notes[i++]; voice(ctx, master, begin + n.t0 - offset, begin + n.t1 - offset, n.pitch, n.vel); }
+  };
+  Object.assign(player, { ctx, playing: true, timer: setInterval(pump, 200) });
+  pump();
+  $('play').textContent = '■ 멈춤';
+  const frame = () => {
+    if (!player.playing || player.ctx !== ctx) return;
+    const sec = ctx.currentTime - begin + offset;
+    if (sec > last + 0.6) return stopPlayer();
+    player.tick = tm.tick(Math.max(offset, sec)); drawHead(player.tick);
+    player.raf = requestAnimationFrame(frame);
+  };
+  player.raf = requestAnimationFrame(frame);
+});
+
+setProject(exampleProject(), '예시 · 바흐 평균율 1권 1번 전주곡', true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawRoll());
+}
+</script>
+</body>
+</html>
