@@ -138,7 +138,7 @@
       <label for="fileInput">파일 첨부 (선택 · 사진 여러 장/PDF/문서)</label>
       <div class="file-box">
         <input id="fileInput" type="file" multiple />
-        <div class="file-meta" id="fileMeta">사진 여러 장도 자동 압축해 보내고, 일반 파일은 20MB까지 바로 암호화 전송해요. <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">20MB+ 대용량 파일은 여기(Drive)에 올리기 ↗</a></div>
+        <div class="file-meta" id="fileMeta">사진·PDF·문서 모두 압축 없이 원본 그대로 암호화해 보내요 (파일당 20MB까지). <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">20MB+ 대용량 파일은 여기(Drive)에 올리기 ↗</a></div>
       </div>
 
       <button type="submit" class="send-btn" id="sendBtn">지금 제일 빠른 채널로 보내기</button>
@@ -220,51 +220,7 @@
       return btoa(bin);
     }
 
-    async function imageToJpegBytes(file, maxDim, quality) {
-      let w, h, src;
-      try {
-        const bmp = await createImageBitmap(file);
-        w = bmp.width; h = bmp.height; src = bmp;
-      } catch {
-        const url = URL.createObjectURL(file);
-        try {
-          const img = await new Promise((resolve, reject) => {
-            const el = new Image();
-            el.onload = () => resolve(el);
-            el.onerror = reject;
-            el.src = url;
-          });
-          w = img.naturalWidth || img.width;
-          h = img.naturalHeight || img.height;
-          src = img;
-        } finally {
-          URL.revokeObjectURL(url);
-        }
-      }
-      if (w > maxDim || h > maxDim) {
-        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-        else { w = Math.round(w * maxDim / h); h = maxDim; }
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = w; canvas.height = h;
-      canvas.getContext("2d").drawImage(src, 0, 0, w, h);
-      return await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
-    }
-
     async function prepareFileBytes(file) {
-      const isImg = (file.type && file.type.startsWith("image/")) || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
-      if (isImg && file.size > 220 * 1024) {
-        try {
-          let blob = await imageToJpegBytes(file, 1600, 0.78);
-          if (blob && blob.size > 1024 * 1024) {
-            blob = await imageToJpegBytes(file, 1400, 0.62);
-          }
-          if (blob && blob.size < file.size) {
-            const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
-            return { bytes: new Uint8Array(await blob.arrayBuffer()), name, mime: "image/jpeg" };
-          }
-        } catch {}
-      }
       return { bytes: new Uint8Array(await file.arrayBuffer()), name: file.name, mime: file.type || "application/octet-stream" };
     }
 
@@ -290,7 +246,7 @@
 
     const fileInput = document.getElementById("fileInput");
     const fileMeta = document.getElementById("fileMeta");
-    const DEFAULT_FILE_META = '사진 여러 장도 자동 압축해 보내고, 일반 파일은 20MB까지 바로 암호화 전송해요. <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">20MB+ 대용량 파일은 여기(Drive)에 올리기 ↗</a>';
+    const DEFAULT_FILE_META = '사진·PDF·문서 모두 압축 없이 원본 그대로 암호화해 보내요 (파일당 20MB까지). <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">20MB+ 대용량 파일은 여기(Drive)에 올리기 ↗</a>';
     fileInput.addEventListener("change", () => {
       const files = Array.from(fileInput.files || []);
       if (!files.length) {
