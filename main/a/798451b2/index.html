@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기말고사 통합 공부방</title><style>
+:root{--n:#1f3a5f;--l:#dde3ea}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f8fb;color:#1c2430;line-height:1.55}
+header{background:var(--n);color:#fff;padding:18px 16px}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:14px;opacity:.9}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px 0;max-width:760px;margin:0 auto}
+.tabs button{border:1px solid var(--l);background:#fff;border-radius:18px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer;color:inherit}
+.tabs button.on{background:var(--n);color:#fff;border-color:var(--n)}
+main{max-width:760px;margin:0 auto;padding:12px 14px 60px}
+.sec{display:none}.sec.on{display:block}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--l);border-radius:12px;padding:14px 16px;margin:10px 0;transition:.15s}
+a.card:hover{border-color:var(--n);box-shadow:0 2px 10px #1f3a5f22}
+.card b{font-size:17px;color:var(--n)}.card .d{font-size:14px;color:#4a5562;margin-top:3px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.b1{background:#e6f4ea;color:#1a7f37}.b2{background:#fff3cd;color:#8a5a00}.b3{background:#e7eef8;color:#1f3a5f}
+h2{font-size:15px;color:#6b7785;margin:18px 0 4px}
+</style></head><body>
+<header><h1>📚 기말고사 통합 공부방</h1><p>역사 · 도덕 · 국어 · 과학 — 과목을 고르고 원하는 버전을 고르세요</p></header>
+<div class="tabs" id="tabs"></div>
+<main>
+<section class="sec" id="history">
+ <a class="card" href="history/index.html"><b>역사 공부방</b><span class="badge b1">추천</span><div class="d">비상교육 156~204쪽 · 안에서 모드 선택: 15분 시험지(194문항) · 30분 완성 · 학습 · 실전 · 타임어택 · 카훗 연습 · 족보 1,335문항</div></a>
+</section>
+<section class="sec" id="moral">
+ <h2>시간 없을 때</h2>
+ <a class="card" href="../cc118232/index.html"><b>도덕 1시간 완성 코스</b><span class="badge b1">추천</span><div class="d">암기 카드 112장 + 학교 대비 실전 52문항 · 타이머</div></a>
+ <a class="card" href="apps/moral_people.html"><b>도덕 인물 무한 퀴즈</b><span class="badge b2">인물</span><div class="d">교과서 인물·사상 34개(쪽수 표시, 눌러서 빼기 가능) · OX 없이 5지선다 실전형(보기 고르기·연결·옳지 않은 것·다른 하나 찾기) · 발문과 보기가 매번 바뀜</div></a>
+ <h2>제대로 다 하기</h2>
+ <a class="card" href="../42056105/index.html"><b>도덕 완벽 암기 코스</b><div class="d">노트 → 암기 카드 112장 → 족보 실전 235문항 · 단원별</div></a>
+ <a class="card" href="../06f8140d/index.html"><b>도덕 실전 학습 모드</b><div class="d">족보 학교 시험형 235문항 · 틀린 문제 반복</div></a>
+ <a class="card" href="apps/moral_learn.html"><b>도덕 처음부터 학습 모드</b><div class="d">노트 읽고 OX·개념 문제 114개 · 기초용</div></a>
+ <h2>시험지·노트</h2>
+ <a class="card" href="apps/quiz.html#moral"><b>도덕 시험지</b><div class="d">OX·객관식·개수 114문항 한 번에 풀고 채점</div></a>
+ <a class="card" href="apps/notes.html#moral"><b>도덕 정리 노트</b><div class="d">교과서 110~209쪽 + 필기</div></a>
+</section>
+<section class="sec" id="korean">
+ <a class="card" href="apps/korean_diag.html"><b>국어 개념 진단 문제</b><span class="badge b1">추천</span><div class="d">학교 시험형 5지선다 89문항 · 틀리면 풀이 + 다시 출제 · 몰랐던 개념 목록</div></a>
+ <a class="card" href="apps/quiz.html#korean"><b>국어 시험지</b><div class="d">OX·객관식·개수 101문항</div></a>
+ <a class="card" href="apps/notes.html#korean"><b>국어 정리 노트</b><div class="d">발표하기 · 음운과 한글 · 논증과 매체 + 필기</div></a>
+</section>
+<section class="sec" id="science">
+ <a class="card" href="apps/science_diag.html"><b>과학 개념 진단 + 무한 심화 문제</b><span class="badge b1">추천</span><div class="d">5지선다 74문항 · 틀리면 자세한 풀이 · 무한 심화(혼합 회로·그래프·대전·검전기·전동기·순환·호흡) · 영양소 검출·배설·소화 효소 전용 무한 문제</div></a>
+ <a class="card" href="apps/quiz.html#science"><b>과학 시험지</b><div class="d">OX·객관식·개수 150문항 (최상위 전기·자기 포함)</div></a>
+ <a class="card" href="apps/notes.html#science"><b>과학 정리 노트</b><div class="d">동물과 에너지 · 전기와 자기 + 필기 · 최상위</div></a>
+</section>
+</main>
+<script>
+const T=[['history','역사'],['moral','도덕'],['korean','국어'],['science','과학']];
+let cur='moral';try{cur=localStorage.getItem('hub-tab')||'moral'}catch(e){}
+function go(k){cur=k;try{localStorage.setItem('hub-tab',k)}catch(e){}
+ document.getElementById('tabs').innerHTML=T.map(([id,n])=>`<button class="${id==k?'on':''}" onclick="go('${id}')">${n}</button>`).join('');
+ document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==k))}
+go(cur);
+</script></body></html>
