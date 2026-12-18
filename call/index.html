@@ -135,10 +135,10 @@
       <label for="msg">할 말 / 시킬 일</label>
       <textarea id="msg" placeholder="예: 아이클라우드에서 ○○ 파일 찾아서 알려줘"></textarea>
 
-      <label for="fileInput">파일 첨부 (선택 · 사진/PDF/문서)</label>
+      <label for="fileInput">파일 첨부 (선택 · 사진 여러 장/PDF/문서)</label>
       <div class="file-box">
-        <input id="fileInput" type="file" />
-        <div class="file-meta" id="fileMeta">사진은 자동으로 용량을 줄여 빠르게 보내고, PDF·문서는 호출 암호로 암호화해 분할 전송해요 (최대 약 1.8MB).</div>
+        <input id="fileInput" type="file" multiple />
+        <div class="file-meta" id="fileMeta">사진 여러 장도 자동 압축해 보내고, 일반 파일은 20MB까지 바로 암호화 전송해요. <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">20MB+ 대용량 파일은 여기(Drive)에 올리기 ↗</a></div>
       </div>
 
       <button type="submit" class="send-btn" id="sendBtn">지금 제일 빠른 채널로 보내기</button>
@@ -220,20 +220,45 @@
       return btoa(bin);
     }
 
-    async function prepareFileBytes(file) {
-      if (file.type && file.type.startsWith("image/") && file.size > 220 * 1024) {
+    async function imageToJpegBytes(file, maxDim, quality) {
+      let w, h, src;
+      try {
+        const bmp = await createImageBitmap(file);
+        w = bmp.width; h = bmp.height; src = bmp;
+      } catch {
+        const url = URL.createObjectURL(file);
         try {
-          const bmp = await createImageBitmap(file);
-          const maxDim = 1600;
-          let w = bmp.width, h = bmp.height;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = reject;
+            el.src = url;
+          });
+          w = img.naturalWidth || img.width;
+          h = img.naturalHeight || img.height;
+          src = img;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(src, 0, 0, w, h);
+      return await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
+    }
+
+    async function prepareFileBytes(file) {
+      const isImg = (file.type && file.type.startsWith("image/")) || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
+      if (isImg && file.size > 220 * 1024) {
+        try {
+          let blob = await imageToJpegBytes(file, 1600, 0.78);
+          if (blob && blob.size > 1024 * 1024) {
+            blob = await imageToJpegBytes(file, 1400, 0.62);
           }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
-          const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
           if (blob && blob.size < file.size) {
             const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
             return { bytes: new Uint8Array(await blob.arrayBuffer()), name, mime: "image/jpeg" };
@@ -265,14 +290,19 @@
 
     const fileInput = document.getElementById("fileInput");
     const fileMeta = document.getElementById("fileMeta");
+    const DEFAULT_FILE_META = '사진 여러 장도 자동 압축해 보내고, 일반 파일은 20MB까지 바로 암호화 전송해요. <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">20MB+ 대용량 파일은 여기(Drive)에 올리기 ↗</a>';
     fileInput.addEventListener("change", () => {
-      const f = fileInput.files && fileInput.files[0];
-      if (!f) {
-        fileMeta.textContent = "사진은 자동으로 용량을 줄여 빠르게 보내고, PDF·문서는 호출 암호로 암호화해 분할 전송해요 (최대 약 1.8MB).";
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) {
+        fileMeta.innerHTML = DEFAULT_FILE_META;
         return;
       }
-      const kb = (f.size / 1024).toFixed(0);
-      fileMeta.textContent = `선택됨: ${f.name} (${kb}KB)`;
+      const totalKb = (files.reduce((s, f) => s + f.size, 0) / 1024).toFixed(0);
+      if (files.length === 1) {
+        fileMeta.textContent = `선택됨: ${files[0].name} (${totalKb}KB)`;
+      } else {
+        fileMeta.textContent = `선택됨: ${files.length}개 파일 (총 ${totalKb}KB)`;
+      }
     });
 
     function pickBestTarget() {
@@ -401,11 +431,11 @@
       const pin = pinInput.value.trim();
       const email = (document.getElementById("email").value || "").trim() || "claude642946@gmail.com";
       const msg = document.getElementById("msg").value.trim();
-      const file = fileInput.files && fileInput.files[0];
+      const files = Array.from(fileInput.files || []);
       const status = document.getElementById("status");
       const btn = document.getElementById("sendBtn");
 
-      if (!pin || (!msg && !file)) {
+      if (!pin || (!msg && !files.length)) {
         status.className = "status err";
         status.textContent = "암호와 내용(또는 첨부 파일)을 입력해 주세요.";
         return;
@@ -416,41 +446,60 @@
 
       btn.disabled = true;
       status.className = "status";
-      status.textContent = file ? "파일 준비 및 암호화 중…" : `call/${best.slug}로 보내는 중…`;
+      status.textContent = files.length ? "파일 준비 및 암호화 중…" : `call/${best.slug}로 보내는 중…`;
 
       try {
-        if (file) {
-          const prep = await prepareFileBytes(file);
-          if (prep.bytes.length > 1.8 * 1024 * 1024) {
-            status.className = "status err";
-            status.textContent = "파일이 너무 커요(1.8MB 이하 권장). 큰 파일은 피클 앱 채팅이나 iCloud로 보내 주세요.";
-            return;
-          }
-          const encFile = await encryptFileBytes(pin, prep.bytes);
-          const CHUNK_SIZE = 24000;
-          const total = Math.max(1, Math.ceil(encFile.ct.length / CHUNK_SIZE));
-          const fid = Math.random().toString(36).slice(2, 10);
-          const safeName = encodeURIComponent(prep.name);
-
-          for (let i = 0; i < total; i++) {
-            status.textContent = `call/${best.slug}로 파일 보내는 중… (${i + 1}/${total})`;
-            const part = encFile.ct.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-            let payload = `[답장 메일: ${email}]\n[FILE_CHUNK id=${fid} part=${i + 1}/${total} name=${safeName} mime=${prep.mime} salt=${encFile.salt} iv=${encFile.iv}]\n${part}`;
-            if (i === total - 1 && msg) {
-              payload += `\n[MSG]\n${msg}`;
+        if (files.length) {
+          const prepped = [];
+          for (let fi = 0; fi < files.length; fi++) {
+            status.textContent = `파일 준비 중… (${fi + 1}/${files.length})`;
+            const prep = await prepareFileBytes(files[fi]);
+            if (prep.bytes.length > 20 * 1024 * 1024) {
+              status.className = "status err";
+              status.innerHTML = `${esc(files[fi].name)} (20MB 초과)는 <a href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">Claude 파일 모음(Drive)</a>에 올린 뒤 여기엔 "드라이브에 올렸어"라고 적어 보내 주세요!`;
+              return;
             }
-            const body = new URLSearchParams();
-            body.append(ch.pin, pin);
-            body.append(ch.msg, payload);
-            await fetch(ch.form, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: body.toString()
-            });
+            prepped.push(prep);
+          }
+
+          const CHUNK_SIZE = 28000;
+          for (let fi = 0; fi < prepped.length; fi++) {
+            const prep = prepped[fi];
+            const encFile = await encryptFileBytes(pin, prep.bytes);
+            const total = Math.max(1, Math.ceil(encFile.ct.length / CHUNK_SIZE));
+            const fid = Math.random().toString(36).slice(2, 10);
+            const safeName = encodeURIComponent(prep.name);
+            const isLastFile = fi === prepped.length - 1;
+
+            const tasks = [];
+            for (let i = 0; i < total; i++) {
+              const part = encFile.ct.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+              let payload = `[답장 메일: ${email}]\n[FILE_CHUNK id=${fid} part=${i + 1}/${total} name=${safeName} mime=${prep.mime} salt=${encFile.salt} iv=${encFile.iv}]\n${part}`;
+              if (isLastFile && i === total - 1 && msg) {
+                payload += `\n[MSG]\n${msg}`;
+              }
+              tasks.push({ idx: i, payload });
+            }
+
+            const BATCH = 6;
+            for (let b = 0; b < tasks.length; b += BATCH) {
+              const slice = tasks.slice(b, b + BATCH);
+              status.textContent = `call/${best.slug}로 파일 보내는 중… (${fi + 1}/${prepped.length} · ${Math.min(b + BATCH, total)}/${total})`;
+              await Promise.all(slice.map(t => {
+                const body = new URLSearchParams();
+                body.append(ch.pin, pin);
+                body.append(ch.msg, t.payload);
+                return fetch(ch.form, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                  body: body.toString()
+                });
+              }));
+            }
           }
           fileInput.value = "";
-          fileMeta.textContent = "사진은 자동으로 용량을 줄여 빠르게 보내고, PDF·문서는 호출 암호로 암호화해 분할 전송해요 (최대 약 1.8MB).";
+          fileMeta.innerHTML = DEFAULT_FILE_META;
         } else {
           const body = new URLSearchParams();
           body.append(ch.pin, pin);
@@ -467,7 +516,7 @@
         const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
         let items = [];
         try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
-        const histText = file ? `[파일: ${file.name}] ${msg || "(파일만 전송)"}` : msg;
+        const histText = files.length ? `[파일 ${files.length}개: ${files.map(f => f.name).join(", ")}] ${msg || "(파일만 전송)"}` : msg;
         items.unshift({ sentAt: nowStr, slug: best.slug, slot: best.timeStr, text: histText });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 10)));
         renderHistory();
