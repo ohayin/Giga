@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>아인님 통합 메인</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --fill: #f0f2f5;
+      --text: #111317;
+      --muted: #656b76;
+      --border: #e5e7eb;
+      --accent: #111317;
+      --on-accent: #ffffff;
+      --badge-bg: #e8ecf2;
+      --badge-text: #374151;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #181b21;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #f3f4f6;
+        --on-accent: #111317;
+        --badge-bg: rgba(255, 255, 255, 0.12);
+        --badge-text: #d1d5db;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      word-break: keep-all;
+      -webkit-tap-highlight-color: transparent;
+      padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    header {
+      padding: 4px 2px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .search-box {
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--text);
+    }
+    .section {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .grid-compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+    }
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--fill);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .link-card:active {
+      transform: scale(0.97);
+    }
+    .link-card.primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .link-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .link-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .link-card.primary .link-desc {
+      color: var(--on-accent);
+      opacity: 0.78;
+    }
+    .link-url {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.85;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .link-card.primary .link-url {
+      color: var(--on-accent);
+      opacity: 0.65;
+    }
+    .chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: var(--fill);
+      color: inherit;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 120ms ease-out;
+    }
+    .chip:active {
+      transform: scale(0.96);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>아인님 통합 메인</h1>
+        <p class="sub">모든 페이지와 도구, 공부방, 호출함, 작업 링크를 한곳에 모았어요.</p>
+      </div>
+      <div class="search-box">
+        <input id="q" class="search-input" type="search" placeholder="이름이나 과목, 키워드로 검색..." autocomplete="off">
+      </div>
+    </header>
+
+    <section class="section" data-section>
+      <div class="section-head">
+        <h2 class="section-title">핵심 메인</h2>
+      </div>
+      <div class="grid">
+        <a class="link-card primary" href="https://ohayin.github.io/Giga/main/" data-search="아티팩트 종합본 전체판 원본 파일 giga main">
+          <span class="link-title">아티팩트 종합본</span>
+          <span class="link-desc">111개 원본 파일과 전체 아티팩트</span>
+          <span class="link-url">ohayin.github.io/Giga/main/</span>
+        </a>
+        <a class="link-card primary" href="https://ohayin.github.io/Giga/call/main/" data-search="짹짹이 호출함 call main 요청 파일 업로드">
+          <span class="link-title">짹짹이 호출함 (통합)</span>
+          <span class="link-desc">암호로 요청·원본 파일 전송·답장 확인</span>
+          <span class="link-url">ohayin.github.io/Giga/call/main/</span>
+        </a>
+        <a class="link-card primary" href="https://ohayin.github.io/Pushmini/" data-search="푸시미니 리모컨 방 불 켜기 끄기 pushmini">
+          <span class="link-title">푸시미니+ 리모컨</span>
+          <span class="link-desc">방 불 켜기·끄기 제어</span>
+          <span class="link-url">ohayin.github.io/Pushmini/</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" data-section>
+      <div class="section-head">
+        <h2 class="section-title">자주 쓰는 도구</h2>
+      </div>
+      <div class="grid">
+        <a class="link-card" href="https://ohayin.github.io/Giga/transpose/" data-search="악보 조옮김 피아노 transpose">
+          <span class="link-title">악보 조옮김</span>
+          <span class="link-desc">악보 키 변환 도구</span>
+          <span class="link-url">ohayin.github.io/Giga/transpose/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/grader/" data-search="문제 채점기 grader 시험">
+          <span class="link-title">문제 채점기</span>
+          <span class="link-desc">답안 입력 및 자동 채점</span>
+          <span class="link-url">ohayin.github.io/Giga/grader/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/kakao/" data-search="카톡 보내기 kakao 메시지">
+          <span class="link-title">카톡 보내기</span>
+          <span class="link-desc">메시지 빠르게 작성·전송</span>
+          <span class="link-url">ohayin.github.io/Giga/kakao/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/artifacts/" data-search="아티팩트 종합본 구주소 artifacts">
+          <span class="link-title">아티팩트 종합본 (미러)</span>
+          <span class="link-desc">Giga/artifacts 경로</span>
+          <span class="link-url">ohayin.github.io/Giga/artifacts/</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" data-section>
+      <div class="section-head">
+        <h2 class="section-title">공부방 · 시험 대비</h2>
+      </div>
+      <div class="grid">
+        <a class="link-card" href="https://ohayin.github.io/Giga/hub/" data-search="기말고사 통합 공부방 hub">
+          <span class="link-title">기말고사 통합 공부방</span>
+          <span class="link-desc">전 과목 공부방 모음</span>
+          <span class="link-url">ohayin.github.io/Giga/hub/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/history-v2/" data-search="역사 기말 공부방 156 204쪽 history">
+          <span class="link-title">역사 기말 공부방 (156~204쪽)</span>
+          <span class="link-desc">교과서 범위 정리·문제</span>
+          <span class="link-url">ohayin.github.io/Giga/history-v2/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/history/" data-search="역사 기말 족보 공부방 5단원 6단원 7단원">
+          <span class="link-title">역사 기말 족보 (5~7단원)</span>
+          <span class="link-desc">단원별 족보 문제</span>
+          <span class="link-url">ohayin.github.io/Giga/history/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/" data-search="기술 가정 기가 공부방 전범위">
+          <span class="link-title">기술·가정 공부방</span>
+          <span class="link-desc">기말고사 전 범위</span>
+          <span class="link-url">ohayin.github.io/Giga/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/giga-core/" data-search="기술 가정 기가 핵심 최소판 56문항">
+          <span class="link-title">기술·가정 핵심 최소판</span>
+          <span class="link-desc">기말 핵심 56문항</span>
+          <span class="link-url">ohayin.github.io/Giga/giga-core/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/english/" data-search="영어 문법 공부방 7과 8과">
+          <span class="link-title">영어 문법 공부방</span>
+          <span class="link-desc">7~8과 핵심 문법</span>
+          <span class="link-url">ohayin.github.io/Giga/english/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/english-core/" data-search="영어 문법 핵심 최소판 40문항">
+          <span class="link-title">영어 핵심 최소판</span>
+          <span class="link-desc">7~8과 40문항</span>
+          <span class="link-url">ohayin.github.io/Giga/english-core/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/hanja/" data-search="한문 공부방 18과 19과 20과 한자">
+          <span class="link-title">한문 공부방 (18~20과)</span>
+          <span class="link-desc">한자·풀이순서·본문·단어</span>
+          <span class="link-url">ohayin.github.io/Giga/hanja/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/hanja-list/" data-search="한문 한자 총정리표 148자">
+          <span class="link-title">한문 한자 총정리표</span>
+          <span class="link-desc">18~20과 148자</span>
+          <span class="link-url">ohayin.github.io/Giga/hanja-list/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/moral/" data-search="도덕 1시간 완성 코스">
+          <span class="link-title">도덕 1시간 완성 코스</span>
+          <span class="link-desc">핵심 개념 빠르게 훑기</span>
+          <span class="link-url">ohayin.github.io/Giga/moral/</span>
+        </a>
+        <a class="link-card" href="https://ohayin.github.io/Giga/moral-quiz/" data-search="도덕 인물 무한 퀴즈">
+          <span class="link-title">도덕 인물 무한 퀴즈</span>
+          <span class="link-desc">사상가·인물 반복 퀴즈</span>
+          <span class="link-url">ohayin.github.io/Giga/moral-quiz/</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" data-section>
+      <div class="section-head">
+        <h2 class="section-title">호출함 개별 채널 (00 ~ 09)</h2>
+      </div>
+      <div class="grid-compact">
+        <a class="chip" href="https://ohayin.github.io/Giga/call/" data-search="호출함 기본 call">기본</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/00/" data-search="호출함 00">00번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/01/" data-search="호출함 01">01번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/02/" data-search="호출함 02">02번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/03/" data-search="호출함 03">03번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/04/" data-search="호출함 04">04번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/05/" data-search="호출함 05">05번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/06/" data-search="호출함 06">06번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/07/" data-search="호출함 07">07번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/08/" data-search="호출함 08">08번</a>
+        <a class="chip" href="https://ohayin.github.io/Giga/call/09/" data-search="호출함 09">09번</a>
+      </div>
+    </section>
+
+    <section class="section" data-section>
+      <div class="section-head">
+        <h2 class="section-title">드라이브 · 클로드 · 깃헙</h2>
+      </div>
+      <div class="grid">
+        <a class="link-card" href="https://drive.google.com/drive/folders/1eq6Qj8YFG9l8TOkm6HKsFLu_DvTSxVH3" target="_blank" rel="noopener" data-search="구글 드라이브 claude 파일 모음">
+          <span class="link-title">Google Drive · Claude 파일 모음</span>
+          <span class="link-desc">20MB 초과 대용량 파일·악보 폴더</span>
+          <span class="link-url">drive.google.com</span>
+        </a>
+        <a class="link-card" href="https://claude.ai/" target="_blank" rel="noopener" data-search="클로드 claude ai">
+          <span class="link-title">Claude</span>
+          <span class="link-desc">claude642946@gmail.com</span>
+          <span class="link-url">claude.ai</span>
+        </a>
+        <a class="link-card" href="https://github.com/ohayin/Giga" target="_blank" rel="noopener" data-search="깃헙 github ohayin giga 저장소">
+          <span class="link-title">GitHub · ohayin/Giga</span>
+          <span class="link-desc">아티팩트·호출함·공부방 저장소</span>
+          <span class="link-url">github.com/ohayin/Giga</span>
+        </a>
+        <a class="link-card" href="https://github.com/ohayin/Pushmini" target="_blank" rel="noopener" data-search="깃헙 github ohayin pushmini 저장소">
+          <span class="link-title">GitHub · ohayin/Pushmini</span>
+          <span class="link-desc">푸시미니+ 리모컨 저장소</span>
+          <span class="link-url">github.com/ohayin/Pushmini</span>
+        </a>
+      </div>
+    </section>
+
+    <p id="empty" class="empty hidden">검색 결과가 없어요.</p>
+  </div>
+
+  <script>
+    const input = document.getElementById('q');
+    const sections = Array.from(document.querySelectorAll('[data-section]'));
+    const empty = document.getElementById('empty');
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let visibleTotal = 0;
+
+      for (const sec of sections) {
+        const items = Array.from(sec.querySelectorAll('[data-search]'));
+        let secVisible = 0;
+        for (const el of items) {
+          const hay = (el.textContent + ' ' + (el.dataset.search || '')).toLowerCase();
+          const show = !q || hay.includes(q);
+          el.classList.toggle('hidden', !show);
+          if (show) secVisible++;
+        }
+        sec.classList.toggle('hidden', secVisible === 0);
+        visibleTotal += secVisible;
+      }
+      empty.classList.toggle('hidden', visibleTotal > 0);
+    });
+  </script>
+</body>
+</html>
